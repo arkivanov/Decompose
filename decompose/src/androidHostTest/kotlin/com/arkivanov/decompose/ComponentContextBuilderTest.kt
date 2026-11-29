@@ -2,6 +2,7 @@ package com.arkivanov.decompose
 
 import com.arkivanov.decompose.router.TestViewModel
 import com.arkivanov.decompose.testutils.consume
+import com.arkivanov.decompose.testutils.logEvents
 import com.arkivanov.decompose.testutils.register
 import com.arkivanov.essenty.viewmodel.getOrCreate
 import com.arkivanov.essenty.navigationevent.addDirectInput

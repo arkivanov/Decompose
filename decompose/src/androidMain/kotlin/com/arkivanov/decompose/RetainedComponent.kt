@@ -17,6 +17,7 @@ import androidx.navigationevent.NavigationEventDispatcher
 import androidx.savedstate.SavedStateRegistryOwner
 import com.arkivanov.decompose.navigationevent.ForwardingNavigationEventInput
 import com.arkivanov.decompose.viewmodel.ViewModelStoreHost
+import com.arkivanov.decompose.viewmodel.baseViewModelCreationExtras
 import com.arkivanov.essenty.lifecycle.addObserver
 import com.arkivanov.essenty.lifecycle.moveToCreated
 import com.arkivanov.essenty.lifecycle.moveToDestroyed

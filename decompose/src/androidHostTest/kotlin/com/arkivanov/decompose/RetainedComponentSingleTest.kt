@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.CreationExtras.Key
 import com.arkivanov.decompose.router.TestViewModel
 import com.arkivanov.decompose.testutils.consume
+import com.arkivanov.decompose.testutils.logEvents
 import com.arkivanov.decompose.testutils.register
 import com.arkivanov.essenty.navigationevent.addDirectInput
 import com.arkivanov.essenty.navigationevent.addHandler
