@@ -7,8 +7,8 @@ import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.extensions.android.ViewContext
 import com.arkivanov.decompose.extensions.android.context
 import com.arkivanov.decompose.extensions.android.layoutInflater
-import com.arkivanov.decompose.lifecycle.addObserver
 import com.arkivanov.decompose.value.subscribe
+import com.arkivanov.essenty.lifecycle.addObserver
 import com.arkivanov.sample.shared.R
 import com.arkivanov.sample.shared.dialog.DialogComponent
 

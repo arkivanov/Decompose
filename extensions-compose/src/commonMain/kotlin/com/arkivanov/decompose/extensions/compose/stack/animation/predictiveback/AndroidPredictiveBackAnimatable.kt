@@ -2,7 +2,7 @@ package com.arkivanov.decompose.extensions.compose.stack.animation.predictivebac
 
 import androidx.compose.ui.graphics.Shape
 import androidx.navigationevent.NavigationEvent
-import com.arkivanov.decompose.navigationevent.SwipeEdge
+import com.arkivanov.essenty.navigationevent.SwipeEdge
 
 /**
  * Creates an implementation of [PredictiveBackAnimatable] that resembles the first version of the

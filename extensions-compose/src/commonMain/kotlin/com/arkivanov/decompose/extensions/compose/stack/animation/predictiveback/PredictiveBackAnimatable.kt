@@ -2,7 +2,7 @@ package com.arkivanov.decompose.extensions.compose.stack.animation.predictivebac
 
 import androidx.compose.ui.Modifier
 import androidx.navigationevent.NavigationEvent
-import com.arkivanov.decompose.navigationevent.SwipeEdge
+import com.arkivanov.essenty.navigationevent.SwipeEdge
 
 /**
  * Animates [exitModifier] and [enterModifier] according to incoming [NavigationEvent] events.

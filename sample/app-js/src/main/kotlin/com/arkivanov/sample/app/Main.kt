@@ -3,10 +3,10 @@ package com.arkivanov.sample.app
 import androidx.lifecycle.LifecycleRegistry
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.lifecycle.doOnDestroy
-import com.arkivanov.decompose.lifecycle.moveToCreated
-import com.arkivanov.decompose.lifecycle.moveToResumed
 import com.arkivanov.decompose.router.webhistory.withWebHistory
+import com.arkivanov.essenty.lifecycle.doOnDestroy
+import com.arkivanov.essenty.lifecycle.moveToCreated
+import com.arkivanov.essenty.lifecycle.moveToResumed
 import com.arkivanov.sample.shared.Url
 import com.arkivanov.sample.shared.root.DefaultRootComponent
 import com.arkivanov.sample.shared.root.RootContent

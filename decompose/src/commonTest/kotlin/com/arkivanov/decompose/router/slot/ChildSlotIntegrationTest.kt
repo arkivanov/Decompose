@@ -4,14 +4,14 @@ import androidx.lifecycle.Lifecycle
 import com.arkivanov.decompose.Child
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.viewmodel.getOrCreate
-import com.arkivanov.decompose.lifecycle.resumed
+import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.decompose.router.TestViewModel
 import com.arkivanov.decompose.testutils.consume
 import com.arkivanov.decompose.testutils.getValue
 import com.arkivanov.decompose.testutils.recreate
 import com.arkivanov.decompose.testutils.register
 import com.arkivanov.decompose.value.Value
+import com.arkivanov.essenty.viewmodel.getOrCreate
 import kotlinx.serialization.builtins.serializer
 import kotlin.test.Test
 import kotlin.test.assertEquals

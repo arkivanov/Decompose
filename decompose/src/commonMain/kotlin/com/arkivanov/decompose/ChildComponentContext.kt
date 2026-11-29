@@ -3,14 +3,14 @@ package com.arkivanov.decompose
 import androidx.lifecycle.Lifecycle
 import com.arkivanov.decompose.lifecycle.LifecycleRegistry
 import com.arkivanov.decompose.lifecycle.mergedLifecycle
-import com.arkivanov.decompose.lifecycle.moveToCreated
-import com.arkivanov.decompose.lifecycle.moveToResumed
-import com.arkivanov.decompose.lifecycle.moveToStarted
-import com.arkivanov.decompose.navigationevent.NavigationEventPriority
 import com.arkivanov.decompose.navigationevent.child
 import com.arkivanov.decompose.statekeeper.child
 import com.arkivanov.decompose.viewmodel.child
 import com.arkivanov.decompose.viewmodel.viewModelStoreHost
+import com.arkivanov.essenty.lifecycle.moveToCreated
+import com.arkivanov.essenty.lifecycle.moveToResumed
+import com.arkivanov.essenty.lifecycle.moveToStarted
+import com.arkivanov.essenty.navigationevent.NavigationEventPriority
 
 /**
  * Creates a new instance of child [ComponentContext] of type [Ctx] and attaches it to the parent (`this`) component context.

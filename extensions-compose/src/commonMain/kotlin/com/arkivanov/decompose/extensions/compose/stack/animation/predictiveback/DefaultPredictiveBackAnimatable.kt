@@ -7,7 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigationevent.NavigationEvent
 import com.arkivanov.decompose.extensions.compose.fromJetpack
-import com.arkivanov.decompose.navigationevent.SwipeEdge
+import com.arkivanov.essenty.navigationevent.SwipeEdge
 
 internal class DefaultPredictiveBackAnimatable(
     initialNavigationEvent: NavigationEvent,

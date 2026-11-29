@@ -4,6 +4,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Lifecycle.Event
 import androidx.lifecycle.LifecycleRegistry
 import com.arkivanov.decompose.testutils.testLifecycleRegistry
+import com.arkivanov.essenty.lifecycle.doOnResume
+import com.arkivanov.essenty.lifecycle.moveToCreated
+import com.arkivanov.essenty.lifecycle.moveToDestroyed
+import com.arkivanov.essenty.lifecycle.moveToResumed
+import com.arkivanov.essenty.lifecycle.moveToStarted
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

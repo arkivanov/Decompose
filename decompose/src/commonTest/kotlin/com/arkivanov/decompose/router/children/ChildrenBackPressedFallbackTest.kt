@@ -1,11 +1,11 @@
 package com.arkivanov.decompose.router.children
 
-import com.arkivanov.decompose.navigationevent.addDirectInput
 import com.arkivanov.decompose.router.children.ChildNavState.Status.CREATED
 import com.arkivanov.decompose.router.children.ChildNavState.Status.DESTROYED
 import com.arkivanov.decompose.router.children.ChildNavState.Status.RESUMED
 import com.arkivanov.decompose.router.children.ChildNavState.Status.STARTED
 import com.arkivanov.decompose.testutils.getValue
+import com.arkivanov.essenty.navigationevent.addDirectInput
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse

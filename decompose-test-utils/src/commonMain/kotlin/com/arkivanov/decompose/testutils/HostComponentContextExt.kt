@@ -3,9 +3,9 @@ package com.arkivanov.decompose.testutils
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelStore
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.lifecycle.moveToCreated
-import com.arkivanov.decompose.lifecycle.moveToDestroyed
 import com.arkivanov.decompose.viewmodel.ViewModelStoreHost
+import com.arkivanov.essenty.lifecycle.moveToCreated
+import com.arkivanov.essenty.lifecycle.moveToDestroyed
 
 fun HostComponentContext.recreate(isConfigurationChange: Boolean = false): HostComponentContext {
     val oldLifecycleState = lifecycle.currentState

@@ -3,7 +3,7 @@ package com.arkivanov.decompose.testutils
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
-import com.arkivanov.decompose.lifecycle.moveTo
+import com.arkivanov.essenty.lifecycle.moveTo
 
 fun testLifecycleRegistry(state: Lifecycle.State = Lifecycle.State.INITIALIZED): LifecycleRegistry {
     val owner = LateInitLifecycleOwner()

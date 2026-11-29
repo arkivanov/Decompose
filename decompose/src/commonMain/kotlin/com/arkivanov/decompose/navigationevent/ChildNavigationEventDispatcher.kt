@@ -2,8 +2,9 @@ package com.arkivanov.decompose.navigationevent
 
 import androidx.lifecycle.Lifecycle
 import androidx.navigationevent.NavigationEventDispatcher
-import com.arkivanov.decompose.lifecycle.addObserver
-import com.arkivanov.decompose.lifecycle.isDestroyed
+import com.arkivanov.essenty.lifecycle.addObserver
+import com.arkivanov.essenty.lifecycle.isDestroyed
+import com.arkivanov.essenty.navigationevent.NavigationEventPriority
 
 internal interface ChildNavigationEventDispatcher {
 

@@ -1,7 +1,7 @@
 package com.arkivanov.decompose
 
 import androidx.lifecycle.Lifecycle
-import com.arkivanov.decompose.lifecycle.addObserver
+import com.arkivanov.essenty.lifecycle.addObserver
 
 fun Lifecycle.logEvents(): MutableList<String> =
     ArrayList<String>().apply {

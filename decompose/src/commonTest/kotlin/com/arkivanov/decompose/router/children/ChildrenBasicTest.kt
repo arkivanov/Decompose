@@ -2,10 +2,6 @@ package com.arkivanov.decompose.router.children
 
 import com.arkivanov.decompose.DecomposeSettings
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.viewmodel.getOrCreate
-import com.arkivanov.decompose.lifecycle.doOnDestroy
-import com.arkivanov.decompose.lifecycle.moveToDestroyed
-import com.arkivanov.decompose.lifecycle.resumed
 import com.arkivanov.decompose.router.TestViewModel
 import com.arkivanov.decompose.router.children.ChildNavState.Status.CREATED
 import com.arkivanov.decompose.router.children.ChildNavState.Status.DESTROYED
@@ -13,6 +9,10 @@ import com.arkivanov.decompose.router.children.ChildNavState.Status.RESUMED
 import com.arkivanov.decompose.router.children.ChildNavState.Status.STARTED
 import com.arkivanov.decompose.testutils.getValue
 import com.arkivanov.decompose.testutils.recreate
+import com.arkivanov.essenty.lifecycle.doOnDestroy
+import com.arkivanov.essenty.lifecycle.moveToDestroyed
+import com.arkivanov.essenty.lifecycle.resumed
+import com.arkivanov.essenty.viewmodel.getOrCreate
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals

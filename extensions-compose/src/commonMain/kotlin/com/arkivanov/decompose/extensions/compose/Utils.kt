@@ -1,7 +1,7 @@
 package com.arkivanov.decompose.extensions.compose
 
 import androidx.navigationevent.NavigationEvent
-import com.arkivanov.decompose.navigationevent.SwipeEdge
+import com.arkivanov.essenty.navigationevent.SwipeEdge
 
 internal fun SwipeEdge.Companion.fromJetpack(swipeEdge: Int): SwipeEdge =
     when (swipeEdge) {

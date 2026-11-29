@@ -20,11 +20,11 @@ import com.arkivanov.decompose.extensions.android.ViewContext
 import com.arkivanov.decompose.extensions.android.forEachChild
 import com.arkivanov.decompose.lifecycle.LifecycleRegistry
 import com.arkivanov.decompose.lifecycle.mergedLifecycle
-import com.arkivanov.decompose.lifecycle.moveToDestroyed
-import com.arkivanov.decompose.lifecycle.moveToResumed
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.subscribe
+import com.arkivanov.essenty.lifecycle.moveToDestroyed
+import com.arkivanov.essenty.lifecycle.moveToResumed
 
 @ExperimentalDecomposeApi
 class StackRouterView @JvmOverloads constructor(

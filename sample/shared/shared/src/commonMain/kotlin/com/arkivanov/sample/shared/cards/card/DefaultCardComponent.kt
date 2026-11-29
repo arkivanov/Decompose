@@ -1,13 +1,13 @@
 package com.arkivanov.sample.shared.cards.card
 
 import com.arkivanov.decompose.ComponentContext
-import com.arkivanov.decompose.viewmodel.retainedCloseable
-import com.arkivanov.decompose.lifecycle.addObserver
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
+import com.arkivanov.essenty.lifecycle.addObserver
 import com.arkivanov.essenty.statekeeper.ExperimentalStateKeeperApi
 import com.arkivanov.essenty.statekeeper.saveable
+import com.arkivanov.essenty.viewmodel.retainedCloseable
 import com.arkivanov.sample.shared.cards.card.CardComponent.Model
 import com.arkivanov.sample.shared.disposableScope
 import com.badoo.reaktive.disposable.Disposable

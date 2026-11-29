@@ -1,13 +1,13 @@
 package com.arkivanov.decompose
 
 import androidx.lifecycle.Lifecycle
-import com.arkivanov.decompose.viewmodel.getOrCreate
-import com.arkivanov.decompose.lifecycle.moveToDestroyed
-import com.arkivanov.decompose.lifecycle.moveToResumed
-import com.arkivanov.decompose.lifecycle.resumed
-import com.arkivanov.decompose.navigationevent.addHandler
 import com.arkivanov.decompose.router.TestViewModel
 import com.arkivanov.decompose.testutils.recreate
+import com.arkivanov.essenty.lifecycle.moveToDestroyed
+import com.arkivanov.essenty.lifecycle.moveToResumed
+import com.arkivanov.essenty.lifecycle.resumed
+import com.arkivanov.essenty.navigationevent.addHandler
+import com.arkivanov.essenty.viewmodel.getOrCreate
 import kotlinx.serialization.builtins.serializer
 import kotlin.test.Test
 import kotlin.test.assertEquals

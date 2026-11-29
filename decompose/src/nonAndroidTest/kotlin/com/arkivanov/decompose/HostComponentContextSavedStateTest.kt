@@ -9,8 +9,8 @@ import androidx.savedstate.getKotlinSerializable
 import androidx.savedstate.putKotlinSerializable
 import androidx.savedstate.read
 import androidx.savedstate.savedState
-import com.arkivanov.decompose.viewmodel.viewModel
 import com.arkivanov.decompose.testutils.recreate
+import com.arkivanov.essenty.viewmodel.viewModel
 import kotlinx.serialization.Serializable
 import kotlin.test.Test
 import kotlin.test.assertEquals

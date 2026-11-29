@@ -2,6 +2,7 @@ package com.arkivanov.decompose.navigationevent
 
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.NavigationEventDispatcher
+import com.arkivanov.essenty.navigationevent.NavigationEventPriority
 
 internal class DefaultChildNavigationEventDispatcher(
     private val parent: NavigationEventDispatcher,

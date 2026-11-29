@@ -1,7 +1,7 @@
 package com.arkivanov.decompose.router.items
 
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.lifecycle.resumed
+import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.decompose.router.children.transientNavStateSaver
 import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
 import com.arkivanov.decompose.testutils.consume

@@ -5,10 +5,10 @@ import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.JsonString
 import com.arkivanov.decompose.decodeSavedState
 import com.arkivanov.decompose.saveState
-import com.arkivanov.decompose.statekeeper.StateKeeperDispatcherOwner
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.statekeeper.SerializableContainer
+import com.arkivanov.essenty.statekeeper.StateKeeperDispatcherOwner
 import kotlinx.browser.sessionStorage
 import kotlinx.browser.window
 import org.w3c.dom.get

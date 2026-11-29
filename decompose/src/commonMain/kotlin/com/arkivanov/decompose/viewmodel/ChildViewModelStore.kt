@@ -2,6 +2,7 @@ package com.arkivanov.decompose.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelStore
+import com.arkivanov.essenty.viewmodel.getOrCreate
 
 internal fun ViewModelStore.child(key: String, recreate: Boolean = false): ViewModelStore =
     getOrCreate(key, ::ChildViewModelStoreHolder)
