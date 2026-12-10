@@ -1,4 +1,4 @@
-package com.arkivanov.decompose
+package com.arkivanov.decompose.testutils
 
 import androidx.lifecycle.Lifecycle
 import com.arkivanov.essenty.lifecycle.addObserver

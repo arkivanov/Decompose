@@ -60,6 +60,11 @@ public final class com/arkivanov/decompose/ComponentContext$DefaultImpls {
 	public static fun getDefaultViewModelProviderFactory (Lcom/arkivanov/decompose/ComponentContext;)Landroidx/lifecycle/ViewModelProvider$Factory;
 }
 
+public final class com/arkivanov/decompose/ComponentContextBuilderKt {
+	public static final fun componentContext (Landroidx/savedstate/SavedStateRegistryOwner;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;)Lcom/arkivanov/decompose/ComponentContext;
+	public static synthetic fun componentContext$default (Landroidx/savedstate/SavedStateRegistryOwner;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lcom/arkivanov/decompose/ComponentContext;
+}
+
 public abstract interface class com/arkivanov/decompose/ComponentContextFactory {
 	public abstract fun invoke (Landroidx/lifecycle/Lifecycle;Lcom/arkivanov/essenty/statekeeper/StateKeeper;Lcom/arkivanov/decompose/viewmodel/ViewModelStoreHost;Landroidx/navigationevent/NavigationEventDispatcher;)Ljava/lang/Object;
 }

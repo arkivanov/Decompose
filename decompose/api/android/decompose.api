@@ -61,10 +61,13 @@ public final class com/arkivanov/decompose/ComponentContext$DefaultImpls {
 }
 
 public final class com/arkivanov/decompose/ComponentContextBuilderKt {
-	public static final fun componentContext (Landroidx/fragment/app/Fragment;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Landroidx/navigationevent/NavigationEventDispatcher;)Lcom/arkivanov/decompose/ComponentContext;
 	public static final fun componentContext (Landroidx/savedstate/SavedStateRegistryOwner;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;)Lcom/arkivanov/decompose/ComponentContext;
-	public static synthetic fun componentContext$default (Landroidx/fragment/app/Fragment;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Landroidx/navigationevent/NavigationEventDispatcher;ILjava/lang/Object;)Lcom/arkivanov/decompose/ComponentContext;
 	public static synthetic fun componentContext$default (Landroidx/savedstate/SavedStateRegistryOwner;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lcom/arkivanov/decompose/ComponentContext;
+}
+
+public final class com/arkivanov/decompose/ComponentContextBuilder_androidKt {
+	public static final fun componentContext (Landroidx/fragment/app/Fragment;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Landroidx/navigationevent/NavigationEventDispatcher;)Lcom/arkivanov/decompose/ComponentContext;
+	public static synthetic fun componentContext$default (Landroidx/fragment/app/Fragment;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Landroidx/navigationevent/NavigationEventDispatcher;ILjava/lang/Object;)Lcom/arkivanov/decompose/ComponentContext;
 }
 
 public abstract interface class com/arkivanov/decompose/ComponentContextFactory {
