@@ -1,7 +1,6 @@
 package com.arkivanov.decompose.router.items
 
 import androidx.lifecycle.Lifecycle
-import com.arkivanov.decompose.Cancellation
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.Component
 import com.arkivanov.decompose.router.children.NavStateSaver
@@ -13,8 +12,8 @@ import com.arkivanov.decompose.router.items.LazyComponentState.PENDING
 import com.arkivanov.decompose.router.items.LazyComponentState.REMOVED
 import com.arkivanov.decompose.router.items.LazyComponentState.RESUMED
 import com.arkivanov.decompose.router.items.LazyComponentState.STARTED
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.lifecycle.doOnDestroy
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.serializer
 import kotlin.test.assertEquals
@@ -26,19 +25,16 @@ class TestLazyChildItems<C : Any>(
     val removedComponents: Map<C, Component<C>>,
 ) : LazyChildItems<C, Component<C>>(), ItemsNavigator<C> by delegate {
 
-    val components: Map<C, Component<C>> get() = value.activeItems.mapValues { it.value.first }
+    val components: Map<C, Component<C>> get() = state.value.activeItems.mapValues { it.value.first }
 
-    override val value: ChildItems<C, Component<C>> by delegate::value
-
-    override fun subscribe(observer: (ChildItems<C, Component<C>>) -> Unit): Cancellation =
-        delegate.subscribe(observer)
+    override val state: StateFlow<ChildItems<C, Component<C>>> by delegate::state
 
     override fun get(configuration: C): Component<C> =
         delegate[configuration]
 }
 
-fun <C : Any> Value<ChildItems<C, Component<C>>>.require(cfg: C): Component<C> =
-    value.activeItems.getValue(cfg).first
+fun <C : Any> LazyChildItems<C, Component<C>>.require(cfg: C): Component<C> =
+    state.value.activeItems.getValue(cfg).first
 
 inline fun <reified C : Any> ComponentContext.childLazyItems(
     source: NavigationSource<ItemsNavigation.Event<C>> = ItemsNavigation(),
@@ -106,9 +102,9 @@ fun <C : Any> TestLazyChildItems<C>.assertItems(
             }
             .toMap()
 
-    assertEquals(expectedItems, value.items)
-    assertEquals(expectedActiveItems, value.activeItems.mapValues { it.value.second })
-    assertEquals(expectedActiveItems.keys.toList(), value.activeItems.values.map { it.first.config })
+    assertEquals(expectedItems, state.value.items)
+    assertEquals(expectedActiveItems, state.value.activeItems.mapValues { it.value.second })
+    assertEquals(expectedActiveItems.keys.toList(), state.value.activeItems.values.map { it.first.config })
 
     val destroyedComponentCount = items.count { (_, state) -> state == DESTROYED }
     assertEquals(destroyedComponentCount, destroyedComponents.size)

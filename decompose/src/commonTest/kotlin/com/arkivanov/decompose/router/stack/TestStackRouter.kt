@@ -1,13 +1,13 @@
 package com.arkivanov.decompose.router.stack
 
 import com.arkivanov.decompose.Child
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 class TestStackRouter<C : TestStackRouter.Keyed>(stack: List<C>) : TestStackNavigator<C>(stack) {
 
-    private val _stack = MutableValue(stack.toRouterState())
-    val stack: Value<ChildStack<C, Any>> = _stack
+    private val _stack = MutableStateFlow(stack.toRouterState())
+    val stack: StateFlow<ChildStack<C, Any>> = _stack
 
     override fun onConfigurationsChanged(configurations: List<C>) {
         super.onConfigurationsChanged(configurations)

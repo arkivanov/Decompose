@@ -7,6 +7,7 @@ import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -14,9 +15,9 @@ import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.Child
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.Ref
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.router.pages.ChildPages
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Displays a list of pages represented by [ChildPages].
@@ -34,7 +35,7 @@ import com.arkivanov.decompose.value.Value
  */
 @Composable
 fun <C : Any, T : Any> ChildPages(
-    pages: Value<ChildPages<C, T>>,
+    pages: StateFlow<ChildPages<C, T>>,
     onPageSelected: (index: Int) -> Unit,
     modifier: Modifier = Modifier,
     scrollAnimation: PagesScrollAnimation = PagesScrollAnimation.Disabled,
@@ -70,7 +71,7 @@ fun <C : Any, T : Any> ChildPages(
 @ExperimentalDecomposeApi
 @Composable
 fun <C : Any, T : Any> ChildPages(
-    pages: Value<ChildPages<C, T>>,
+    pages: StateFlow<ChildPages<C, T>>,
     onPageSelected: (index: Int) -> Unit,
     modifier: Modifier = Modifier,
     scrollAnimation: PagesScrollAnimation = PagesScrollAnimation.Disabled,
@@ -78,7 +79,7 @@ fun <C : Any, T : Any> ChildPages(
     key: (Child<C, T>) -> Any = Child<*, *>::key,
     pageContent: @Composable PagerScope.(index: Int, page: T, PagerState) -> Unit,
 ) {
-    val state by pages.subscribeAsState()
+    val state by pages.collectAsState(Dispatchers.Main.immediate)
 
     ChildPages(
         pages = state,

@@ -1,15 +1,13 @@
 package com.arkivanov.decompose.router.webhistory
 
-import com.arkivanov.decompose.Cancellation
 import com.arkivanov.decompose.JsonString
 import com.arkivanov.decompose.asJsonString
+import com.arkivanov.decompose.collectLatest
 import com.arkivanov.decompose.decodeSerializable
-import com.arkivanov.decompose.doOnCancel
 import com.arkivanov.decompose.encodeToJson
 import com.arkivanov.decompose.encodeURIComponent
 import com.arkivanov.decompose.errorhandler.printError
 import com.arkivanov.decompose.router.stack.startsWith
-import com.arkivanov.decompose.router.stack.subscribe
 import com.arkivanov.decompose.router.webhistory.WebNavigation.HistoryItem
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.statekeeper.consumeRequired
@@ -17,11 +15,11 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 
-internal fun <T : Any> enableWebHistory(
+internal suspend fun <T : Any> enableWebHistory(
     navigation: WebNavigation<T>,
     browserHistory: BrowserHistory,
     onRecreate: () -> Unit = {},
-): Cancellation {
+) {
     val baseIndexOffset = browserHistory.currentIndex() - navigation.history().lastIndex
     browserHistory.replaceState(navigation.nodeHistory())
 
@@ -53,7 +51,7 @@ internal fun <T : Any> enableWebHistory(
 
     browserHistory.setOnPopStateListener(::onPopState)
 
-    return navigation.subscribe(
+    navigation.collect(
         isEnabled = { isEnabled },
         onPush = { history ->
             history.forEach(browserHistory::pushState)
@@ -151,19 +149,16 @@ private fun serializeState(
         version = version,
     ).serialize()
 
-private fun <T : Any> WebNavigation<T>.subscribe(
+private suspend fun <T : Any> WebNavigation<T>.collect(
     isEnabled: () -> Boolean,
     onPush: (List<NodeHistory<T>>) -> Unit,
     onPop: (count: Int, NodeHistory<T>) -> Unit,
     onRewrite: (newHistory: List<NodeHistory<T>>) -> Unit,
     onUpdateUrl: (NodeHistory<T>) -> Unit,
-): Cancellation {
-    var activeChildCancellation: Cancellation? = null
+) {
     var isInitial = true
 
-    return history.subscribe { newHistory, oldHistory ->
-        activeChildCancellation?.cancel()
-
+    history.collectLatest { newHistory, oldHistory ->
         check(newHistory.isNotEmpty())
 
         if (!isInitial && isEnabled()) {
@@ -175,23 +170,22 @@ private fun <T : Any> WebNavigation<T>.subscribe(
         val activeItem = newHistory.last()
         val inactiveNodes = newHistory.dropLast(1).map(::nodeTreeOf)
 
-        activeChildCancellation =
-            activeItem.child?.webNavigation?.subscribe(
-                isEnabled = isEnabled,
-                onPush = { childHistory ->
-                    onPush(childHistory.map { childNodes -> inactiveNodes + nodeOf(item = activeItem, children = childNodes) })
-                },
-                onPop = { count, childNodes ->
-                    onPop(count, inactiveNodes + nodeOf(item = activeItem, children = childNodes))
-                },
-                onRewrite = { childHistory ->
-                    onRewrite(childHistory.map { childNodes -> inactiveNodes + nodeOf(item = activeItem, children = childNodes) })
-                },
-                onUpdateUrl = { childNodes ->
-                    onUpdateUrl(inactiveNodes + nodeOf(item = activeItem, children = childNodes))
-                },
-            )
-    }.doOnCancel { activeChildCancellation?.cancel() }
+        activeItem.child?.webNavigation?.collect(
+            isEnabled = isEnabled,
+            onPush = { childHistory ->
+                onPush(childHistory.map { childNodes -> inactiveNodes + nodeOf(item = activeItem, children = childNodes) })
+            },
+            onPop = { count, childNodes ->
+                onPop(count, inactiveNodes + nodeOf(item = activeItem, children = childNodes))
+            },
+            onRewrite = { childHistory ->
+                onRewrite(childHistory.map { childNodes -> inactiveNodes + nodeOf(item = activeItem, children = childNodes) })
+            },
+            onUpdateUrl = { childNodes ->
+                onUpdateUrl(inactiveNodes + nodeOf(item = activeItem, children = childNodes))
+            },
+        )
+    }
 }
 
 private fun <T : Any> WebNavigation<T>.onHistoryChanged(

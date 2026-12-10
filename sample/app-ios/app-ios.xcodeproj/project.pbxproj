@@ -20,12 +20,11 @@
 		798DB856282F0E6F0072CCBD /* MultiPaneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798DB855282F0E6F0072CCBD /* MultiPaneView.swift */; };
 		798DB858282F0EDF0072CCBD /* ArticleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798DB857282F0EDF0072CCBD /* ArticleListView.swift */; };
 		798DB85A282F11800072CCBD /* ArticleDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798DB859282F11800072CCBD /* ArticleDetailsView.swift */; };
+		A1B2C3D42E5F678901234567 /* SwiftExportSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D32E5F678901234567 /* SwiftExportSupport.swift */; };
 		B308A1B4FFA434881C6DF1E4 /* KittenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B308ADB617C2FED044531853 /* KittenView.swift */; };
-		B308A3E60B6E5F5A1A5EB4A7 /* MutableValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = B308AF18F005F9183C457531 /* MutableValue.swift */; };
 		B308A44283008F1106B6003C /* StackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B308A9204BAC9B85B0D911CF /* StackView.swift */; };
 		B308A513818F2975F5023D4F /* ObservableValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = B308AC4E61EEA23BB6FFE692 /* ObservableValue.swift */; };
 		B308A68175BF2D307474DCCC /* CustomNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B308A848D511CF1748757FD1 /* CustomNavigationView.swift */; };
-		B308A722DB69CE9ADABB921E /* SimpleChildStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = B308A9702AA36B6E6809BA0E /* SimpleChildStack.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,12 +42,11 @@
 		798DB855282F0E6F0072CCBD /* MultiPaneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiPaneView.swift; sourceTree = "<group>"; };
 		798DB857282F0EDF0072CCBD /* ArticleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticleListView.swift; sourceTree = "<group>"; };
 		798DB859282F11800072CCBD /* ArticleDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticleDetailsView.swift; sourceTree = "<group>"; };
+		A1B2C3D32E5F678901234567 /* SwiftExportSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftExportSupport.swift; sourceTree = "<group>"; };
 		B308A848D511CF1748757FD1 /* CustomNavigationView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomNavigationView.swift; sourceTree = "<group>"; };
 		B308A9204BAC9B85B0D911CF /* StackView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StackView.swift; sourceTree = "<group>"; };
-		B308A9702AA36B6E6809BA0E /* SimpleChildStack.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SimpleChildStack.swift; sourceTree = "<group>"; };
 		B308AC4E61EEA23BB6FFE692 /* ObservableValue.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ObservableValue.swift; sourceTree = "<group>"; };
 		B308ADB617C2FED044531853 /* KittenView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = KittenView.swift; sourceTree = "<group>"; };
-		B308AF18F005F9183C457531 /* MutableValue.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MutableValue.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -112,10 +110,9 @@
 			isa = PBXGroup;
 			children = (
 				B308A9204BAC9B85B0D911CF /* StackView.swift */,
-				B308A9702AA36B6E6809BA0E /* SimpleChildStack.swift */,
 				B308AC4E61EEA23BB6FFE692 /* ObservableValue.swift */,
-				B308AF18F005F9183C457531 /* MutableValue.swift */,
 				793B10492A1AB70D006B2DEC /* StateValue.swift */,
+				A1B2C3D32E5F678901234567 /* SwiftExportSupport.swift */,
 			);
 			path = DecomposeHelpers;
 			sourceTree = "<group>";
@@ -202,7 +199,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cd \"$SRCROOT/../..\"\n./gradlew :sample:shared:shared:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "cd \"$SRCROOT/../..\"\n./gradlew :sample:shared:shared:embedSwiftExportForXcode\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -224,10 +221,9 @@
 				B308A1B4FFA434881C6DF1E4 /* KittenView.swift in Sources */,
 				79140A352BE56B7800D24D47 /* MenuView.swift in Sources */,
 				B308A44283008F1106B6003C /* StackView.swift in Sources */,
-				B308A722DB69CE9ADABB921E /* SimpleChildStack.swift in Sources */,
 				B308A513818F2975F5023D4F /* ObservableValue.swift in Sources */,
 				79140A372BE56DF300D24D47 /* TabsView.swift in Sources */,
-				B308A3E60B6E5F5A1A5EB4A7 /* MutableValue.swift in Sources */,
+				A1B2C3D42E5F678901234567 /* SwiftExportSupport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -271,6 +267,7 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -285,7 +282,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -332,6 +329,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -340,7 +338,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -359,7 +357,6 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"app-ios/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -371,11 +368,6 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					shared,
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.arkivanov.sample.app-ios";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -393,7 +385,6 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"app-ios/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -405,11 +396,6 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					shared,
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.arkivanov.sample.app-ios";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

@@ -7,9 +7,9 @@ import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.extensions.android.ViewContext
 import com.arkivanov.decompose.extensions.android.context
 import com.arkivanov.decompose.extensions.android.layoutInflater
-import com.arkivanov.decompose.value.subscribe
 import com.arkivanov.essenty.lifecycle.addObserver
 import com.arkivanov.sample.shared.R
+import com.arkivanov.sample.shared.collect
 import com.arkivanov.sample.shared.dialog.DialogComponent
 
 @ExperimentalDecomposeApi
@@ -26,14 +26,14 @@ internal fun ViewContext.CounterView(component: CounterComponent): View {
     nextButton.setOnClickListener { component.onNextClicked() }
     prevButton.setOnClickListener { component.onPrevClicked() }
 
-    component.model.subscribe(lifecycle) { model ->
+    component.model.collect(lifecycle) { model ->
         titleText.text = model.title
         counterText.text = model.text
         prevButton.isEnabled = model.isBackEnabled
     }
 
     var dialog: AlertDialog? = null
-    component.dialogSlot.subscribe(lifecycle) { model ->
+    component.dialogSlot.collect(lifecycle) { model ->
         val dialogComponent: DialogComponent? = model.child?.instance
         if ((dialogComponent != null) && (dialog == null)) {
             dialog = showDialog(component = dialogComponent)

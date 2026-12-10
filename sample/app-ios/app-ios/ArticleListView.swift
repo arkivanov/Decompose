@@ -1,20 +1,12 @@
-//
-//  ListView.swift
-//  app-ios
-//
-//  Created by Arkadii Ivanov on 13/05/2022.
-//
-
 import SwiftUI
-import Shared
 
 struct ArticleListView: View {
-    private let component: ArticleListComponent
+    private let component: any ArticleListComponent
 
     @StateValue
     private var model: ArticleListComponentModel
 
-    init(_ component: ArticleListComponent) {
+    init(_ component: any ArticleListComponent) {
         self.component = component
         _model = StateValue(component.models)
     }
@@ -26,7 +18,7 @@ struct ArticleListView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .onTapGesture { component.onArticleClicked(article: article) }
                 .listRowBackground(
-                    article.id == model.selectedArticleId?.int64Value ? Color.accentColor : Color.clear)
+                    article.id == model.selectedArticleId ? Color.accentColor : Color.clear)
                 .listRowInsets(EdgeInsets())
         }.listStyle(PlainListStyle())
     }

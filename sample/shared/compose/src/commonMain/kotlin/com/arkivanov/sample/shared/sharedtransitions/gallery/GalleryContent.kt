@@ -14,12 +14,12 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleController
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.sample.shared.sharedtransitions.thumbnail.ThumbnailContent
 import com.arkivanov.sample.shared.utils.TopAppBar
 import com.arkivanov.sample.shared.utils.WebDocumentTitle
@@ -31,7 +31,7 @@ internal fun SharedTransitionScope.GalleryContent(
     animatedVisibilityScope: AnimatedVisibilityScope,
     modifier: Modifier = Modifier,
 ) {
-    val childItems by component.items.subscribeAsState()
+    val childItems by component.items.state.collectAsState()
     val lazyGridState = rememberLazyGridState()
 
     WebDocumentTitle(title = "Shared Transitions Gallery")

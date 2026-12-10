@@ -1,13 +1,12 @@
 import SwiftUI
-import Shared
 
 struct MenuView: View {
-    private let component: MenuComponent
-    
-    init(_ component: MenuComponent) {
+    private let component: any MenuComponent
+
+    init(_ component: any MenuComponent) {
         self.component = component
     }
-    
+
     var body: some View {
         VStack {
             Button(action: component.onCustomNavigationItemSelected) {

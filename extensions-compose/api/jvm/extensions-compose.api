@@ -1,7 +1,3 @@
-public final class com/arkivanov/decompose/extensions/compose/SubscribeAsStateKt {
-	public static final fun subscribeAsState (Lcom/arkivanov/decompose/value/Value;Landroidx/compose/runtime/SnapshotMutationPolicy;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
-}
-
 public final class com/arkivanov/decompose/extensions/compose/lazyitems/ChildItemsLifecycleControllerKt {
 	public static final fun ChildItemsLifecycleController (Lcom/arkivanov/decompose/router/items/LazyChildItems;Landroidx/compose/foundation/lazy/LazyListState;Lkotlin/jvm/functions/Function1;IILandroidx/compose/runtime/Composer;II)V
 	public static final fun ChildItemsLifecycleController (Lcom/arkivanov/decompose/router/items/LazyChildItems;Landroidx/compose/foundation/lazy/grid/LazyGridState;Lkotlin/jvm/functions/Function1;IILandroidx/compose/runtime/Composer;II)V
@@ -14,8 +10,8 @@ public final class com/arkivanov/decompose/extensions/compose/lifecycle/Lifecycl
 public final class com/arkivanov/decompose/extensions/compose/pages/ChildPagesKt {
 	public static final fun ChildPages (Lcom/arkivanov/decompose/router/pages/ChildPages;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/pages/PagesScrollAnimation;Lkotlin/jvm/functions/Function6;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function5;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ChildPages (Lcom/arkivanov/decompose/router/pages/ChildPages;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/pages/PagesScrollAnimation;Lkotlin/jvm/functions/Function6;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function6;Landroidx/compose/runtime/Composer;II)V
-	public static final fun ChildPages (Lcom/arkivanov/decompose/value/Value;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/pages/PagesScrollAnimation;Lkotlin/jvm/functions/Function6;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function5;Landroidx/compose/runtime/Composer;II)V
-	public static final fun ChildPages (Lcom/arkivanov/decompose/value/Value;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/pages/PagesScrollAnimation;Lkotlin/jvm/functions/Function6;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function6;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ChildPages (Lkotlinx/coroutines/flow/StateFlow;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/pages/PagesScrollAnimation;Lkotlin/jvm/functions/Function6;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function5;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ChildPages (Lkotlinx/coroutines/flow/StateFlow;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/pages/PagesScrollAnimation;Lkotlin/jvm/functions/Function6;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function6;Landroidx/compose/runtime/Composer;II)V
 	public static final fun defaultHorizontalPager ()Lkotlin/jvm/functions/Function6;
 	public static final fun defaultVerticalPager ()Lkotlin/jvm/functions/Function6;
 }
@@ -67,8 +63,8 @@ public final class com/arkivanov/decompose/extensions/compose/panels/ChildPanels
 public final class com/arkivanov/decompose/extensions/compose/panels/ChildPanelsKt {
 	public static final fun ChildPanels (Lcom/arkivanov/decompose/router/panels/ChildPanels;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsLayout;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsAnimators;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ChildPanels (Lcom/arkivanov/decompose/router/panels/ChildPanels;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsLayout;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsAnimators;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
-	public static final fun ChildPanels (Lcom/arkivanov/decompose/value/Value;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsLayout;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsAnimators;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
-	public static final fun ChildPanels (Lcom/arkivanov/decompose/value/Value;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsLayout;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsAnimators;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ChildPanels (Lkotlinx/coroutines/flow/StateFlow;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsLayout;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsAnimators;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ChildPanels (Lkotlinx/coroutines/flow/StateFlow;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsLayout;Lcom/arkivanov/decompose/extensions/compose/panels/ChildPanelsAnimators;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }
 
 public abstract interface class com/arkivanov/decompose/extensions/compose/panels/ChildPanelsLayout {
@@ -78,11 +74,11 @@ public abstract interface class com/arkivanov/decompose/extensions/compose/panel
 public final class com/arkivanov/decompose/extensions/compose/panels/ComposableSingletons$ChildPanelsKt {
 	public static final field INSTANCE Lcom/arkivanov/decompose/extensions/compose/panels/ComposableSingletons$ChildPanelsKt;
 	public fun <init> ()V
-	public final fun getLambda$-1451017226$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1505121468$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function4;
-	public final fun getLambda$-38467832$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1347981721$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1682856248$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-437010666$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$-476264870$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$1233011580$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1447542165$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$194740298$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function4;
 	public final fun getLambda$474367771$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$675638862$com_arkivanov_decompose_extensions_compose ()Lkotlin/jvm/functions/Function3;
@@ -98,7 +94,7 @@ public final class com/arkivanov/decompose/extensions/compose/panels/HorizontalC
 
 public final class com/arkivanov/decompose/extensions/compose/stack/ChildStackKt {
 	public static final fun ChildStack (Lcom/arkivanov/decompose/router/stack/ChildStack;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimation;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
-	public static final fun ChildStack (Lcom/arkivanov/decompose/value/Value;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimation;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ChildStack (Lkotlinx/coroutines/flow/StateFlow;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimation;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/arkivanov/decompose/extensions/compose/stack/animation/Direction : java/lang/Enum {

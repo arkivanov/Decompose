@@ -9,7 +9,7 @@ import com.arkivanov.decompose.router.children.NavigationSource
 import com.arkivanov.decompose.router.children.SimpleChildNavState
 import com.arkivanov.decompose.router.children.children
 import com.arkivanov.decompose.router.children.map
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 
@@ -40,7 +40,7 @@ fun <Ctx : GenericComponentContext<Ctx>, C : Any, T : Any> Ctx.childStack(
     key: String = "DefaultChildStack",
     handleBackButton: Boolean = false,
     childFactory: (configuration: C, Ctx) -> T,
-): Value<ChildStack<C, T>> =
+): StateFlow<ChildStack<C, T>> =
     childStack(
         source = source,
         initialStack = initialStack,
@@ -76,7 +76,7 @@ fun <Ctx : GenericComponentContext<Ctx>, C : Any, T : Any> Ctx.childStack(
     key: String = "DefaultChildStack",
     handleBackButton: Boolean = false,
     childFactory: (configuration: C, Ctx) -> T
-): Value<ChildStack<C, T>> =
+): StateFlow<ChildStack<C, T>> =
     childStack(
         source = source,
         serializer = serializer,
@@ -116,7 +116,7 @@ fun <Ctx : GenericComponentContext<Ctx>, C : Any, T : Any> Ctx.childStack(
     key: String = "DefaultChildStack",
     handleBackButton: Boolean = false,
     childFactory: (configuration: C, Ctx) -> T,
-): Value<ChildStack<C, T>> =
+): StateFlow<ChildStack<C, T>> =
     children(
         source = source,
         key = key,

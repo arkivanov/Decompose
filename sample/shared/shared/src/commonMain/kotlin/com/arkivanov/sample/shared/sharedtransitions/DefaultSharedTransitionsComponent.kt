@@ -9,7 +9,6 @@ import com.arkivanov.decompose.router.stack.childStackWebNavigation
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.router.webhistory.WebNavigation
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.ImageResourceId
 import com.arkivanov.sample.shared.Url
 import com.arkivanov.sample.shared.consumePathSegment
@@ -20,6 +19,7 @@ import com.arkivanov.sample.shared.sharedtransitions.SharedTransitionsComponent.
 import com.arkivanov.sample.shared.sharedtransitions.SharedTransitionsComponent.Child.PhotoChild
 import com.arkivanov.sample.shared.sharedtransitions.gallery.DefaultGalleryComponent
 import com.arkivanov.sample.shared.sharedtransitions.photo.DefaultPhotoComponent
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 
 class DefaultSharedTransitionsComponent(
@@ -47,7 +47,7 @@ class DefaultSharedTransitionsComponent(
             childFactory = ::child,
         )
 
-    override val stack: Value<ChildStack<*, Child>> = _stack
+    override val stack: StateFlow<ChildStack<*, Child>> by ::_stack
 
     @OptIn(ExperimentalDecomposeApi::class)
     override val webNavigation: WebNavigation<*> =

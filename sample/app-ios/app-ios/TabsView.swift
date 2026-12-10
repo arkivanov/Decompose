@@ -1,15 +1,16 @@
 import SwiftUI
-import Shared
+
+@_spi(com$arkivanov$decompose$ExperimentalDecomposeApi) import Shared
 
 struct TabsView: View {
-    private let component: TabsComponent
-    
+    private let component: any TabsComponent
+
     @StateValue
-    private var stack: ChildStack<AnyObject, TabsComponentChild>
-    
-    private var activeChild: TabsComponentChild { stack.active.instance }
-    
-    init(_ component: TabsComponent) {
+    private var stack: ChildStack
+
+    private var activeChild: TabsComponentChild { stack.active.instance() }
+
+    init(_ component: any TabsComponent) {
         self.component = component
         _stack = StateValue(component.stack)
     }
@@ -25,7 +26,7 @@ struct TabsView: View {
                         .labelStyle(VerticalLabelStyle())
                         .opacity(activeChild is MenuChild ? 1 : 0.5)
                 }
-                
+
                 Button(action: component.onCountersTabClicked) {
                     Label("Counters", systemImage: "123.rectangle")
                         .labelStyle(VerticalLabelStyle())
@@ -34,8 +35,8 @@ struct TabsView: View {
 
                 Button(action: component.onMultiPaneTabClicked) {
                     Label("Multi-Pane", systemImage: "list.bullet")
-                            .labelStyle(VerticalLabelStyle())
-                            .opacity(activeChild is MultiPaneChild ? 1 : 0.5)
+                        .labelStyle(VerticalLabelStyle())
+                        .opacity(activeChild is MultiPaneChild ? 1 : 0.5)
                 }
             }
         }

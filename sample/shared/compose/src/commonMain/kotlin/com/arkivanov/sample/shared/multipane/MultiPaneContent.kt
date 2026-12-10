@@ -9,6 +9,7 @@ import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,9 +21,8 @@ import com.arkivanov.decompose.extensions.compose.panels.HorizontalChildPanelsLa
 import com.arkivanov.decompose.extensions.compose.stack.animation.PredictiveBackParams
 import com.arkivanov.decompose.extensions.compose.stack.animation.fade
 import com.arkivanov.decompose.extensions.compose.stack.animation.plus
-import com.arkivanov.decompose.extensions.compose.stack.animation.scale
 import com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.materialPredictiveBackAnimatable
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.arkivanov.decompose.extensions.compose.stack.animation.scale
 import com.arkivanov.decompose.router.panels.ChildPanelsMode
 import com.arkivanov.decompose.router.panels.isSingle
 import com.arkivanov.sample.shared.multipane.author.ArticleAuthorContent
@@ -36,7 +36,7 @@ import com.arkivanov.sample.shared.utils.WebDocumentTitle
 internal fun MultiPaneContent(component: MultiPaneComponent, modifier: Modifier = Modifier) {
     WebDocumentTitle(title = "Multi-Pane Layout")
 
-    val panels by component.panels.subscribeAsState()
+    val panels by component.panels.collectAsState()
 
     Column(modifier = modifier) {
         if (!panels.mode.isSingle) {

@@ -1,9 +1,7 @@
 import SwiftUI
-import Shared
 
 struct KittenView: View {
-    
-    private let component: KittenComponent
+    private let component: any KittenComponent
     private let kittenSize: KittenSize
 
     @StateValue
@@ -11,12 +9,11 @@ struct KittenView: View {
 
     private var imageName: String {
         switch model.imageResourceId {
-        case .cat1: return "cat1"
-        case .cat2: return "cat2"
-        case .cat3: return "cat3"
-        case .cat4: return "cat4"
-        case .cat5: return "cat5"
-        default: return ""
+        case .CAT_1: return "cat1"
+        case .CAT_2: return "cat2"
+        case .CAT_3: return "cat3"
+        case .CAT_4: return "cat4"
+        case .CAT_5: return "cat5"
         }
     }
 
@@ -26,8 +23,8 @@ struct KittenView: View {
         case .small: return 10
         }
     }
-    
-    init(_ component: KittenComponent, _ kittenSize: KittenSize) {
+
+    init(_ component: any KittenComponent, _ kittenSize: KittenSize) {
         self.component = component
         self.kittenSize = kittenSize
         _model = StateValue(component.model)
@@ -36,19 +33,19 @@ struct KittenView: View {
     var body: some View {
         ZStack {
             Image(imageName)
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
+                .resizable()
+                .aspectRatio(contentMode: .fill)
             VStack {
                 Text(model.text)
-                        .padding(8)
-                        .frame(maxWidth: .infinity)
-                        .background(LinearGradient(
-                                colors: [.black.opacity(0.75), .clear],
-                                startPoint: .top,
-                                endPoint: .bottom
-                        ))
-                        .foregroundColor(.white)
-                        .modifier(AnimatableFontModifier(size: fontSize))
+                    .padding(8)
+                    .frame(maxWidth: .infinity)
+                    .background(LinearGradient(
+                        colors: [.black.opacity(0.75), .clear],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    ))
+                    .foregroundColor(.white)
+                    .modifier(AnimatableFontModifier(size: fontSize))
                 Spacer()
             }
         }

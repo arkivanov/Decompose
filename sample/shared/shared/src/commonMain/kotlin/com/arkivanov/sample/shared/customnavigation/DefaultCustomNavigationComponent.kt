@@ -7,10 +7,10 @@ import com.arkivanov.decompose.router.children.NavState
 import com.arkivanov.decompose.router.children.SimpleChildNavState
 import com.arkivanov.decompose.router.children.SimpleNavigation
 import com.arkivanov.decompose.router.children.children
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.ImageResourceId
 import com.arkivanov.sample.shared.customnavigation.CustomNavigationComponent.Children
 import com.arkivanov.sample.shared.customnavigation.CustomNavigationComponent.Mode
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 
 class DefaultCustomNavigationComponent(
@@ -20,7 +20,7 @@ class DefaultCustomNavigationComponent(
 
     private val navigation = SimpleNavigation<(NavigationState) -> NavigationState>()
 
-    private val _children: Value<Children<Config, KittenComponent>> =
+    private val _children: StateFlow<Children<Config, KittenComponent>> =
         children(
             source = navigation,
             stateSerializer = NavigationState.serializer(),
@@ -53,7 +53,7 @@ class DefaultCustomNavigationComponent(
             },
         )
 
-    override val children: Value<Children<*, KittenComponent>> = _children
+    override val children: StateFlow<Children<*, KittenComponent>> by ::_children
 
     override fun onSwitchToPagerClicked() {
         navigation.navigate { state ->

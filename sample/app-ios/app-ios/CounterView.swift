@@ -1,33 +1,25 @@
-//
-//  CounterView.swift
-//  app-ios
-//
-//  Created by Arkadii Ivanov on 13/05/2022.
-//
-
 import SwiftUI
-import Shared
 
 struct CounterView: View {
-    private let counter: CounterComponent
-    
+    private let counter: any CounterComponent
+
     @StateValue
     private var model: CounterComponentModel
-    
+
     @StateValue
-    private var dialogSlot: ChildSlot<AnyObject, DialogComponent>
-    
-    init(_ counter: CounterComponent) {
+    private var dialogSlot: ChildSlot
+
+    init(_ counter: any CounterComponent) {
         self.counter = counter
         _model = StateValue(counter.model)
         _dialogSlot = StateValue(counter.dialogSlot)
     }
-    
+
     var body: some View {
         VStack(alignment: .center, spacing: 8) {
             Text(model.title)
                 .bold()
-            
+
             Text(model.text)
 
             Button("Info", action: counter.onInfoClicked)
@@ -38,7 +30,7 @@ struct CounterView: View {
                 .disabled(!model.isBackEnabled)
         }
         .alert(
-            item: dialogSlot.child?.instance,
+            item: dialogSlot.child?.instance() as DialogComponent?,
             onDismiss: { $0.onDismissClicked() },
             title: { Text($0.title) },
             message: { Text($0.message) },
@@ -67,7 +59,6 @@ extension View {
         }
     }
 }
-
 struct CounterView_Previews: PreviewProvider {
     static var previews: some View {
         CounterView(PreviewCounterComponent())

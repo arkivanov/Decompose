@@ -1,8 +1,8 @@
 package com.arkivanov.decompose.router.webhistory
 
 import com.arkivanov.decompose.router.webhistory.WebNavigation.HistoryItem
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.NothingSerializer
@@ -12,7 +12,7 @@ internal object NoOpWebNavigation : WebNavigation<Nothing> {
     @OptIn(ExperimentalSerializationApi::class)
     override val serializer: KSerializer<Nothing> get() = NothingSerializer()
 
-    override val history: Value<List<HistoryItem<Nothing>>> = MutableValue(emptyList())
+    override val history: StateFlow<List<HistoryItem<Nothing>>> = MutableStateFlow(emptyList())
 
     override fun onBeforeNavigate(): Boolean = true
 

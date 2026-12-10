@@ -4,15 +4,16 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import com.arkivanov.decompose.ExperimentalDecomposeApi
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
 import com.arkivanov.decompose.router.items.LazyChildItems
 import com.arkivanov.decompose.router.items.setActiveItems
+import kotlinx.coroutines.Dispatchers
 
 
 /**
@@ -116,7 +117,7 @@ private fun <C : Any> ChildItemsLifecycleController(
     firstIndex: Int,
     lastIndex: Int
 ) {
-    val childItems by items.subscribeAsState()
+    val childItems by items.state.collectAsState(Dispatchers.Main.immediate)
     val configurations = childItems.items
     val itemIndexConverterRef by rememberUpdatedState(itemIndexConverter)
 

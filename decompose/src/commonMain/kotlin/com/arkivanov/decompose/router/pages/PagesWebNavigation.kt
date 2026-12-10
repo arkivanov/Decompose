@@ -2,10 +2,10 @@ package com.arkivanov.decompose.router.pages
 
 import com.arkivanov.decompose.Child
 import com.arkivanov.decompose.ExperimentalDecomposeApi
+import com.arkivanov.decompose.mapState
 import com.arkivanov.decompose.router.webhistory.WebNavigation
 import com.arkivanov.decompose.router.webhistory.WebNavigationOwner
-import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.operator.map
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
 
 /**
@@ -43,7 +43,7 @@ import kotlinx.serialization.KSerializer
 @ExperimentalDecomposeApi
 fun <C : Any, T : Any> childPagesWebNavigation(
     navigator: PagesNavigator<C>,
-    pages: Value<ChildPages<C, T>>,
+    pages: StateFlow<ChildPages<C, T>>,
     serializer: KSerializer<C>,
     pathMapper: (ChildPages<C, T>) -> String? = { null },
     parametersMapper: (ChildPages<C, T>) -> Map<String, String>? = { null },
@@ -60,9 +60,10 @@ fun <C : Any, T : Any> childPagesWebNavigation(
         childSelector = childSelector,
     )
 
+@ExperimentalDecomposeApi
 private class PagesWebNavigation<C : Any, T : Any>(
     private val navigator: PagesNavigator<C>,
-    pages: Value<ChildPages<C, T>>,
+    pages: StateFlow<ChildPages<C, T>>,
     serializer: KSerializer<C>,
     private val pathMapper: (ChildPages<C, T>) -> String?,
     private val parametersMapper: (ChildPages<C, T>) -> Map<String, String>?,
@@ -72,8 +73,8 @@ private class PagesWebNavigation<C : Any, T : Any>(
 
     override val serializer: KSerializer<Pages<C>> = Pages.serializer(serializer)
 
-    override val history: Value<List<WebNavigation.HistoryItem<Pages<C>>>> =
-        pages.map { pages ->
+    override val history: StateFlow<List<WebNavigation.HistoryItem<Pages<C>>>> =
+        pages.mapState { pages ->
             listOf(
                 WebNavigation.HistoryItem(
                     path = pathMapper(pages) ?: "",

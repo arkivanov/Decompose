@@ -2,11 +2,11 @@ package com.arkivanov.decompose.router.stack
 
 import com.arkivanov.decompose.Child
 import com.arkivanov.decompose.ExperimentalDecomposeApi
+import com.arkivanov.decompose.mapState
 import com.arkivanov.decompose.router.webhistory.WebNavigation
 import com.arkivanov.decompose.router.webhistory.WebNavigation.HistoryItem
 import com.arkivanov.decompose.router.webhistory.WebNavigationOwner
-import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.operator.map
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
 
 /**
@@ -58,7 +58,7 @@ import kotlinx.serialization.KSerializer
 @ExperimentalDecomposeApi
 fun <C : Any, T : Any> childStackWebNavigation(
     navigator: StackNavigator<C>,
-    stack: Value<ChildStack<C, T>>,
+    stack: StateFlow<ChildStack<C, T>>,
     serializer: KSerializer<C>,
     enableHistory: Boolean = true,
     pathMapper: (Child.Created<C, T>) -> String? = { null },
@@ -77,9 +77,10 @@ fun <C : Any, T : Any> childStackWebNavigation(
         childSelector = childSelector,
     )
 
+@ExperimentalDecomposeApi
 private class StackWebNavigation<C : Any, T : Any>(
     private val navigator: StackNavigator<C>,
-    stack: Value<ChildStack<C, T>>,
+    stack: StateFlow<ChildStack<C, T>>,
     override val serializer: KSerializer<C>,
     private val enableHistory: Boolean,
     private val pathMapper: (Child.Created<C, T>) -> String?,
@@ -88,7 +89,7 @@ private class StackWebNavigation<C : Any, T : Any>(
     private val childSelector: (Child.Created<C, T>) -> WebNavigationOwner?,
 ) : WebNavigation<C> {
 
-    override val history: Value<List<HistoryItem<C>>> = stack.map { it.toHistory() }
+    override val history: StateFlow<List<HistoryItem<C>>> = stack.mapState { it.toHistory() }
 
     private fun ChildStack<C, T>.toHistory(): List<HistoryItem<C>> =
         (if (enableHistory) items else items.takeLast(1)).map { child ->

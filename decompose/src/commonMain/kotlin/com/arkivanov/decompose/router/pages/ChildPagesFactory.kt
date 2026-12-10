@@ -9,7 +9,7 @@ import com.arkivanov.decompose.router.children.NavigationSource
 import com.arkivanov.decompose.router.children.SimpleChildNavState
 import com.arkivanov.decompose.router.children.children
 import com.arkivanov.decompose.router.children.map
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
 
 /**
@@ -46,7 +46,7 @@ fun <Ctx : GenericComponentContext<Ctx>, C : Any, T : Any> Ctx.childPages(
     pageStatus: (index: Int, Pages<C>) -> Status = ::getDefaultPageStatus,
     handleBackButton: Boolean = false,
     childFactory: (configuration: C, Ctx) -> T,
-): Value<ChildPages<C, T>> =
+): StateFlow<ChildPages<C, T>> =
     childPages(
         source = source,
         stateSaver = serializer?.let { NavStateSaver(Pages.serializer(it)) },
@@ -94,7 +94,7 @@ fun <Ctx : GenericComponentContext<Ctx>, C : Any, T : Any> Ctx.childPages(
     pageStatus: (index: Int, Pages<C>) -> Status = ::getDefaultPageStatus,
     handleBackButton: Boolean = false,
     childFactory: (configuration: C, Ctx) -> T,
-): Value<ChildPages<C, T>> =
+): StateFlow<ChildPages<C, T>> =
     children(
         source = source,
         key = key,

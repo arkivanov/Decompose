@@ -12,7 +12,7 @@ import com.arkivanov.decompose.router.children.SimpleChildNavState
 import com.arkivanov.decompose.router.children.children
 import com.arkivanov.decompose.router.children.map
 import com.arkivanov.decompose.router.panels.PanelsNavigation.Event
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.NothingSerializer
@@ -51,7 +51,7 @@ fun <Ctx : GenericComponentContext<Ctx>, MC : Any, MT : Any, DC : Any, DT : Any>
     handleBackButton: Boolean = false,
     mainFactory: (configuration: MC, Ctx) -> MT,
     detailsFactory: (configuration: DC, Ctx) -> DT,
-): Value<ChildPanels<MC, MT, DC, DT, Nothing, Nothing>> =
+): StateFlow<ChildPanels<MC, MT, DC, DT, Nothing, Nothing>> =
     childPanels(
         source = source,
         initialPanels = initialPanels,
@@ -100,7 +100,7 @@ fun <Ctx : GenericComponentContext<Ctx>, MC : Any, MT : Any, DC : Any, DT : Any>
     handleBackButton: Boolean = false,
     mainFactory: (configuration: MC, Ctx) -> MT,
     detailsFactory: (configuration: DC, Ctx) -> DT,
-): Value<ChildPanels<MC, MT, DC, DT, Nothing, Nothing>> =
+): StateFlow<ChildPanels<MC, MT, DC, DT, Nothing, Nothing>> =
     childPanels(
         source = source,
         initialPanels = initialPanels,
@@ -148,7 +148,7 @@ fun <Ctx : GenericComponentContext<Ctx>, MC : Any, MT : Any, DC : Any, DT : Any,
     mainFactory: (configuration: MC, Ctx) -> MT,
     detailsFactory: (configuration: DC, Ctx) -> DT,
     extraFactory: (configuration: EC, Ctx) -> ET,
-): Value<ChildPanels<MC, MT, DC, DT, EC, ET>> =
+): StateFlow<ChildPanels<MC, MT, DC, DT, EC, ET>> =
     childPanels(
         source = source,
         initialPanels = initialPanels,
@@ -201,7 +201,7 @@ fun <Ctx : GenericComponentContext<Ctx>, MC : Any, MT : Any, DC : Any, DT : Any,
     mainFactory: (configuration: MC, Ctx) -> MT,
     detailsFactory: (configuration: DC, Ctx) -> DT,
     extraFactory: (configuration: EC, Ctx) -> ET,
-): Value<ChildPanels<MC, MT, DC, DT, EC, ET>> =
+): StateFlow<ChildPanels<MC, MT, DC, DT, EC, ET>> =
     children(
         source = source,
         key = key,

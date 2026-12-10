@@ -1,10 +1,10 @@
 package com.arkivanov.sample.shared.multipane.list
 
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 
 interface ArticleListComponent {
 
-    val models: Value<Model>
+    val models: StateFlow<Model>
 
     fun onArticleClicked(article: Article)
 
