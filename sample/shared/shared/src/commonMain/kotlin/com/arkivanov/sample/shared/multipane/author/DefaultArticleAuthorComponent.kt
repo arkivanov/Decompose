@@ -1,9 +1,6 @@
 package com.arkivanov.sample.shared.multipane.author
 
 import com.arkivanov.decompose.ComponentContext
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.update
 import com.arkivanov.sample.shared.disposableScope
 import com.arkivanov.sample.shared.multipane.author.ArticleAuthorComponent.Author
 import com.arkivanov.sample.shared.multipane.author.ArticleAuthorComponent.Model
@@ -11,6 +8,9 @@ import com.arkivanov.sample.shared.multipane.database.ArticleDatabase
 import com.arkivanov.sample.shared.multipane.database.AuthorEntity
 import com.badoo.reaktive.disposable.scope.DisposableScope
 import com.badoo.reaktive.observable.Observable
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 
 internal class DefaultArticleAuthorComponent(
     componentContext: ComponentContext,
@@ -22,7 +22,7 @@ internal class DefaultArticleAuthorComponent(
 ) : ArticleAuthorComponent, ComponentContext by componentContext, DisposableScope by componentContext.disposableScope() {
 
     private val _models =
-        MutableValue(
+        MutableStateFlow(
             Model(
                 isToolbarVisible = false,
                 isCloseButtonVisible = false,
@@ -30,7 +30,7 @@ internal class DefaultArticleAuthorComponent(
             )
         )
 
-    override val models: Value<Model> = _models
+    override val models: StateFlow<Model> by ::_models
 
     init {
         isToolbarVisible.subscribeScoped { isVisible ->

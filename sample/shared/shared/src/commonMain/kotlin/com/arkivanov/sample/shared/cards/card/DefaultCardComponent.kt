@@ -1,9 +1,6 @@
 package com.arkivanov.sample.shared.cards.card
 
 import com.arkivanov.decompose.ComponentContext
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.addObserver
 import com.arkivanov.essenty.statekeeper.ExperimentalStateKeeperApi
 import com.arkivanov.essenty.statekeeper.saveable
@@ -18,6 +15,9 @@ import com.badoo.reaktive.scheduler.Scheduler
 import com.badoo.reaktive.scheduler.mainScheduler
 import com.badoo.reaktive.subject.behavior.BehaviorObservable
 import com.badoo.reaktive.subject.behavior.BehaviorSubject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.serialization.builtins.serializer
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -35,8 +35,8 @@ class DefaultCardComponent(
         }
     }
 
-    private val _model = MutableValue(Model(color = color, title = number.toString()))
-    override val model: Value<Model> = _model
+    private val _model = MutableStateFlow(Model(color = color, title = number.toString()))
+    override val model: StateFlow<Model> = _model
 
     init {
         handler.count.subscribeScoped { count ->
@@ -47,10 +47,6 @@ class DefaultCardComponent(
             onStart = handler::start,
             onStop = handler::stop,
         )
-    }
-
-    private fun setStatus(status: String) {
-        _model.update { it.copy(status = "Status: $status") }
     }
 
     private class Handler(

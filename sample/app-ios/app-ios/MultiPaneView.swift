@@ -1,46 +1,41 @@
-//
-//  MultiPaneView.swift
-//  app-ios
-//
-//  Created by Arkadii Ivanov on 13/05/2022.
-//
-
 import SwiftUI
-import Shared
+
+@_spi(com$arkivanov$decompose$ExperimentalDecomposeApi) import Shared
+@_spi(com$arkivanov$decompose$ExperimentalDecomposeApi) import Decompose
 
 private let listPaneWeight = CGFloat(0.3)
 private let detailsPaneWeight = CGFloat(0.4)
 private let authorPaneWeight = CGFloat(0.3)
 
 struct MultiPaneView: View {
-    private let component: MultiPaneComponent
-    
+    private let component: any MultiPaneComponent
+
     @StateValue
-    private var panels: ChildPanels<AnyObject, ArticleListComponent, AnyObject, ArticleDetailsComponent, AnyObject, ArticleAuthorComponent>
-    
+    private var panels: ChildPanels
+
     private var mode: ChildPanelsMode { panels.mode }
-    private var listComponent: ArticleListComponent { panels.main.instance }
-    private var detailsComponent: ArticleDetailsComponent? { panels.details?.instance }
-    private var authorComponent: ArticleAuthorComponent? { panels.extra?.instance }
-    
-    init(_ component: MultiPaneComponent) {
+    private var listComponent: any ArticleListComponent { panels.main.instance() }
+    private var detailsComponent: (any ArticleDetailsComponent)? { panels.details?.instance() }
+    private var authorComponent: (any ArticleAuthorComponent)? { panels.extra?.instance() }
+
+    init(_ component: any MultiPaneComponent) {
         self.component = component
         _panels = StateValue(component.panels)
     }
-    
+
     var body: some View {
         ZStack(alignment: .top) {
             ListPane(
                 listComponent: listComponent,
                 mode: mode,
-                isVisible: (mode != .single) || (detailsComponent == nil)
+                isVisible: (mode != .SINGLE) || (detailsComponent == nil)
             )
-            
+
             DetailsPane(
                 detailsComponent: detailsComponent,
                 mode: mode
             )
-            
+
             AuthorPane(
                 authorComponent: authorComponent,
                 mode: mode
@@ -54,17 +49,17 @@ struct MultiPaneView: View {
 }
 
 struct ListPane: View {
-    let listComponent: ArticleListComponent
+    let listComponent: any ArticleListComponent
     let mode: ChildPanelsMode
     let isVisible: Bool
-    
+
     var body: some View {
         GeometryReader { metrics in
             HStack {
                 ArticleListView(listComponent)
-                    .frame(width: mode == .single ? metrics.size.width : metrics.size.width * listPaneWeight)
-                
-                if (mode != .single) {
+                    .frame(width: mode == .SINGLE ? metrics.size.width : metrics.size.width * listPaneWeight)
+
+                if mode != .SINGLE {
                     Spacer().frame(width: metrics.size.width * (detailsPaneWeight + authorPaneWeight))
                 }
             }
@@ -73,29 +68,28 @@ struct ListPane: View {
 }
 
 struct DetailsPane: View {
-    let detailsComponent: ArticleDetailsComponent?
+    let detailsComponent: (any ArticleDetailsComponent)?
     let mode: ChildPanelsMode
-    
+
     var body: some View {
-        if (detailsComponent != nil) {
+        if detailsComponent != nil {
             GeometryReader { metrics in
                 HStack {
-                    if (mode != .single) {
+                    if mode != .SINGLE {
                         Spacer().frame(width: metrics.size.width * listPaneWeight)
                     }
-                    
+
                     let width = switch mode {
-                        case .single: metrics.size.width
-                        case .dual: metrics.size.width * (detailsPaneWeight + authorPaneWeight)
-                        case .triple: metrics.size.width * detailsPaneWeight
-                        default: metrics.size.width
+                    case .SINGLE: metrics.size.width
+                    case .DUAL: metrics.size.width * (detailsPaneWeight + authorPaneWeight)
+                    case .TRIPLE: metrics.size.width * detailsPaneWeight
                     }
-                    
+
                     ArticleDetailsView(detailsComponent!)
                         .frame(width: width)
                         .background(.background)
-                    
-                    if (mode == .triple) {
+
+                    if mode == .TRIPLE {
                         Spacer().frame(width: metrics.size.width * authorPaneWeight)
                     }
                 }
@@ -107,28 +101,27 @@ struct DetailsPane: View {
 }
 
 struct AuthorPane: View {
-    let authorComponent: ArticleAuthorComponent?
+    let authorComponent: (any ArticleAuthorComponent)?
     let mode: ChildPanelsMode
-    
+
     var body: some View {
-        if (authorComponent != nil) {
+        if authorComponent != nil {
             GeometryReader { metrics in
                 HStack {
-                    if (mode != .single) {
+                    if mode != .SINGLE {
                         Spacer().frame(width: metrics.size.width * listPaneWeight)
                     }
-                    
-                    if (mode == .triple) {
+
+                    if mode == .TRIPLE {
                         Spacer().frame(width: metrics.size.width * detailsPaneWeight)
                     }
-                    
+
                     let width = switch mode {
-                        case .single: metrics.size.width
-                        case .dual: metrics.size.width * (detailsPaneWeight + authorPaneWeight)
-                        case .triple: metrics.size.width * authorPaneWeight
-                        default: metrics.size.width
+                    case .SINGLE: metrics.size.width
+                    case .DUAL: metrics.size.width * (detailsPaneWeight + authorPaneWeight)
+                    case .TRIPLE: metrics.size.width * authorPaneWeight
                     }
-                    
+
                     ArticleAuthorView(authorComponent!)
                         .frame(width: width)
                         .background(.background)
@@ -141,10 +134,10 @@ struct AuthorPane: View {
 }
 
 private func requiredMode() -> ChildPanelsMode {
-    return if (UIDevice.current.userInterfaceIdiom == .pad) {
-        UIDevice.current.orientation.isLandscape ? .triple : .dual
+    if UIDevice.current.userInterfaceIdiom == .pad {
+        return UIDevice.current.orientation.isLandscape ? .TRIPLE : .DUAL
     } else {
-        UIDevice.current.orientation.isLandscape ? .dual : .single
+        return UIDevice.current.orientation.isLandscape ? .DUAL : .SINGLE
     }
 }
 

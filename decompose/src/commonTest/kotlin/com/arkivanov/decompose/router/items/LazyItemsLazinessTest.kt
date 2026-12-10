@@ -2,9 +2,9 @@ package com.arkivanov.decompose.router.items
 
 import androidx.lifecycle.Lifecycle
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.decompose.router.Component
 import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
+import com.arkivanov.essenty.lifecycle.resumed
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -18,7 +18,7 @@ class LazyItemsLazinessTest {
     fun WHEN_created_with_initial_items_THEN_get_returns_components() {
         val items = ctx.childLazyItems<Int>(initialItems = listOf(1, 2, 3))
 
-        val instances = items.value.items.map(items::get)
+        val instances = items.state.value.items.map(items::get)
 
         assertEquals(listOf(1, 2, 3), instances.map(Component<Int>::config))
     }
@@ -27,8 +27,8 @@ class LazyItemsLazinessTest {
     fun WHEN_created_with_initial_items_THEN_get_returns_same_components() {
         val items = ctx.childLazyItems<Int>(initialItems = listOf(1, 2, 3))
 
-        val instances1 = items.value.items.map(items::get)
-        val instances2 = items.value.items.map(items::get)
+        val instances1 = items.state.value.items.map(items::get)
+        val instances2 = items.state.value.items.map(items::get)
 
         assertEquals(instances1, instances2)
     }
@@ -37,7 +37,7 @@ class LazyItemsLazinessTest {
     fun WHEN_created_with_initial_items_THEN_get_returns_components_with_correct_lifecycles() {
         val items = ctx.childLazyItems<Int>(initialItems = listOf(1, 2, 3))
 
-        val (child1, child2, child3) = items.value.items.map(items::get)
+        val (child1, child2, child3) = items.state.value.items.map(items::get)
 
         assertEquals(Lifecycle.State.CREATED, child1.lifecycle.currentState)
         assertEquals(Lifecycle.State.CREATED, child2.lifecycle.currentState)
@@ -56,7 +56,7 @@ class LazyItemsLazinessTest {
                 ),
             )
 
-        val instances = items.value.items.map(items::get)
+        val instances = items.state.value.items.map(items::get)
 
         assertEquals(listOf(1, 2, 3, 4, 5), instances.map(Component<Int>::config))
     }
@@ -73,8 +73,8 @@ class LazyItemsLazinessTest {
                 ),
             )
 
-        val instances1 = items.value.items.map(items::get)
-        val instances2 = items.value.items.map(items::get)
+        val instances1 = items.state.value.items.map(items::get)
+        val instances2 = items.state.value.items.map(items::get)
 
         assertEquals(instances1, instances2)
     }
@@ -91,7 +91,7 @@ class LazyItemsLazinessTest {
                 ),
             )
 
-        val (child1, child2, child3, child4, child5) = items.value.items.map(items::get)
+        val (child1, child2, child3, child4, child5) = items.state.value.items.map(items::get)
 
         assertEquals(Lifecycle.State.CREATED, child1.lifecycle.currentState)
         assertEquals(Lifecycle.State.CREATED, child2.lifecycle.currentState)
@@ -123,7 +123,7 @@ class LazyItemsLazinessTest {
             )
         }
 
-        val instances = items.value.items.map(items::get)
+        val instances = items.state.value.items.map(items::get)
 
         assertEquals(listOf(1, 2, 3, 4, 5), instances.map(Component<Int>::config))
     }
@@ -151,8 +151,8 @@ class LazyItemsLazinessTest {
             )
         }
 
-        val instances1 = items.value.items.map(items::get)
-        val instances2 = items.value.items.map(items::get)
+        val instances1 = items.state.value.items.map(items::get)
+        val instances2 = items.state.value.items.map(items::get)
 
         assertEquals(instances1, instances2)
     }
@@ -180,7 +180,7 @@ class LazyItemsLazinessTest {
             )
         }
 
-        val (child1, child2, child3, child4, child5) = items.value.items.map(items::get)
+        val (child1, child2, child3, child4, child5) = items.state.value.items.map(items::get)
 
         assertEquals(Lifecycle.State.STARTED, child1.lifecycle.currentState)
         assertEquals(Lifecycle.State.CREATED, child2.lifecycle.currentState)
@@ -214,7 +214,7 @@ class LazyItemsLazinessTest {
             )
         }
 
-        val instances = items.value.items.map(items::get)
+        val instances = items.state.value.items.map(items::get)
 
         assertEquals(listOf(1, 6, 7, 8, 9), instances.map(Component<Int>::config))
     }
@@ -244,8 +244,8 @@ class LazyItemsLazinessTest {
             )
         }
 
-        val instances1 = items.value.items.map(items::get)
-        val instances2 = items.value.items.map(items::get)
+        val instances1 = items.state.value.items.map(items::get)
+        val instances2 = items.state.value.items.map(items::get)
 
         assertEquals(instances1, instances2)
     }
@@ -275,7 +275,7 @@ class LazyItemsLazinessTest {
             )
         }
 
-        val (child1, child6, child7, child8, child9) = items.value.items.map(items::get)
+        val (child1, child6, child7, child8, child9) = items.state.value.items.map(items::get)
 
         assertEquals(Lifecycle.State.RESUMED, child1.lifecycle.currentState)
         assertEquals(Lifecycle.State.CREATED, child6.lifecycle.currentState)

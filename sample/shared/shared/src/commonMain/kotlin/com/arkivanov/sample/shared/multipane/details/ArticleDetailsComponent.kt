@@ -1,10 +1,10 @@
 package com.arkivanov.sample.shared.multipane.details
 
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 
 interface ArticleDetailsComponent {
 
-    val models: Value<Model>
+    val models: StateFlow<Model>
 
     fun onAuthorClicked()
     fun onCloseClicked()

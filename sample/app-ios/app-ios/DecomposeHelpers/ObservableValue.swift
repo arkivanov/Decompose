@@ -1,25 +1,25 @@
-//
-//  ObservableValue.swift
-//  app-ios
-//
-//  Created by Arkadii Ivanov on 13/05/2022.
-//
-
 import SwiftUI
-import Shared
+import KotlinCoroutineSupport
 
-public class ObservableValue<T : AnyObject> : ObservableObject {
+public class ObservableValue<T>: ObservableObject {
     @Published
     var value: T
 
-    private var cancellation: Cancellation?
-    
-    init(_ value: Value<T>) {
-        self.value = value.value
-        self.cancellation = value.subscribe { [weak self] value in self?.value = value }
+    private var task: Task<Void, Never>?
+
+    init(_ flow: any KotlinTypedStateFlow<T>) {
+        self.value = flow.value
+        self.task = Task { @MainActor [weak self] in
+            do {
+                for try await next in flow.asAsyncSequence() {
+                    self?.value = next
+                }
+            } catch {
+            }
+        }
     }
 
     deinit {
-        cancellation?.cancel()
+        task?.cancel()
     }
 }

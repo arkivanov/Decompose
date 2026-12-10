@@ -1,12 +1,12 @@
 package com.arkivanov.decompose.router.panels
 
 import com.arkivanov.decompose.ExperimentalDecomposeApi
+import com.arkivanov.decompose.mapState
 import com.arkivanov.decompose.router.pages.PagesNavigator
 import com.arkivanov.decompose.router.webhistory.WebNavigation
 import com.arkivanov.decompose.router.webhistory.WebNavigation.HistoryItem
 import com.arkivanov.decompose.router.webhistory.WebNavigationOwner
-import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.operator.map
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -52,7 +52,7 @@ import kotlinx.serialization.builtins.NothingSerializer
 @ExperimentalDecomposeApi
 fun <MC : Any, MT : Any, DC : Any, DT : Any> childPanelsWebNavigation(
     navigator: PanelsNavigator<MC, DC, Nothing>,
-    panels: Value<ChildPanels<MC, MT, DC, DT, Nothing, Nothing>>,
+    panels: StateFlow<ChildPanels<MC, MT, DC, DT, Nothing, Nothing>>,
     serializers: Pair<KSerializer<MC>, KSerializer<DC>>,
     pathMapper: (ChildPanels<MC, MT, DC, DT, Nothing, Nothing>) -> String? = { null },
     parametersMapper: (ChildPanels<MC, MT, DC, DT, Nothing, Nothing>) -> Map<String, String>? = { null },
@@ -108,7 +108,7 @@ fun <MC : Any, MT : Any, DC : Any, DT : Any> childPanelsWebNavigation(
 @ExperimentalDecomposeApi
 fun <MC : Any, MT : Any, DC : Any, DT : Any, EC : Any, ET : Any> childPanelsWebNavigation(
     navigator: PanelsNavigator<MC, DC, EC>,
-    panels: Value<ChildPanels<MC, MT, DC, DT, EC, ET>>,
+    panels: StateFlow<ChildPanels<MC, MT, DC, DT, EC, ET>>,
     serializers: Triple<KSerializer<MC>, KSerializer<DC>, KSerializer<EC>>,
     pathMapper: (ChildPanels<MC, MT, DC, DT, EC, ET>) -> String? = { null },
     parametersMapper: (ChildPanels<MC, MT, DC, DT, EC, ET>) -> Map<String, String>? = { null },
@@ -127,9 +127,10 @@ fun <MC : Any, MT : Any, DC : Any, DT : Any, EC : Any, ET : Any> childPanelsWebN
         childSelector = childSelector,
     )
 
+@ExperimentalDecomposeApi
 private class PanelsWebNavigation<MC : Any, out MT : Any, DC : Any, out DT : Any, EC : Any, out ET : Any>(
     private val navigator: PanelsNavigator<MC, DC, EC>,
-    panels: Value<ChildPanels<MC, MT, DC, DT, EC, ET>>,
+    panels: StateFlow<ChildPanels<MC, MT, DC, DT, EC, ET>>,
     mainSerializer: KSerializer<MC>,
     detailsSerializer: KSerializer<DC>,
     extraSerializer: KSerializer<EC>,
@@ -142,8 +143,8 @@ private class PanelsWebNavigation<MC : Any, out MT : Any, DC : Any, out DT : Any
     override val serializer: KSerializer<HistoryItemKey<MC, DC, EC>> =
         HistoryItemKey.serializer(mainSerializer, detailsSerializer, extraSerializer)
 
-    override val history: Value<List<HistoryItem<HistoryItemKey<MC, DC, EC>>>> =
-        panels.map { panels ->
+    override val history: StateFlow<List<HistoryItem<HistoryItemKey<MC, DC, EC>>>> =
+        panels.mapState { panels ->
             listOf(
                 HistoryItem(
                     path = pathMapper(panels) ?: "",

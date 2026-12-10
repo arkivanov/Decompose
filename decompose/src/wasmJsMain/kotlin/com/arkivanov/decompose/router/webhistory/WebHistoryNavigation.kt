@@ -1,16 +1,18 @@
 package com.arkivanov.decompose.router.webhistory
 
-import com.arkivanov.decompose.Cancellation
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.JsonString
 import com.arkivanov.decompose.decodeSavedState
 import com.arkivanov.decompose.saveState
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.statekeeper.StateKeeperDispatcherOwner
 import kotlinx.browser.sessionStorage
 import kotlinx.browser.window
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import org.w3c.dom.get
 import org.w3c.dom.set
 
@@ -35,7 +37,7 @@ fun <Ctx, T : WebNavigationOwner> withWebHistory(
     createComponentContext: (savedState: SerializableContainer?) -> Ctx,
     destroyComponentContext: (Ctx) -> Unit,
     componentFactory: (Ctx, deepLink: String?) -> T,
-): Value<T> where Ctx : StateKeeperDispatcherOwner {
+): StateFlow<T> where Ctx : LifecycleOwner, Ctx : StateKeeperDispatcherOwner {
     fun clearSavedState() {
         sessionStorage.removeItem(KEY_SAVED_STATE)
         sessionStorage.removeItem(KEY_SAVED_URL)
@@ -61,6 +63,7 @@ fun <Ctx, T : WebNavigationOwner> withWebHistory(
     window.onpagehide =
         {
             saveState()
+            null
         }
 
     window.onpageshow =
@@ -68,26 +71,28 @@ fun <Ctx, T : WebNavigationOwner> withWebHistory(
             if (event.persisted) {
                 clearSavedState()
             }
+            null
         }
 
     val browserHistory = DefaultBrowserHistory(schemaVersion = schemaVersion)
-    val root = MutableValue(componentFactory(componentContext, window.location.href.takeIf { isNewUrl || (savedState == null) }))
-    var cancellation: Cancellation? = null
+    val root = MutableStateFlow(componentFactory(componentContext, window.location.href.takeIf { isNewUrl || (savedState == null) }))
 
-    root.subscribe {
-        cancellation?.cancel()
-
-        cancellation =
+    fun subscribe() {
+        componentContext.lifecycleScope.launch {
             enableWebHistory(
-                navigation = it.webNavigation,
+                navigation = root.value.webNavigation,
                 browserHistory = browserHistory,
                 onRecreate = {
                     destroyComponentContext(componentContext)
                     componentContext = createComponentContext(null)
                     root.value = componentFactory(componentContext, window.location.href)
+                    subscribe()
                 },
             )
+        }
     }
+
+    subscribe()
 
     return root
 }

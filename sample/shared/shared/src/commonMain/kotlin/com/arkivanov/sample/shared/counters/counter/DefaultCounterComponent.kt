@@ -6,18 +6,18 @@ import com.arkivanov.decompose.router.slot.SlotNavigation
 import com.arkivanov.decompose.router.slot.activate
 import com.arkivanov.decompose.router.slot.childSlot
 import com.arkivanov.decompose.router.slot.dismiss
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.operator.map
-import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.viewmodel.retainedCloseable
 import com.arkivanov.sample.shared.counters.counter.CounterComponent.Model
 import com.arkivanov.sample.shared.dialog.DefaultDialogComponent
 import com.arkivanov.sample.shared.dialog.DialogComponent
+import com.arkivanov.sample.shared.mapState
 import com.badoo.reaktive.disposable.scope.DisposableScope
 import com.badoo.reaktive.observable.observableInterval
 import com.badoo.reaktive.scheduler.Scheduler
 import com.badoo.reaktive.scheduler.mainScheduler
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.serialization.Serializable
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -38,7 +38,7 @@ internal class DefaultCounterComponent(
             )
         }
 
-    override val model: Value<Model> = handler.state.map { it.toModel() }
+    override val model: StateFlow<Model> = handler.state.mapState { it.toModel() }
 
     private val dialogNavigation = SlotNavigation<DialogConfig>()
 
@@ -56,7 +56,7 @@ internal class DefaultCounterComponent(
             }
         )
 
-    override val dialogSlot: Value<ChildSlot<*, DialogComponent>> = _dialogSlot
+    override val dialogSlot: StateFlow<ChildSlot<*, DialogComponent>> by ::_dialogSlot
 
     override fun onInfoClicked() {
         dialogNavigation.activate(DialogConfig(count = handler.state.value.count))
@@ -102,7 +102,7 @@ internal class DefaultCounterComponent(
         initialState: State,
         tickScheduler: Scheduler,
     ) : AutoCloseable, DisposableScope by DisposableScope() {
-        val state: MutableValue<State> = MutableValue(initialState)
+        val state: MutableStateFlow<State> = MutableStateFlow(initialState)
 
         init {
             observableInterval(period = 250.milliseconds, scheduler = tickScheduler).subscribeScoped {

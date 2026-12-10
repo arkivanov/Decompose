@@ -1,21 +1,14 @@
 package com.arkivanov.sample.shared
 
-import com.arkivanov.decompose.value.Value
-import com.badoo.reaktive.base.setCancellable
-import com.badoo.reaktive.observable.Observable
-import com.badoo.reaktive.observable.observable
-import com.badoo.reaktive.subject.behavior.BehaviorObservable
-
-internal fun <T : Any> Value<T>.asObservable(): BehaviorObservable<T> =
-    object : BehaviorObservable<T>, Observable<T> by asObservableInternal() {
-        override val value: T get() = this@asObservable.value
-    }
-
-private fun <T : Any> Value<T>.asObservableInternal(): Observable<T> =
-    observable { emitter ->
-        val cancellation = subscribe(emitter::onNext)
-        emitter.setCancellable(cancellation::cancel)
-    }
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.coroutineScope
+import androidx.lifecycle.flowWithLifecycle
+import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
+import kotlinx.coroutines.flow.FlowCollector
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.updateAndGet
+import kotlinx.coroutines.launch
 
 internal fun String.snakeCase(): String =
     buildString {
@@ -27,3 +20,29 @@ internal fun String.snakeCase(): String =
             append(c.lowercaseChar())
         }
     }
+
+internal fun <T> StateFlow<T>.collect(lifecycle: Lifecycle, collector: FlowCollector<T>) {
+    lifecycle.coroutineScope.launch {
+        flowWithLifecycle(lifecycle).collect(collector)
+    }
+}
+
+internal fun <T : Any, R : Any> StateFlow<T>.mapState(mapper: (T) -> R): StateFlow<R> =
+    MappedStateFlow(this, mapper)
+
+@OptIn(ExperimentalForInheritanceCoroutinesApi::class)
+private class MappedStateFlow<T : Any, out R : Any>(
+    private val upstream: StateFlow<T>,
+    private val mapper: (T) -> R,
+) : StateFlow<R> {
+    private val lastValues by lazy { MutableStateFlow(upstream.value to mapper(upstream.value)) } // AtomicReference is experimental
+    override val value: R get() = mapCached(upstream.value)
+    override val replayCache: List<R> get() = listOf(value)
+
+    private fun mapCached(value: T): R =
+        lastValues.updateAndGet { if (value !== it.first) value to mapper(value) else it }.second
+
+    override suspend fun collect(collector: FlowCollector<R>): Nothing {
+        upstream.collect { collector.emit(mapCached(it)) }
+    }
+}

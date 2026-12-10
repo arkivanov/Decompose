@@ -1,10 +1,9 @@
 import SwiftUI
 import UIKit
-import Shared
 
 struct StackView<T: AnyObject, Content: View>: View {
     @StateValue
-    var stackValue: ChildStack<AnyObject, T>
+    var stackValue: ChildStack
 
     var getTitle: (T) -> String
     var onBack: (_ toIndex: Int32) -> Void
@@ -12,7 +11,7 @@ struct StackView<T: AnyObject, Content: View>: View {
     @ViewBuilder
     var childContent: (T) -> Content
     
-    private var stack: [Child<AnyObject, T>] { stackValue.items }
+    private var stack: [Child.Created] { stackValue.items }
 
     var body: some View {
         // iOS 16.0 has an issue with swipe back see https://stackoverflow.com/questions/73978107/incomplete-swipe-back-gesture-causes-navigationpath-mismanagement
@@ -23,14 +22,14 @@ struct StackView<T: AnyObject, Content: View>: View {
                     set: { updatedPath in onBack(Int32(updatedPath.count)) }
                 )
             ) {
-                childContent(stack.first!.instance!)
-                    .navigationDestination(for: Child<AnyObject, T>.self) {
-                        childContent($0.instance!)
+                childContent(stack.first!.instance())
+                    .navigationDestination(for: Child.Created.self) {
+                        childContent($0.instance())
                     }
             }
         } else {
             StackInteropView(
-                components: stack.map { $0.instance! },
+                components: stack.map { $0.instance() },
                 getTitle: getTitle,
                 onBack: onBack,
                 childContent: childContent

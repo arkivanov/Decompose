@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -47,7 +48,6 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import com.arkivanov.decompose.Child
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.sample.shared.cards.card.CardComponent
 import com.arkivanov.sample.shared.cards.card.CardContent
 import com.arkivanov.sample.shared.utils.TopAppBar
@@ -58,7 +58,7 @@ import com.arkivanov.sample.shared.utils.toPx
 internal fun CardsContent(component: CardsComponent, modifier: Modifier = Modifier) {
     WebDocumentTitle(title = "Cards")
 
-    val stack by component.stack.subscribeAsState()
+    val stack by component.stack.collectAsState()
 
     Column(modifier = modifier) {
         TopAppBar(title = "Cards")

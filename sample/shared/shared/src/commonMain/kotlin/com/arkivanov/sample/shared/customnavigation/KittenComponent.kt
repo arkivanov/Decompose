@@ -1,11 +1,11 @@
 package com.arkivanov.sample.shared.customnavigation
 
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.ImageResourceId
+import kotlinx.coroutines.flow.StateFlow
 
 interface KittenComponent {
 
-    val model: Value<Model>
+    val model: StateFlow<Model>
 
     data class Model(
         val imageResourceId: ImageResourceId,

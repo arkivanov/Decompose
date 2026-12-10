@@ -2,9 +2,9 @@ package com.arkivanov.decompose.router.pages
 
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.decompose.testutils.getValue
-import com.arkivanov.decompose.value.Value
+import com.arkivanov.essenty.lifecycle.resumed
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.builtins.serializer
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -36,7 +36,7 @@ class ChildPagesIntegrationTest {
     private fun ComponentContext.childPages(
         initialPages: Pages<Int> = Pages(),
         persistent: Boolean = true,
-    ): Value<ChildPages<Int, Any>> =
+    ): StateFlow<ChildPages<Int, Any>> =
         childPages(
             source = navigation,
             serializer = Int.serializer().takeIf { persistent },

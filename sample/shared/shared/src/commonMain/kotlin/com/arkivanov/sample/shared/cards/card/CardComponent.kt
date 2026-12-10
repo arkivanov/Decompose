@@ -1,10 +1,10 @@
 package com.arkivanov.sample.shared.cards.card
 
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 
 interface CardComponent {
 
-    val model: Value<Model>
+    val model: StateFlow<Model>
 
     data class Model(
         val color: Long,

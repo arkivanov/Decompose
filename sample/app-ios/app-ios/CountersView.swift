@@ -1,29 +1,21 @@
-//
-//  CountersView.swift
-//  app-ios
-//
-//  Created by Arkadii Ivanov on 13/05/2022.
-//
-
 import SwiftUI
-import Shared
 
 struct CountersView: View {
-    private let counters: CountersComponent
-    
+    private let counters: any CountersComponent
+
     @StateValue
-    private var stack: ChildStack<AnyObject, CounterComponent>
-    
-    private var activeChild: ChildCreated<AnyObject, CounterComponent> { stack.active }
-    
-    init(_ counters: CountersComponent) {
+    private var stack: ChildStack
+
+    private var activeChild: Child.Created { stack.active }
+
+    init(_ counters: any CountersComponent) {
         self.counters = counters
         _stack = StateValue(counters.stack)
     }
 
     var body: some View {
-        CounterView(activeChild.instance)
-            .id(activeChild.configuration.hash)
+        CounterView(activeChild.instance())
+            .id(activeChild.key)
     }
 }
 

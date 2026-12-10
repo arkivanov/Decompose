@@ -9,7 +9,7 @@ import com.arkivanov.decompose.router.children.NavigationSource
 import com.arkivanov.decompose.router.children.SimpleChildNavState
 import com.arkivanov.decompose.router.children.children
 import com.arkivanov.decompose.router.children.mapNullable
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
 
 /**
@@ -36,7 +36,7 @@ fun <Ctx : GenericComponentContext<Ctx>, C : Any, T : Any> Ctx.childSlot(
     key: String = "DefaultChildSlot",
     handleBackButton: Boolean = false,
     childFactory: (configuration: C, Ctx) -> T,
-): Value<ChildSlot<C, T>> =
+): StateFlow<ChildSlot<C, T>> =
     childSlot(
         source = source,
         stateSaver = serializer?.let(::NavStateSaver),
@@ -73,7 +73,7 @@ fun <Ctx : GenericComponentContext<Ctx>, C : Any, T : Any> Ctx.childSlot(
     initialConfiguration: () -> C? = { null },
     handleBackButton: Boolean = false,
     childFactory: (configuration: C, Ctx) -> T,
-): Value<ChildSlot<C, T>> =
+): StateFlow<ChildSlot<C, T>> =
     children(
         source = source,
         key = key,

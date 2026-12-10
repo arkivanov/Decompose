@@ -11,12 +11,12 @@ import com.arkivanov.decompose.router.pages.select
 import com.arkivanov.decompose.router.pages.selectNext
 import com.arkivanov.decompose.router.pages.selectPrev
 import com.arkivanov.decompose.router.webhistory.WebNavigation
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.ImageResourceId
 import com.arkivanov.sample.shared.Url
 import com.arkivanov.sample.shared.consumePathSegment
 import com.arkivanov.sample.shared.customnavigation.DefaultKittenComponent
 import com.arkivanov.sample.shared.customnavigation.KittenComponent
+import kotlinx.coroutines.flow.StateFlow
 
 class DefaultPagesComponent(
     componentContext: ComponentContext,
@@ -26,7 +26,7 @@ class DefaultPagesComponent(
 
     private val nav = PagesNavigation<ImageResourceId>()
 
-    private val _pages: Value<ChildPages<ImageResourceId, KittenComponent>> =
+    private val _pages: StateFlow<ChildPages<ImageResourceId, KittenComponent>> =
         childPages(
             source = nav,
             serializer = ImageResourceId.serializer(),
@@ -34,7 +34,7 @@ class DefaultPagesComponent(
             childFactory = { imageType, ctx -> DefaultKittenComponent(ctx, imageType) },
         )
 
-    override val pages: Value<ChildPages<*, KittenComponent>> = _pages
+    override val pages: StateFlow<ChildPages<*, KittenComponent>> by ::_pages
 
     @OptIn(ExperimentalDecomposeApi::class)
     override val webNavigation: WebNavigation<*> =

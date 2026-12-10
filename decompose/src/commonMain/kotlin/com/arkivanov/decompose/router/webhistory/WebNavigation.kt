@@ -1,7 +1,7 @@
 package com.arkivanov.decompose.router.webhistory
 
 import com.arkivanov.decompose.ExperimentalDecomposeApi
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
 
 /**
@@ -22,7 +22,7 @@ interface WebNavigation<T : Any> {
      * also observed. The browser history is automatically updated (pushed,
      * popped or replaced) when the history list changes.
      */
-    val history: Value<List<HistoryItem<T>>>
+    val history: StateFlow<List<HistoryItem<T>>>
 
     /**
      * A callback that can be used to allow (by returning `true`) or deny (by

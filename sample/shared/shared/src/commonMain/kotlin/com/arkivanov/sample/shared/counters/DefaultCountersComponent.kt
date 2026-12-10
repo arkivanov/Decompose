@@ -7,9 +7,9 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.popTo
 import com.arkivanov.decompose.router.stack.pushNew
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.counters.counter.CounterComponent
 import com.arkivanov.sample.shared.counters.counter.DefaultCounterComponent
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 
 internal class DefaultCountersComponent(
@@ -26,7 +26,7 @@ internal class DefaultCountersComponent(
             childFactory = ::child,
         )
 
-    override val stack: Value<ChildStack<*, CounterComponent>> = _stack
+    override val stack: StateFlow<ChildStack<*, CounterComponent>> by ::_stack
 
     private fun child(
         config: Config,

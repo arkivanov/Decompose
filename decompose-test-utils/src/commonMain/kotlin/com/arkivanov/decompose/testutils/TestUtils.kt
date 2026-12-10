@@ -1,10 +1,10 @@
 package com.arkivanov.decompose.testutils
 
 import com.arkivanov.decompose.Child
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.statekeeper.StateKeeper
 import com.arkivanov.essenty.statekeeper.StateKeeperDispatcher
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
@@ -38,6 +38,6 @@ fun StateKeeperDispatcher.recreate(isConfigurationChange: Boolean = false): Stat
 fun StateKeeperDispatcher.saveAndRestoreState(isConfigurationChange: Boolean = false): SerializableContainer =
     save().let { if (isConfigurationChange) it else it.serializeAndDeserialize() }
 
-operator fun <T : Any> Value<T>.getValue(thisRef: Any?, property: KProperty<*>): T = value
+operator fun <T : Any> StateFlow<T>.getValue(thisRef: Any?, property: KProperty<*>): T = value
 
 val List<Child<*, *>>.keys: List<String> get() = map { it.key }

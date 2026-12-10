@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.RememberObserver
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -19,16 +20,16 @@ import com.arkivanov.decompose.extensions.compose.stack.animation.PredictiveBack
 import com.arkivanov.decompose.extensions.compose.stack.animation.StackAnimationScope
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.decompose.extensions.compose.stack.size
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.router.panels.ChildPanels
 import com.arkivanov.decompose.router.panels.ChildPanelsMode
 import com.arkivanov.decompose.router.panels.ChildPanelsMode.DUAL
 import com.arkivanov.decompose.router.panels.ChildPanelsMode.SINGLE
 import com.arkivanov.decompose.router.panels.ChildPanelsMode.TRIPLE
 import com.arkivanov.decompose.router.stack.ChildStack
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.navigationevent.addDirectInput
 import com.arkivanov.essenty.navigationevent.addOnHasEnabledHandlersChangedInput
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Displays the provided [ChildPanels], taking care of saving and restoring the UI state. This variant
@@ -54,7 +55,7 @@ import com.arkivanov.essenty.navigationevent.addOnHasEnabledHandlersChangedInput
  */
 @Composable
 fun <MC : Any, MT : Any, DC : Any, DT : Any> ChildPanels(
-    panels: Value<ChildPanels<MC, MT, DC, DT, Nothing, Nothing>>,
+    panels: StateFlow<ChildPanels<MC, MT, DC, DT, Nothing, Nothing>>,
     mainChild: @Composable StackAnimationScope.(Child.Created<MC, MT>) -> Unit,
     detailsChild: @Composable StackAnimationScope.(Child.Created<DC, DT>) -> Unit,
     modifier: Modifier = Modifier,
@@ -147,7 +148,7 @@ fun <MC : Any, MT : Any, DC : Any, DT : Any> ChildPanels(
  */
 @Composable
 fun <MC : Any, MT : Any, DC : Any, DT : Any, EC : Any, ET : Any> ChildPanels(
-    panels: Value<ChildPanels<MC, MT, DC, DT, EC, ET>>,
+    panels: StateFlow<ChildPanels<MC, MT, DC, DT, EC, ET>>,
     mainChild: @Composable StackAnimationScope.(Child.Created<MC, MT>) -> Unit,
     detailsChild: @Composable StackAnimationScope.(Child.Created<DC, DT>) -> Unit,
     extraChild: @Composable StackAnimationScope.(Child.Created<EC, ET>) -> Unit,
@@ -158,7 +159,7 @@ fun <MC : Any, MT : Any, DC : Any, DT : Any, EC : Any, ET : Any> ChildPanels(
     animators: ChildPanelsAnimators<MC, MT, DC, DT, EC, ET> = remember { ChildPanelsAnimators() },
     predictiveBackParams: (ChildPanels<MC, MT, DC, DT, EC, ET>) -> PredictiveBackParams? = { null },
 ) {
-    val state = panels.subscribeAsState()
+    val state = panels.collectAsState(Dispatchers.Main.immediate)
 
     ChildPanels(
         panels = state.value,

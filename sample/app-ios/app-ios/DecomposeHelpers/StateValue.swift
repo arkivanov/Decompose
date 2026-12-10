@@ -1,13 +1,14 @@
 import SwiftUI
-import Shared
+import KotlinCoroutineSupport
 
-@propertyWrapper struct StateValue<T : AnyObject>: DynamicProperty {
+@propertyWrapper
+struct StateValue<T>: DynamicProperty {
     @ObservedObject
     private var obj: ObservableValue<T>
 
     var wrappedValue: T { obj.value }
 
-    init(_ value: Value<T>) {
-        obj = ObservableValue(value)
+    init(_ flow: any KotlinTypedStateFlow<T>) {
+        obj = ObservableValue(flow)
     }
 }

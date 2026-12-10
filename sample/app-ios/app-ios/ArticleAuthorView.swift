@@ -1,24 +1,16 @@
-//
-//  ArticleAuthorView.swift
-//  app-ios
-//
-//  Created by Arkadii Ivanov on 29/09/2024.
-//
-
 import SwiftUI
-import Shared
 
 struct ArticleAuthorView: View {
-    private let component: ArticleAuthorComponent
-    
+    private let component: any ArticleAuthorComponent
+
     @StateValue
     private var model: ArticleAuthorComponentModel
 
-    init(_ component: ArticleAuthorComponent) {
+    init(_ component: any ArticleAuthorComponent) {
         self.component = component
         _model = StateValue(component.models)
     }
-    
+
     var body: some View {
         if model.isToolbarVisible {
             NavigationView {
@@ -56,23 +48,23 @@ private struct AuthorView: View {
     let bio: String
     let isCloseButtonVisible: Bool
     let onCloseClicked: () -> Void
-    
+
     var body: some View {
         ScrollView([.vertical]) {
             VStack(alignment: .leading) {
-                HStack() {
+                HStack {
                     Text(name)
                         .font(.title3)
                         .frame(maxWidth: .infinity, alignment: .leading)
 
-                    if (isCloseButtonVisible) {
+                    if isCloseButtonVisible {
                         Button(action: onCloseClicked) {
                             Image(systemName: "xmark")
                         }
                     }
                 }
                 .padding([.top, .leading, .trailing, .bottom])
-                
+
                 Text(bio)
                     .padding([.leading, .trailing])
                     .lineLimit(nil)

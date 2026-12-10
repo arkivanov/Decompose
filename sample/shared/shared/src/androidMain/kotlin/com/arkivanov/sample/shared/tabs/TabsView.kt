@@ -5,12 +5,11 @@ import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.extensions.android.ViewContext
 import com.arkivanov.decompose.extensions.android.layoutInflater
 import com.arkivanov.decompose.extensions.android.stack.StackRouterView
-import com.arkivanov.decompose.value.subscribe
 import com.arkivanov.sample.shared.FadeTransition
 import com.arkivanov.sample.shared.R
+import com.arkivanov.sample.shared.collect
 import com.arkivanov.sample.shared.counters.CountersView
 import com.arkivanov.sample.shared.root.NotImplementedView
-import com.arkivanov.sample.shared.tabs.TabsComponent.Child
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.CardsChild
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.CountersChild
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.MenuChild
@@ -55,7 +54,7 @@ fun ViewContext.TabsView(component: TabsComponent): View {
 
     navigationView.setOnNavigationItemSelectedListener(listener)
 
-    component.stack.subscribe(lifecycle) { state ->
+    component.stack.collect(lifecycle) { state ->
         navigationView.setOnNavigationItemSelectedListener(null)
 
         navigationView.selectedItemId =
@@ -71,12 +70,3 @@ fun ViewContext.TabsView(component: TabsComponent): View {
 
     return layout
 }
-
-private val Child.index: Int
-    get() =
-        when (this) {
-            is MenuChild -> 0
-            is CountersChild -> 1
-            is CardsChild -> 2
-            is MultiPaneChild -> 3
-        }

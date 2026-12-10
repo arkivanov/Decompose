@@ -8,19 +8,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material.Button
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
-import androidx.compose.material.Typography
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.sample.shared.dialog.DialogContent
 
 @Composable
 internal fun CounterContent(component: CounterComponent, modifier: Modifier = Modifier) {
-    val model by component.model.subscribeAsState()
+    val model by component.model.collectAsState()
 
     Column(
         modifier = modifier,
@@ -63,7 +62,7 @@ internal fun CounterContent(component: CounterComponent, modifier: Modifier = Mo
         }
     }
 
-    val dialogSlot by component.dialogSlot.subscribeAsState()
+    val dialogSlot by component.dialogSlot.collectAsState()
     dialogSlot.child?.instance?.also {
         DialogContent(dialogComponent = it)
     }

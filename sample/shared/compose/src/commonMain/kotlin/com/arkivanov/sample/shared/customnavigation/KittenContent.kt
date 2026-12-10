@@ -12,6 +12,7 @@ import androidx.compose.material.LocalContentColor
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,7 +22,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.sample.shared.painterResource
 
 @Composable
@@ -30,7 +30,7 @@ internal fun KittenContent(
     textStyle: TextStyle,
     modifier: Modifier = Modifier,
 ) {
-    val model by component.model.subscribeAsState()
+    val model by component.model.collectAsState()
 
     Box(modifier = modifier) {
         Image(

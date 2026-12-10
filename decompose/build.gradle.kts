@@ -71,12 +71,14 @@ kotlin {
             api(deps.androidx.lifecycle.lifecycleViewModelSavedState)
             api(deps.androidx.savedState.savedState)
             api(deps.androidx.navigationEvent.navigationEvent)
+            api(deps.jetbrains.kotlinx.kotlinxCoroutinesCore)
             api(deps.jetbrains.kotlinx.kotlinxSerializationCore)
         }
 
         common.test.dependencies {
             implementation(project(":decompose-test-utils"))
             implementation(deps.jetbrains.kotlinx.kotlinxCoroutinesCore)
+            implementation(deps.jetbrains.kotlinx.kotlinxCoroutinesTest)
         }
 
         android.main.dependencies {

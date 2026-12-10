@@ -1,16 +1,15 @@
 import SwiftUI
-import Shared
 
-private typealias Children = CustomNavigationComponentChildren<AnyObject, KittenComponent>
+private typealias Children = CustomNavigationComponentChildren
 
 struct CustomNavigationView: View {
 
-    private let component: CustomNavigationComponent
+    private let component: any CustomNavigationComponent
 
     @StateValue
     private var children: Children
 
-    init(_ component: CustomNavigationComponent) {
+    init(_ component: any CustomNavigationComponent) {
         self.component = component
         _children = StateValue(component.children)
     }
@@ -36,8 +35,8 @@ private struct ChildItems: View {
     @ViewBuilder
     var body: some View {
         GeometryReader { proxy in
-            ForEach(Array(children.items.enumerated()), id: \.element) { (index, item) in
-                KittenView(item.instance, children.mode == .carousel ? .small : .large)
+            ForEach(Array(children.items.enumerated()), id: \.element.key) { (index, item) in
+                KittenView(item.instance(), children.mode == .CAROUSEL ? .small : .large)
                         .modifier(KittenModifier(
                                 mode: children.mode,
                                 childCount: children.items.count,
@@ -51,10 +50,10 @@ private struct ChildItems: View {
 }
 
 private struct Buttons: View {
-    private let component: CustomNavigationComponent
+    private let component: any CustomNavigationComponent
     private let mode: CustomNavigationComponentMode
 
-    init(_ component: CustomNavigationComponent, _ mode: CustomNavigationComponentMode) {
+    init(_ component: any CustomNavigationComponent, _ mode: CustomNavigationComponentMode) {
         self.component = component
         self.mode = mode
     }
@@ -62,13 +61,13 @@ private struct Buttons: View {
     var body: some View {
         HStack(spacing: 16) {
             Spacer()
-            if mode == .carousel {
+            if mode == .CAROUSEL {
                 Button(action: component.onSwitchToPagerClicked) {
                     Text("Pager")
                 }
                         .buttonStyle(.borderedProminent)
             }
-            if mode == .pager {
+            if mode == .PAGER {
                 Button(action: component.onSwitchToCarouselClicked) {
                     Text("Carousel")
                 }
@@ -82,7 +81,7 @@ private struct Buttons: View {
                 Text("Fwd")
             }
                     .buttonStyle(.borderedProminent)
-            if mode == .carousel {
+            if mode == .CAROUSEL {
                 Button(action: component.onShuffleClicked) {
                     Text("Shuffle")
                 }
@@ -109,7 +108,7 @@ private struct KittenModifier: ViewModifier {
     }
 
     private var frameSize: CGSize {
-        mode == .carousel ? CGSize(width: tileSize, height: tileSize) : screenSize
+        mode == .CAROUSEL ? CGSize(width: tileSize, height: tileSize) : screenSize
     }
 
     private var virtualIndex: Int {
@@ -124,31 +123,29 @@ private struct KittenModifier: ViewModifier {
 
     private var offsetSize: CGSize {
         switch mode {
-        case .carousel:
+        case .CAROUSEL:
             let angle = Angle.degrees(360.0 * Double(childIndex - activeIndex) / Double(childCount))
             let constraintSize = min(screenSize.width, screenSize.height)
             let x = sin(angle.radians) * constraintSize / 3.0
             let y = -cos(angle.radians) * constraintSize / 3.0
             return CGSize(width: screenSize.width / 2 - tileSize / 2 + x, height: screenSize.height / 2 - tileSize / 2 + y)
-        case .pager:
+        case .PAGER:
             let offsetX = virtualIndex > centerIndex
                     ? screenSize.width
                     : (virtualIndex < centerIndex ? -screenSize.width : 0)
             return CGSize(width: offsetX, height: 0)
-        default:
-            return CGSize(width: 0, height: 0)
         }
     }
 
     private var opacity: CGFloat {
-        (centerIndex - 1)...(centerIndex + 1) ~= virtualIndex || mode == .carousel ? 1.0 : 0.0
+        (centerIndex - 1)...(centerIndex + 1) ~= virtualIndex || mode == .CAROUSEL ? 1.0 : 0.0
     }
 
     func body(content: Content) -> some View {
         content
                 .frame(width: frameSize.width, height: frameSize.height)
                 .clipped()
-                .cornerRadius(mode == .carousel ? 16 : 0)
+                .cornerRadius(mode == .CAROUSEL ? 16 : 0)
                 .opacity(opacity)
                 .animation(nil, value: opacity)
                 .offset(offsetSize)

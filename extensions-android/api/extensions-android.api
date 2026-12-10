@@ -20,6 +20,6 @@ public final class com/arkivanov/decompose/extensions/android/stack/StackRouterV
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
 	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
 	public synthetic fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun children (Lcom/arkivanov/decompose/value/Value;Landroidx/lifecycle/Lifecycle;Lkotlin/jvm/functions/Function4;)V
+	public final fun children (Lkotlinx/coroutines/flow/StateFlow;Landroidx/lifecycle/Lifecycle;Lkotlin/jvm/functions/Function4;)V
 }
 

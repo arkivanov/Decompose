@@ -5,7 +5,7 @@ import androidx.lifecycle.Lifecycle.State.RESUMED
 import com.arkivanov.decompose.Child
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.Component
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.builtins.serializer
 import kotlin.test.assertEquals
 
@@ -76,7 +76,7 @@ abstract class BaseChildPanelsTest {
         initialPanels: Panels<Int, Int, Int> = Panels(main = 1),
         persistent: Boolean = true,
         handleBackButton: Boolean = false,
-    ): Value<ChildPanels<Int, Component<Int>, Int, Component<Int>, Int, Component<Int>>> =
+    ): StateFlow<ChildPanels<Int, Component<Int>, Int, Component<Int>, Int, Component<Int>>> =
         childPanels(
             source = nav,
             initialPanels = { initialPanels },

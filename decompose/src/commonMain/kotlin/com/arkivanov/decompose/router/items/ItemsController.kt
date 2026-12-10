@@ -9,10 +9,10 @@ import com.arkivanov.decompose.router.children.NavigationSource
 import com.arkivanov.decompose.router.items.ChildItems.ActiveItem
 import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
 import com.arkivanov.decompose.router.items.ItemsNavigation.Event
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.statekeeper.StateKeeper
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 
 internal class ItemsController<C : Any, out T : Any>(
@@ -20,10 +20,10 @@ internal class ItemsController<C : Any, out T : Any>(
 ) : ItemsNavigator<C> {
 
     private val nav = Relay<NavEvent<C>>()
-    private val navState = MutableValue(Items<C>())
+    private val navState = MutableStateFlow(Items<C>())
 
-    private val _state = MutableValue(ChildItems<C, T>())
-    val state: Value<ChildItems<C, T>> = _state
+    private val _state = MutableStateFlow(ChildItems<C, T>())
+    val state: StateFlow<ChildItems<C, T>> = _state
 
     fun init(
         source: NavigationSource<Event<C>>,
@@ -125,7 +125,7 @@ internal class ItemsController<C : Any, out T : Any>(
         }
 
         val newActiveItems =
-            newNavState.activeItems.mapValues { (cfg, lifecycleState) ->
+            newNavState.activeItems.mapValues { [cfg, lifecycleState] ->
                 val instance = activateChild(cfg, lifecycleState)
                 ActiveItem(instance, lifecycleState)
             }

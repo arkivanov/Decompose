@@ -8,7 +8,6 @@ import com.arkivanov.decompose.router.stack.bringToFront
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.childStackWebNavigation
 import com.arkivanov.decompose.router.webhistory.WebNavigation
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.Url
 import com.arkivanov.sample.shared.cards.DefaultCardsComponent
 import com.arkivanov.sample.shared.consumePathSegment
@@ -22,6 +21,7 @@ import com.arkivanov.sample.shared.tabs.TabsComponent.Child.CardsChild
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.CountersChild
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.MenuChild
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.MultiPaneChild
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 
 internal class DefaultTabsComponent(
@@ -34,7 +34,7 @@ internal class DefaultTabsComponent(
 
     private val nav = StackNavigation<Config>()
 
-    private val _stack: Value<ChildStack<Config, Child>> =
+    private val _stack: StateFlow<ChildStack<Config, Child>> =
         childStack(
             source = nav,
             serializer = Config.serializer(),
@@ -42,7 +42,7 @@ internal class DefaultTabsComponent(
             childFactory = ::child,
         )
 
-    override val stack: Value<ChildStack<*, Child>> = _stack
+    override val stack: StateFlow<ChildStack<*, Child>> by ::_stack
 
     @OptIn(ExperimentalDecomposeApi::class)
     override val webNavigation: WebNavigation<*> =

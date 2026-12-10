@@ -13,17 +13,17 @@ import androidx.compose.material.Divider
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.sample.shared.multipane.list.ArticleListComponent.Model
 import com.arkivanov.sample.shared.utils.TopAppBar
 
 @Composable
 internal fun ArticleListContent(component: ArticleListComponent, modifier: Modifier = Modifier) {
-    val model: Model by component.models.subscribeAsState()
+    val model: Model by component.models.collectAsState()
 
     Column(modifier = modifier) {
         if (model.isToolbarVisible) {
