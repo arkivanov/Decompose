@@ -72,6 +72,7 @@ kotlin {
         }
 
         common.test.dependencies {
+            implementation(deps.jetbrains.kotlinx.kotlinxCoroutinesTest)
             implementation(deps.reaktive.reaktiveTesting)
         }
 

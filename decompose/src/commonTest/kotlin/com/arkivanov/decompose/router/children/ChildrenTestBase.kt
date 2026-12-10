@@ -5,12 +5,12 @@ import com.arkivanov.decompose.Child
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.DecomposeSettings
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.decompose.testutils.keys
-import com.arkivanov.decompose.value.Value
+import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.essenty.navigationevent.addDirectInput
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.statekeeper.consumeRequired
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 import kotlin.test.AfterTest
 import kotlin.test.assertContentEquals
@@ -69,7 +69,7 @@ open class ChildrenTestBase {
         ) -> Unit = { _, _, _ -> },
         backTransformer: (state: TestNavState) -> (() -> TestNavState)? = { null },
         childFactory: (Int, ComponentContext) -> Component = ::Component,
-    ): Value<List<Child<Int, Component>>> =
+    ): StateFlow<List<Child<Int, Component>>> =
         children(
             source = navigation,
             key = "Key",

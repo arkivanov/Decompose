@@ -4,12 +4,12 @@ import com.arkivanov.decompose.Child
 import com.arkivanov.decompose.GenericComponentContext
 import com.arkivanov.decompose.Relay
 import com.arkivanov.decompose.mainthread.checkMainThread
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.lifecycle.doOnDestroy
 import com.arkivanov.essenty.navigationevent.addHandler
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.viewmodel.getOrCreateCloseable
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 
@@ -31,7 +31,7 @@ fun <Ctx : GenericComponentContext<Ctx>, C : Any, T : Any, E : Any, N : NavState
     onEventComplete: (event: E, newState: N, oldState: N) -> Unit = { _, _, _ -> },
     backTransformer: (state: N) -> (() -> N)? = { null },
     childFactory: (configuration: C, componentContext: Ctx) -> T,
-): Value<S> =
+): StateFlow<S> =
     children(
         source = source,
         stateSaver = stateSerializer?.let(::NavStateSaver),
@@ -104,7 +104,7 @@ fun <Ctx : GenericComponentContext<Ctx>, C : Any, T : Any, E : Any, N : NavState
     onEventComplete: (event: E, newState: N, oldState: N) -> Unit = { _, _, _ -> },
     backTransformer: (state: N) -> (() -> N)? = { null },
     childFactory: (configuration: C, componentContext: Ctx) -> T,
-): Value<S> {
+): StateFlow<S> {
     val relay = Relay<NavEvent<E>>()
     val cancellation = source.subscribe { relay.accept(NavEvent.Event(it)) }
     val backHandler = navigationEventDispatcher.addHandler { relay.accept(NavEvent.Back) }
@@ -180,7 +180,7 @@ private class Holder<out C : Any, in T : Any, in E : Any, in N : NavState<C>, S 
     private val onEventComplete: (event: E, newState: N, oldState: N) -> Unit,
     private val backTransformer: (state: N) -> (() -> N)?,
 ) {
-    val state: MutableValue<S> = MutableValue(stateMapper(navigator.navState, navigator.children))
+    val state: MutableStateFlow<S> = MutableStateFlow(stateMapper(navigator.navState, navigator.children))
     private var bt: (() -> N)? = backTransformer(navigator.navState)
 
     init {

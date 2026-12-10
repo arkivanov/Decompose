@@ -15,7 +15,6 @@ import com.arkivanov.decompose.router.panels.isSingle
 import com.arkivanov.decompose.router.panels.navigate
 import com.arkivanov.decompose.router.panels.pop
 import com.arkivanov.decompose.router.webhistory.WebNavigation
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.Url
 import com.arkivanov.sample.shared.disposableScope
 import com.arkivanov.sample.shared.multipane.author.ArticleAuthorComponent
@@ -29,6 +28,7 @@ import com.badoo.reaktive.disposable.scope.DisposableScope
 import com.badoo.reaktive.observable.map
 import com.badoo.reaktive.observable.notNull
 import com.badoo.reaktive.subject.behavior.BehaviorSubject
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.serializer
 
@@ -55,7 +55,7 @@ internal class DefaultMultiPaneComponent(
             extraFactory = ::authorComponent,
         )
 
-    override val panels: Value<ChildPanels<*, ArticleListComponent, *, ArticleDetailsComponent, *, ArticleAuthorComponent>> = _panels
+    override val panels: StateFlow<ChildPanels<*, ArticleListComponent, *, ArticleDetailsComponent, *, ArticleAuthorComponent>> by ::_panels
 
     override val webNavigation: WebNavigation<*> =
         childPanelsWebNavigation(

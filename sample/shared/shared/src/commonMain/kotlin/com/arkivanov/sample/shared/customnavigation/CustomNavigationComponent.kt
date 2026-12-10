@@ -1,11 +1,11 @@
 package com.arkivanov.sample.shared.customnavigation
 
 import com.arkivanov.decompose.Child
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 
 interface CustomNavigationComponent {
 
-    val children: Value<Children<*, KittenComponent>>
+    val children: StateFlow<Children<*, KittenComponent>>
 
     fun onSwitchToPagerClicked()
     fun onSwitchToCarouselClicked()

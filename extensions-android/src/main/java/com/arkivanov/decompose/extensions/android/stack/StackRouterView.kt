@@ -17,14 +17,14 @@ import com.arkivanov.decompose.InternalDecomposeApi
 import com.arkivanov.decompose.extensions.android.DefaultViewContext
 import com.arkivanov.decompose.extensions.android.R
 import com.arkivanov.decompose.extensions.android.ViewContext
+import com.arkivanov.decompose.extensions.android.collect
 import com.arkivanov.decompose.extensions.android.forEachChild
 import com.arkivanov.decompose.lifecycle.LifecycleRegistry
 import com.arkivanov.decompose.lifecycle.mergedLifecycle
 import com.arkivanov.decompose.router.stack.ChildStack
-import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.subscribe
 import com.arkivanov.essenty.lifecycle.moveToDestroyed
 import com.arkivanov.essenty.lifecycle.moveToResumed
+import kotlinx.coroutines.flow.StateFlow
 
 @ExperimentalDecomposeApi
 class StackRouterView @JvmOverloads constructor(
@@ -49,11 +49,11 @@ class StackRouterView @JvmOverloads constructor(
      * @param replaceChildView renders the active child. The receiver [ViewContext] exposes the child view lifecycle.
      */
     fun <C : Any, T : Any> children(
-        stack: Value<ChildStack<C, T>>,
+        stack: StateFlow<ChildStack<C, T>>,
         lifecycle: Lifecycle,
         replaceChildView: ViewContext.(parent: ViewGroup, newStack: ChildStack<C, T>, oldStack: ChildStack<C, T>?) -> Unit,
     ) {
-        stack.subscribe(lifecycle) {
+        stack.collect(lifecycle) {
             onStackChanged(it, lifecycle, replaceChildView)
         }
     }

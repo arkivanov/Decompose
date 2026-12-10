@@ -2,6 +2,7 @@ package com.arkivanov.decompose.extensions.compose.stack
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -11,9 +12,8 @@ import com.arkivanov.decompose.extensions.compose.stack.animation.LocalStackAnim
 import com.arkivanov.decompose.extensions.compose.stack.animation.StackAnimation
 import com.arkivanov.decompose.extensions.compose.stack.animation.StackAnimationScope
 import com.arkivanov.decompose.extensions.compose.stack.animation.emptyStackAnimation
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.router.stack.ChildStack
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Displays the provided [stack] of child components, taking care of saving and restoring the UI state.
@@ -62,12 +62,12 @@ fun <C : Any, T : Any> ChildStack(
  */
 @Composable
 fun <C : Any, T : Any> ChildStack(
-    stack: Value<ChildStack<C, T>>,
+    stack: StateFlow<ChildStack<C, T>>,
     modifier: Modifier = Modifier,
     animation: StackAnimation<C, T>? = null,
     content: @Composable StackAnimationScope.(child: Child.Created<C, T>) -> Unit,
 ) {
-    val state = stack.subscribeAsState()
+    val state = stack.collectAsState()
 
     ChildStack(
         stack = state.value,

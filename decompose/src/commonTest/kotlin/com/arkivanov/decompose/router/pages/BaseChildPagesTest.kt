@@ -4,6 +4,7 @@ import androidx.lifecycle.Lifecycle
 import com.arkivanov.decompose.Child
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.builtins.serializer
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -17,7 +18,7 @@ abstract class BaseChildPagesTest {
     protected fun ComponentContext.childPages(
         initialPages: Pages<Int> = Pages(),
         persistent: Boolean = true,
-    ): Value<ChildPages<Int, Component>> =
+    ): StateFlow<ChildPages<Int, Component>> =
         childPages(
             source = navigation,
             serializer = Int.serializer().takeIf { persistent },

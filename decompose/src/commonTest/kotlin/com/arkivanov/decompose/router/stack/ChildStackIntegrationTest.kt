@@ -18,11 +18,11 @@ import com.arkivanov.decompose.testutils.consume
 import com.arkivanov.decompose.testutils.getValue
 import com.arkivanov.decompose.testutils.recreate
 import com.arkivanov.decompose.testutils.register
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.essenty.navigationevent.addHandler
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.viewmodel.getOrCreate
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlin.test.AfterTest
@@ -588,7 +588,7 @@ class ChildStackIntegrationTest {
         initialStack: List<Config> = emptyList(),
         persistent: Boolean = true,
         childFactory: (Config, ComponentContext) -> Component = ::Component,
-    ): Value<ChildStack<Config, Component>> =
+    ): StateFlow<ChildStack<Config, Component>> =
         childStack(
             source = navigation,
             serializer = Config.serializer().takeIf { persistent },
@@ -631,7 +631,7 @@ class ChildStackIntegrationTest {
         private val _navigation: StackNavigation<Config>? = if (config.routingParams != null) StackNavigation() else null
         val navigation: StackNavigation<Config> get() = requireNotNull(_navigation)
 
-        private val _stack: Value<ChildStack<Config, Component>>? =
+        private val _stack: StateFlow<ChildStack<Config, Component>>? =
             config.routingParams?.let { params ->
                 childStack(
                     source = navigation,

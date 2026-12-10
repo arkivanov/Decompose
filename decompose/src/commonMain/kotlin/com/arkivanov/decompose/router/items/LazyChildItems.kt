@@ -2,13 +2,16 @@ package com.arkivanov.decompose.router.items
 
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Represents an observable [Value] of [ChildItems] and [ItemsNavigator] at the same time.
  * Allows lazy instantiation of the child components.
  */
 @ExperimentalDecomposeApi
-abstract class LazyChildItems<C : Any, out T : Any> : Value<ChildItems<C, T>>(), ItemsNavigator<C> {
+abstract class LazyChildItems<C : Any, out T : Any> : ItemsNavigator<C> {
+
+    abstract val state: StateFlow<ChildItems<C, T>>
 
     /**
      * Returns an instance of the child component corresponding to the provided [configuration],

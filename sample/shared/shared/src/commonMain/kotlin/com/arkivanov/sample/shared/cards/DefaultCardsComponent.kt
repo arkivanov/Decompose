@@ -8,9 +8,9 @@ import com.arkivanov.decompose.router.stack.items
 import com.arkivanov.decompose.router.stack.navigate
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.pushNew
-import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.cards.card.CardComponent
 import com.arkivanov.sample.shared.cards.card.DefaultCardComponent
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 
 class DefaultCardsComponent(
@@ -19,7 +19,7 @@ class DefaultCardsComponent(
 
     private val navigation = StackNavigation<Config>()
 
-    private val _stack: Value<ChildStack<Config, CardComponent>> =
+    private val _stack: StateFlow<ChildStack<Config, CardComponent>> =
         childStack(
             source = navigation,
             serializer = Config.serializer(),
@@ -31,7 +31,7 @@ class DefaultCardsComponent(
             childFactory = ::card,
         )
 
-    override val stack: Value<ChildStack<*, CardComponent>> = _stack
+    override val stack: StateFlow<ChildStack<*, CardComponent>> by ::_stack
 
     private fun card(config: Config, componentContext: ComponentContext): CardComponent =
         DefaultCardComponent(

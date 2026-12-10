@@ -1,8 +1,8 @@
 package com.arkivanov.decompose.router.webhistory
 
 import com.arkivanov.decompose.router.webhistory.WebNavigation.HistoryItem
-import com.arkivanov.decompose.value.MutableValue
-import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlin.test.assertEquals
@@ -17,8 +17,8 @@ class TestWebNavigation(
 
     override val serializer: KSerializer<Int> = Int.serializer()
 
-    private val _history = MutableValue<List<HistoryItem<Int>>>(emptyList())
-    override val history: Value<List<HistoryItem<Int>>> = _history
+    private val _history = MutableStateFlow<List<HistoryItem<Int>>>(emptyList())
+    override val history: StateFlow<List<HistoryItem<Int>>> = _history
 
     private var children = HashMap<Int, TestWebNavigation>()
 

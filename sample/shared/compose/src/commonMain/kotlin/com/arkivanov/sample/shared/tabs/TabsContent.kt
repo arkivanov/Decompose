@@ -19,13 +19,13 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.primarySurface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.stack.ChildStack
 import com.arkivanov.decompose.extensions.compose.stack.animation.fade
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.sample.shared.SwipeUp
 import com.arkivanov.sample.shared.cards.CardsContent
 import com.arkivanov.sample.shared.counters.CountersContent
@@ -65,7 +65,7 @@ private fun Children(component: TabsComponent, modifier: Modifier = Modifier) {
 
 @Composable
 private fun BottomBar(component: TabsComponent, modifier: Modifier = Modifier) {
-    val stack by component.stack.subscribeAsState()
+    val stack by component.stack.collectAsState()
     val activeComponent = stack.active.instance
 
     BottomNavigation(

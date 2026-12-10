@@ -1,6 +1,7 @@
 package com.arkivanov.decompose.sample.app
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -8,7 +9,6 @@ import androidx.compose.ui.window.ComposeViewport
 import androidx.lifecycle.LifecycleRegistry
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.router.webhistory.withWebHistory
 import com.arkivanov.essenty.lifecycle.doOnDestroy
 import com.arkivanov.essenty.lifecycle.moveToCreated
@@ -40,7 +40,7 @@ fun main() {
 
     onWasmReady {
         ComposeViewport {
-            val root by rootValue.subscribeAsState()
+            val root by rootValue.collectAsState()
             RootContent(component = root, modifier = Modifier.fillMaxSize())
         }
     }
