@@ -1,7 +1,7 @@
 package com.arkivanov.decompose.router.pages
 
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.lifecycle.resumed
+import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.decompose.testutils.getValue
 import kotlin.test.Test
 

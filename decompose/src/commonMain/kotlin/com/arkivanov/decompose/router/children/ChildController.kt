@@ -6,18 +6,18 @@ import androidx.lifecycle.ViewModelStore
 import com.arkivanov.decompose.GenericComponentContext
 import com.arkivanov.decompose.lifecycle.LifecycleRegistry
 import com.arkivanov.decompose.lifecycle.mergedLifecycle
-import com.arkivanov.decompose.lifecycle.moveToCreated
-import com.arkivanov.decompose.lifecycle.moveToDestroyed
-import com.arkivanov.decompose.lifecycle.moveToResumed
-import com.arkivanov.decompose.lifecycle.moveToStarted
 import com.arkivanov.decompose.navigationevent.ChildNavigationEventDispatcher
-import com.arkivanov.decompose.navigationevent.NavigationEventPriority
 import com.arkivanov.decompose.navigationevent.child
 import com.arkivanov.decompose.navigationevent.childNavigationEventDispatcher
-import com.arkivanov.decompose.viewmodel.retainedCloseable
 import com.arkivanov.decompose.viewmodel.viewModelStoreHost
+import com.arkivanov.essenty.lifecycle.moveToCreated
+import com.arkivanov.essenty.lifecycle.moveToDestroyed
+import com.arkivanov.essenty.lifecycle.moveToResumed
+import com.arkivanov.essenty.lifecycle.moveToStarted
+import com.arkivanov.essenty.navigationevent.NavigationEventPriority
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.statekeeper.StateKeeperDispatcher
+import com.arkivanov.essenty.viewmodel.retainedCloseable
 
 internal class ChildController<C : Any, out T : Any, out Ctx : GenericComponentContext<Ctx>>(
     private val componentContext: Ctx,

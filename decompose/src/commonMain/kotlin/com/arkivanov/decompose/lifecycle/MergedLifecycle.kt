@@ -4,6 +4,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Lifecycle.State
 import androidx.lifecycle.LifecycleEventObserver
 import com.arkivanov.decompose.InternalDecomposeApi
+import com.arkivanov.essenty.lifecycle.doOnDestroy
+import com.arkivanov.essenty.lifecycle.isDestroyed
+import com.arkivanov.essenty.lifecycle.moveTo
 
 @InternalDecomposeApi
 fun mergedLifecycle(lifecycle1: Lifecycle, lifecycle2: Lifecycle): Lifecycle {

@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.CreationExtras.Key
 import com.arkivanov.decompose.viewmodel.ViewModelStoreHost
-import com.arkivanov.decompose.viewmodel.viewModel
+import com.arkivanov.essenty.viewmodel.viewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

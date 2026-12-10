@@ -1,6 +1,6 @@
 package com.arkivanov.decompose.router.webhistory
 
-internal expect class DefaultBrowserHistory(schemaVersion: String?): BrowserHistory {
+internal expect class DefaultBrowserHistory(schemaVersion: String?) : BrowserHistory {
 
     override val schemaVersion: String?
     override val state: String?

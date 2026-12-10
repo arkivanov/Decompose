@@ -32,9 +32,9 @@ import androidx.navigationevent.NavigationEvent
 import androidx.navigationevent.NavigationEventDispatcher
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.BackGestureHandler.Edge
-import com.arkivanov.decompose.navigationevent.SwipeEdge
-import com.arkivanov.decompose.navigationevent.addDirectInput
-import com.arkivanov.decompose.navigationevent.addOnHasEnabledHandlersChangedInput
+import com.arkivanov.essenty.navigationevent.SwipeEdge
+import com.arkivanov.essenty.navigationevent.addDirectInput
+import com.arkivanov.essenty.navigationevent.addOnHasEnabledHandlersChangedInput
 import kotlinx.coroutines.CancellationException
 import kotlin.time.TimeSource
 

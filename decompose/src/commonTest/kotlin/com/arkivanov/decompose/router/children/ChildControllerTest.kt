@@ -7,14 +7,14 @@ import com.arkivanov.decompose.TestBackHandler
 import com.arkivanov.decompose.TestBackHandler.Event
 import com.arkivanov.decompose.assertEvents
 import com.arkivanov.decompose.assertNoEvents
-import com.arkivanov.decompose.viewmodel.getOrCreate
 import com.arkivanov.decompose.lifecycle.TestLifecycleObserver
-import com.arkivanov.decompose.lifecycle.resumed
-import com.arkivanov.decompose.navigationevent.addHandler
 import com.arkivanov.decompose.router.Component
 import com.arkivanov.decompose.router.TestViewModel
 import com.arkivanov.decompose.testutils.recreate
 import com.arkivanov.decompose.testutils.serializeAndDeserialize
+import com.arkivanov.essenty.lifecycle.resumed
+import com.arkivanov.essenty.navigationevent.addHandler
+import com.arkivanov.essenty.viewmodel.getOrCreate
 import kotlinx.serialization.builtins.serializer
 import kotlin.test.Test
 import kotlin.test.assertEquals

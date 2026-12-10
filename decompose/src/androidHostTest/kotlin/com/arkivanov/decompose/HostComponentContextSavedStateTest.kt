@@ -5,8 +5,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.createSavedStateHandle
 import androidx.savedstate.SavedState
-import com.arkivanov.decompose.viewmodel.viewModel
 import com.arkivanov.decompose.testutils.recreate
+import com.arkivanov.essenty.viewmodel.viewModel
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config

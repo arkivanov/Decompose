@@ -8,10 +8,10 @@ import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.window.WindowState
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleRegistry
-import com.arkivanov.decompose.lifecycle.moveToCreated
-import com.arkivanov.decompose.lifecycle.moveToDestroyed
-import com.arkivanov.decompose.lifecycle.moveToResumed
-import com.arkivanov.decompose.lifecycle.moveToStarted
+import com.arkivanov.essenty.lifecycle.moveToCreated
+import com.arkivanov.essenty.lifecycle.moveToDestroyed
+import com.arkivanov.essenty.lifecycle.moveToResumed
+import com.arkivanov.essenty.lifecycle.moveToStarted
 import kotlinx.coroutines.flow.combine
 
 /**

@@ -5,9 +5,9 @@ import com.arkivanov.decompose.TestBackHandler
 import com.arkivanov.decompose.TestBackHandler.Event.OnBack
 import com.arkivanov.decompose.assertEvents
 import com.arkivanov.decompose.assertNoEvents
-import com.arkivanov.decompose.lifecycle.resumed
-import com.arkivanov.decompose.navigationevent.addHandler
 import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
+import com.arkivanov.essenty.lifecycle.resumed
+import com.arkivanov.essenty.navigationevent.addHandler
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue

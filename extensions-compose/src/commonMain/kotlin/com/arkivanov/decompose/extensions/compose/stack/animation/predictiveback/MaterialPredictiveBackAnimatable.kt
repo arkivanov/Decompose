@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.navigationevent.NavigationEvent
 import com.arkivanov.decompose.extensions.compose.fromJetpack
-import com.arkivanov.decompose.navigationevent.SwipeEdge
+import com.arkivanov.essenty.navigationevent.SwipeEdge
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch

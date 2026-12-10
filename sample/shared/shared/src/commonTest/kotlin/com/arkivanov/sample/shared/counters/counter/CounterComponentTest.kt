@@ -2,9 +2,9 @@ package com.arkivanov.sample.shared.counters.counter
 
 import androidx.lifecycle.ViewModelStore
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.lifecycle.moveToResumed
 import com.arkivanov.decompose.router.slot.child
 import com.arkivanov.decompose.viewmodel.ViewModelStoreHost
+import com.arkivanov.essenty.lifecycle.moveToResumed
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.badoo.reaktive.test.scheduler.TestScheduler
 import kotlin.test.Test

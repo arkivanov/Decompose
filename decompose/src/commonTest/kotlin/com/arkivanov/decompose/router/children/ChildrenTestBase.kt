@@ -5,10 +5,10 @@ import com.arkivanov.decompose.Child
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.DecomposeSettings
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.lifecycle.resumed
-import com.arkivanov.decompose.navigationevent.addDirectInput
+import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.decompose.testutils.keys
 import com.arkivanov.decompose.value.Value
+import com.arkivanov.essenty.navigationevent.addDirectInput
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.statekeeper.consumeRequired
 import kotlinx.serialization.Serializable

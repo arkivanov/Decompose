@@ -1,7 +1,7 @@
 package com.arkivanov.decompose.router.panels
 
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.lifecycle.resumed
+import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.decompose.router.panels.ChildPanelsMode.DUAL
 import com.arkivanov.decompose.router.panels.ChildPanelsMode.SINGLE
 import com.arkivanov.decompose.router.panels.ChildPanelsMode.TRIPLE

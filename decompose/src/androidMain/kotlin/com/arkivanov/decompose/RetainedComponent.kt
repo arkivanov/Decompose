@@ -15,17 +15,17 @@ import androidx.lifecycle.viewmodel.plus
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.savedstate.SavedStateRegistryOwner
-import com.arkivanov.decompose.lifecycle.addObserver
-import com.arkivanov.decompose.lifecycle.moveToCreated
-import com.arkivanov.decompose.lifecycle.moveToDestroyed
-import com.arkivanov.decompose.lifecycle.moveToResumed
-import com.arkivanov.decompose.lifecycle.moveToStarted
 import com.arkivanov.decompose.navigationevent.ForwardingNavigationEventInput
 import com.arkivanov.decompose.viewmodel.ViewModelStoreHost
-import com.arkivanov.decompose.viewmodel.getOrCreate
+import com.arkivanov.essenty.lifecycle.addObserver
+import com.arkivanov.essenty.lifecycle.moveToCreated
+import com.arkivanov.essenty.lifecycle.moveToDestroyed
+import com.arkivanov.essenty.lifecycle.moveToResumed
+import com.arkivanov.essenty.lifecycle.moveToStarted
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.statekeeper.StateKeeperDispatcher
 import com.arkivanov.essenty.statekeeper.stateKeeper
+import com.arkivanov.essenty.viewmodel.getOrCreate
 import kotlinx.serialization.builtins.serializer
 
 /**

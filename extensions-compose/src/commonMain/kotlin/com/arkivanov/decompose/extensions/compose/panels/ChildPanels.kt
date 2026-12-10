@@ -14,8 +14,6 @@ import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventHandler
 import androidx.navigationevent.NavigationEventInfo
 import com.arkivanov.decompose.Child
-import com.arkivanov.decompose.navigationevent.addDirectInput
-import com.arkivanov.decompose.navigationevent.addOnHasEnabledHandlersChangedInput
 import com.arkivanov.decompose.extensions.compose.stack.ChildStack
 import com.arkivanov.decompose.extensions.compose.stack.animation.PredictiveBackParams
 import com.arkivanov.decompose.extensions.compose.stack.animation.StackAnimationScope
@@ -29,6 +27,8 @@ import com.arkivanov.decompose.router.panels.ChildPanelsMode.SINGLE
 import com.arkivanov.decompose.router.panels.ChildPanelsMode.TRIPLE
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.value.Value
+import com.arkivanov.essenty.navigationevent.addDirectInput
+import com.arkivanov.essenty.navigationevent.addOnHasEnabledHandlersChangedInput
 
 /**
  * Displays the provided [ChildPanels], taking care of saving and restoring the UI state. This variant

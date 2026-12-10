@@ -1,11 +1,11 @@
 package com.arkivanov.decompose
 
-import com.arkivanov.decompose.viewmodel.getOrCreate
-import com.arkivanov.decompose.navigationevent.addDirectInput
-import com.arkivanov.decompose.navigationevent.addHandler
 import com.arkivanov.decompose.router.TestViewModel
 import com.arkivanov.decompose.testutils.consume
 import com.arkivanov.decompose.testutils.register
+import com.arkivanov.essenty.viewmodel.getOrCreate
+import com.arkivanov.essenty.navigationevent.addDirectInput
+import com.arkivanov.essenty.navigationevent.addHandler
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import kotlin.test.Test
@@ -19,7 +19,7 @@ import kotlin.test.assertTrue
 
 @Suppress("TestFunctionName")
 @RunWith(RobolectricTestRunner::class)
-class DefaultComponentContextBuilderTest {
+class ComponentContextBuilderTest {
 
     @Test
     fun WHEN_created_THEN_lifecycle_resumed() {

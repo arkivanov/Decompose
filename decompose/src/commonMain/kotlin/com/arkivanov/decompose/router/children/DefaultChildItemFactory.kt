@@ -4,10 +4,10 @@ import androidx.lifecycle.ViewModelStore
 import com.arkivanov.decompose.GenericComponentContext
 import com.arkivanov.decompose.lifecycle.LifecycleRegistry
 import com.arkivanov.decompose.lifecycle.mergedLifecycle
-import com.arkivanov.decompose.navigationevent.NavigationEventPriority
 import com.arkivanov.decompose.navigationevent.child
 import com.arkivanov.decompose.navigationevent.childNavigationEventDispatcher
 import com.arkivanov.decompose.viewmodel.viewModelStoreHost
+import com.arkivanov.essenty.navigationevent.NavigationEventPriority
 import com.arkivanov.essenty.statekeeper.SerializableContainer
 import com.arkivanov.essenty.statekeeper.StateKeeperDispatcher
 

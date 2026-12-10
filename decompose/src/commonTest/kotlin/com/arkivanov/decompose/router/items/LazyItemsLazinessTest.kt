@@ -2,7 +2,7 @@ package com.arkivanov.decompose.router.items
 
 import androidx.lifecycle.Lifecycle
 import com.arkivanov.decompose.HostComponentContext
-import com.arkivanov.decompose.lifecycle.resumed
+import com.arkivanov.essenty.lifecycle.resumed
 import com.arkivanov.decompose.router.Component
 import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
 import kotlin.test.Test

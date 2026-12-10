@@ -19,8 +19,8 @@ import com.arkivanov.decompose.extensions.compose.assertTestTagToRootDoesNotExis
 import com.arkivanov.decompose.extensions.compose.assertTestTagToRootExists
 import com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimatable
 import com.arkivanov.decompose.extensions.compose.stack.dropLast
-import com.arkivanov.decompose.navigationevent.addDirectInput
 import com.arkivanov.decompose.router.stack.ChildStack
+import com.arkivanov.essenty.navigationevent.addDirectInput
 import kotlinx.coroutines.suspendCancellableCoroutine
 import org.junit.Rule
 import kotlin.test.Test

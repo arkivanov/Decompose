@@ -1,14 +1,14 @@
 package com.arkivanov.decompose
 
-import com.arkivanov.decompose.lifecycle.attachToApplication
-import com.arkivanov.decompose.lifecycle.doOnDestroy
+import com.arkivanov.essenty.lifecycle.attachToApplication
+import com.arkivanov.essenty.lifecycle.doOnDestroy
 import kotlin.experimental.ExperimentalObjCName
 
 @OptIn(ExperimentalObjCName::class)
 fun attachToApplication(
     @ObjCName(swiftName = "_") componentContext: HostComponentContext,
 ): HostComponentContext {
-    componentContext.lifecycle.attachToApplication()
+    attachToApplication(componentContext.lifecycle)
     componentContext.lifecycle.doOnDestroy(componentContext::destroy)
     return componentContext
 }

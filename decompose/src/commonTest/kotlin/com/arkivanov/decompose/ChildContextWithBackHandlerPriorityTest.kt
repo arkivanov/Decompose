@@ -2,9 +2,9 @@ package com.arkivanov.decompose
 
 import androidx.navigationevent.NavigationEventDispatcher.Companion.PRIORITY_DEFAULT
 import androidx.navigationevent.NavigationEventDispatcher.Companion.PRIORITY_OVERLAY
-import com.arkivanov.decompose.lifecycle.resumed
-import com.arkivanov.decompose.navigationevent.NavigationEventHandler
-import com.arkivanov.decompose.navigationevent.NavigationEventPriority
+import com.arkivanov.essenty.lifecycle.resumed
+import com.arkivanov.essenty.navigationevent.NavigationEventHandler
+import com.arkivanov.essenty.navigationevent.NavigationEventPriority
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
