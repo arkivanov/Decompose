@@ -343,6 +343,7 @@ class DefaultStackAnimationTest {
 
         stack = stack("1", "2")
         composeRule.mainClock.advanceFramesBy(millis = 1000L)
+        composeRule.waitForIdle()
         stack = stack("1")
         composeRule.waitForIdle()
 
