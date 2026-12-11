@@ -92,10 +92,12 @@ internal class DefaultStackAnimation<C : Any, T : Any>(
                     Child(
                         item = item,
                         onFinished = {
-                            if (item.direction.isExit) {
-                                items -= key
-                            } else {
-                                items += (key to item.copy(animator = null))
+                            if (items[key] === item) {
+                                if (item.direction.isExit) {
+                                    items -= key
+                                } else {
+                                    items += (key to item.copy(animator = null))
+                                }
                             }
                         },
                         content = content,
