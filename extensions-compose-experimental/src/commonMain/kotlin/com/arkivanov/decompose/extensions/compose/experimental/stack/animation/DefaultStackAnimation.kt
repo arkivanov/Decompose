@@ -92,8 +92,6 @@ internal class DefaultStackAnimation<C : Any, T : Any>(
                     Child(
                         item = item,
                         onFinished = {
-                            // The stack may have changed since this completion was issued, replacing this item
-                            // with a newer one for the same key. Ignore such stale completions.
                             if (items[key] === item) {
                                 if (item.direction.isExit) {
                                     items -= key

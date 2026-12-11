@@ -1,5 +1,7 @@
 package com.arkivanov.decompose.extensions.compose.experimental.stack.animation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -255,11 +257,110 @@ class DefaultStackAnimationTest {
         assertNull(direction)
     }
 
+    @Test
+    fun WHEN_animating_push_and_stack_pushed_during_animation_THEN_only_last_child_displayed() {
+        val anim = fadingStackAnimation()
+        var stack by mutableStateOf(stack("1"))
+        val displayedKeys = HashSet<String>()
+
+        composeRule.setContent {
+            anim(stack = stack, modifier = Modifier) {
+                DisposableEffect(it.key) {
+                    displayedKeys += it.key
+                    onDispose { displayedKeys -= it.key }
+                }
+            }
+        }
+
+        stack = stack("1", "2")
+        composeRule.mainClock.advanceFramesBy(millis = 500L)
+        stack = stack("1", "2", "3")
+        composeRule.waitForIdle()
+
+        assertEquals(setOf("3"), displayedKeys)
+    }
+
+    @Test
+    fun WHEN_animating_pop_and_stack_pushed_during_animation_THEN_only_last_child_displayed() {
+        val anim = fadingStackAnimation()
+        var stack by mutableStateOf(stack("1", "2"))
+        val displayedKeys = HashSet<String>()
+
+        composeRule.setContent {
+            anim(stack = stack, modifier = Modifier) {
+                DisposableEffect(it.key) {
+                    displayedKeys += it.key
+                    onDispose { displayedKeys -= it.key }
+                }
+            }
+        }
+
+        stack = stack("1")
+        composeRule.mainClock.advanceFramesBy(millis = 500L)
+        stack = stack("1", "3")
+        composeRule.waitForIdle()
+
+        assertEquals(setOf("3"), displayedKeys)
+    }
+
+    @Test
+    fun WHEN_animating_push_and_stack_popped_during_animation_THEN_only_previous_child_displayed() {
+        val anim = fadingStackAnimation()
+        var stack by mutableStateOf(stack("1"))
+        val displayedKeys = HashSet<String>()
+
+        composeRule.setContent {
+            anim(stack = stack, modifier = Modifier) {
+                DisposableEffect(it.key) {
+                    displayedKeys += it.key
+                    onDispose { displayedKeys -= it.key }
+                }
+            }
+        }
+
+        stack = stack("1", "2")
+        composeRule.mainClock.advanceFramesBy(millis = 500L)
+        stack = stack("1")
+        composeRule.waitForIdle()
+
+        assertEquals(setOf("1"), displayedKeys)
+    }
+
+    @Test
+    fun WHEN_push_settles_and_stack_popped_THEN_only_previous_child_displayed() {
+        val anim = fadingStackAnimation()
+        var stack by mutableStateOf(stack("1"))
+        val displayedKeys = HashSet<String>()
+
+        composeRule.setContent {
+            anim(stack = stack, modifier = Modifier) {
+                DisposableEffect(it.key) {
+                    displayedKeys += it.key
+                    onDispose { displayedKeys -= it.key }
+                }
+            }
+        }
+
+        stack = stack("1", "2")
+        composeRule.mainClock.advanceFramesBy(millis = 1000L)
+        stack = stack("1")
+        composeRule.waitForIdle()
+
+        assertEquals(setOf("1"), displayedKeys)
+    }
+
     private fun defaultStackAnimation(): DefaultStackAnimation<String, Any> =
         DefaultStackAnimation(
             disableInputDuringAnimation = true,
             predictiveBackParams = { null },
             selector = { _, _, _, _ -> null },
+        )
+
+    private fun fadingStackAnimation(): DefaultStackAnimation<String, Any> =
+        DefaultStackAnimation(
+            disableInputDuringAnimation = true,
+            predictiveBackParams = { null },
+            selector = { _, _, _, _ -> fade(animationSpec = tween(durationMillis = 1000)) },
         )
 
     private fun MainTestClock.advanceFramesBy(millis: Long) {
