@@ -35,15 +35,39 @@ fun <Ctx, T : WebNavigationOwner> withWebHistory(
     destroyComponentContext: (Ctx) -> Unit,
     componentFactory: (Ctx, deepLink: String?) -> T,
 ): Value<T> where Ctx : StateKeeperDispatcherOwner {
+    fun clearSavedState() {
+        sessionStorage.removeItem(KEY_SAVED_STATE)
+        sessionStorage.removeItem(KEY_SAVED_URL)
+    }
+
     val savedUrl = sessionStorage[KEY_SAVED_URL]
     val isNewUrl = window.location.href != savedUrl
     val savedState = sessionStorage[KEY_SAVED_STATE]?.takeUnless { isNewUrl }?.let(::JsonString)?.decodeSavedState(version = schemaVersion)
+    clearSavedState()
     var componentContext = createComponentContext(savedState)
+
+    fun saveState() {
+        sessionStorage[KEY_SAVED_STATE] = componentContext.stateKeeper.saveState(version = schemaVersion).value
+        sessionStorage[KEY_SAVED_URL] = window.location.href
+    }
 
     window.onbeforeunload =
         {
-            sessionStorage[KEY_SAVED_STATE] = componentContext.stateKeeper.saveState(version = schemaVersion).value
-            sessionStorage[KEY_SAVED_URL] = window.location.href
+            saveState()
+            null
+        }
+
+    window.onpagehide =
+        {
+            saveState()
+            null
+        }
+
+    window.onpageshow =
+        { event ->
+            if (event.persisted) {
+                clearSavedState()
+            }
             null
         }
 
