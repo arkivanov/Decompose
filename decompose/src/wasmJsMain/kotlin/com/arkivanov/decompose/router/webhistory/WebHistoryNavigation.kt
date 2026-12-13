@@ -28,6 +28,7 @@ import org.w3c.dom.set
  * saved browser history state.
  * @return an observable [Value] of the root component of type [T] created and returned by [componentFactory].
  */
+@OptIn(ExperimentalWasmJsInterop::class)
 @ExperimentalDecomposeApi
 fun <Ctx, T : WebNavigationOwner> withWebHistory(
     schemaVersion: String?,
