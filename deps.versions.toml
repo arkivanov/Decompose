@@ -1,6 +1,6 @@
 [versions]
 
-decompose = "3.6.2"
+decompose = "3.7.0"
 kotlin = "2.3.21"
 essenty = "3.0.0-dev01"
 reaktive = "2.4.0"
