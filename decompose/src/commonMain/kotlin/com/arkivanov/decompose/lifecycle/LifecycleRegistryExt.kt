@@ -29,7 +29,8 @@ fun LifecycleRegistry(state: Lifecycle.State = Lifecycle.State.INITIALIZED): Lif
                 checkMainThread()
             }
 
-            owner.lifecycle // The damn LifecycleRegistry holds a WeakReference to the LifecycleOwner, we need a strong one (╯°□°)╯︵ ┻━┻
+            // The damn LifecycleRegistry holds a WeakReference to the LifecycleOwner, we need a strong one (╯°□°)╯︵ ┻━┻
+            owner.hashCode()
         },
     )
 
