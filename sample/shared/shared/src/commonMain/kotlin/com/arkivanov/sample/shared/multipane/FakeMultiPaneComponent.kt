@@ -9,24 +9,29 @@ import com.arkivanov.decompose.router.panels.ChildPanelsMode
 import com.arkivanov.decompose.router.webhistory.WebNavigationOwner
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
+import com.arkivanov.sample.shared.multipane.MultiPaneComponent.Args
 import com.arkivanov.sample.shared.multipane.author.ArticleAuthorComponent
 import com.arkivanov.sample.shared.multipane.details.ArticleDetailsComponent
-import com.arkivanov.sample.shared.multipane.details.PreviewArticleDetailsComponent
+import com.arkivanov.sample.shared.multipane.details.FakeArticleDetailsComponent
 import com.arkivanov.sample.shared.multipane.list.ArticleListComponent
-import com.arkivanov.sample.shared.multipane.list.PreviewArticleListComponent
+import com.arkivanov.sample.shared.multipane.list.FakeArticleListComponent
 
 @OptIn(ExperimentalDecomposeApi::class)
-class PreviewMultiPaneComponent(
+class FakeMultiPaneComponent(
+    args: Args = Args(
+        componentContext = DefaultComponentContext(),
+        deepLinkUrl = null,
+    ),
     isMultiPane: Boolean = false,
 ) : MultiPaneComponent,
-    ComponentContext by DefaultComponentContext(),
+    ComponentContext by args.componentContext,
     WebNavigationOwner.NoOp {
 
     override val panels: Value<ChildPanels<Any, ArticleListComponent, Any, ArticleDetailsComponent, Any, ArticleAuthorComponent>> =
         MutableValue(
             ChildPanels(
-                main = Child.Created(configuration = Unit, instance = PreviewArticleListComponent()),
-                details = if (isMultiPane) Child.Created(configuration = Unit, instance = PreviewArticleDetailsComponent()) else null,
+                main = Child.Created(configuration = Unit, instance = FakeArticleListComponent()),
+                details = if (isMultiPane) Child.Created(configuration = Unit, instance = FakeArticleDetailsComponent()) else null,
                 mode = if (isMultiPane) ChildPanelsMode.DUAL else ChildPanelsMode.SINGLE,
             )
         )

@@ -7,4 +7,13 @@ interface PhotoComponent {
     val image: Image
 
     fun onCloseClicked()
+
+    data class Args(
+        val image: Image,
+        val onFinished: () -> Unit,
+    )
+
+    fun interface Factory {
+        operator fun invoke(args: Args): PhotoComponent
+    }
 }

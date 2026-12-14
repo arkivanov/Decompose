@@ -15,18 +15,19 @@ import com.arkivanov.sample.shared.Url
 import com.arkivanov.sample.shared.consumePathSegment
 import com.arkivanov.sample.shared.path
 import com.arkivanov.sample.shared.pathSegmentOf
+import com.arkivanov.sample.shared.sharedtransitions.SharedTransitionsComponent.Args
 import com.arkivanov.sample.shared.sharedtransitions.SharedTransitionsComponent.Child
 import com.arkivanov.sample.shared.sharedtransitions.SharedTransitionsComponent.Child.GalleryChild
 import com.arkivanov.sample.shared.sharedtransitions.SharedTransitionsComponent.Child.PhotoChild
-import com.arkivanov.sample.shared.sharedtransitions.gallery.DefaultGalleryComponent
-import com.arkivanov.sample.shared.sharedtransitions.photo.DefaultPhotoComponent
+import com.arkivanov.sample.shared.sharedtransitions.gallery.GalleryComponent
+import com.arkivanov.sample.shared.sharedtransitions.photo.PhotoComponent
 import kotlinx.serialization.Serializable
 
 class DefaultSharedTransitionsComponent(
-    componentContext: ComponentContext,
-    deepLinkUrl: Url?,
-    private val onFinished: () -> Unit,
-) : SharedTransitionsComponent, ComponentContext by componentContext {
+    private val args: Args,
+    private val galleryComponentFactory: GalleryComponent.Factory,
+    private val photoComponentFactory: PhotoComponent.Factory,
+) : SharedTransitionsComponent, ComponentContext by args.componentContext {
 
     private val images =
         List(100) { index ->
@@ -42,7 +43,7 @@ class DefaultSharedTransitionsComponent(
         childStack(
             source = nav,
             serializer = Config.serializer(),
-            initialStack = { getInitialStack(deepLinkUrl) },
+            initialStack = { getInitialStack(args.deepLinkUrl) },
             handleBackButton = true,
             childFactory = ::child,
         )
@@ -68,19 +69,23 @@ class DefaultSharedTransitionsComponent(
         when (config) {
             is Config.Gallery ->
                 GalleryChild(
-                    DefaultGalleryComponent(
-                        componentContext = ctx,
-                        images = images,
-                        onImageSelected = { nav.pushNew(Config.Photo(id = it)) },
-                        onFinished = onFinished,
+                    galleryComponentFactory(
+                        GalleryComponent.Args(
+                            componentContext = ctx,
+                            images = images,
+                            onImageSelected = { nav.pushNew(Config.Photo(id = it)) },
+                            onFinished = args.onFinished,
+                        ),
                     )
                 )
 
             is Config.Photo ->
                 PhotoChild(
-                    DefaultPhotoComponent(
-                        image = images.first { it.id == config.id },
-                        onFinished = nav::pop,
+                    photoComponentFactory(
+                        PhotoComponent.Args(
+                            image = images.first { it.id == config.id },
+                            onFinished = nav::pop,
+                        ),
                     )
                 )
         }
@@ -114,5 +119,13 @@ class DefaultSharedTransitionsComponent(
 
         @Serializable
         data class Photo(val id: Int) : Config
+    }
+
+    class Factory(
+        private val galleryComponentFactory: GalleryComponent.Factory,
+        private val photoComponentFactory: PhotoComponent.Factory,
+    ) : SharedTransitionsComponent.Factory {
+        override fun invoke(args: Args): DefaultSharedTransitionsComponent =
+            DefaultSharedTransitionsComponent(args, galleryComponentFactory, photoComponentFactory)
     }
 }

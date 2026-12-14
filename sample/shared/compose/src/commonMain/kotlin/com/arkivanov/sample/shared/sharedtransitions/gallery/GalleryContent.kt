@@ -69,7 +69,7 @@ internal fun GalleryContentPreview() {
     SharedTransitionLayout {
         AnimatedVisibility(visible = true) {
             GalleryContent(
-                component = PreviewGalleryComponent(),
+                component = FakeGalleryComponent(),
                 animatedVisibilityScope = this,
                 modifier = Modifier.fillMaxSize(),
             )

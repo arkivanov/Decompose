@@ -11,7 +11,7 @@ import com.arkivanov.sample.shared.root.RootComponent.Child.TabsChild
 import kotlin.test.Test
 
 @Suppress("TestFunctionName")
-class RootComponentIntegrationTest {
+class RootComponentTest {
 
     @Test
     fun WHEN_created_with_deeplink_empty_THEN_TabsChild_active() {
@@ -52,10 +52,13 @@ class RootComponentIntegrationTest {
         deepLink: Url? = null,
     ): RootComponent =
         createComponent { componentContext ->
-            DefaultRootComponent(
-                componentContext = componentContext,
+            rootComponentFactory(
                 featureInstaller = TestFeatureInstaller(),
-                deepLinkUrl = deepLink,
+            ).invoke(
+                args = RootComponent.Args(
+                    componentContext = componentContext,
+                    deepLinkUrl = deepLink,
+                ),
             )
         }
 }

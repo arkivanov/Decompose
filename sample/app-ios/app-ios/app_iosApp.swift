@@ -23,15 +23,18 @@ struct app_iosApp: App {
 class AppDelegate: NSObject, UIApplicationDelegate {
     private var stateKeeper = StateKeeperDispatcherKt.StateKeeperDispatcher(savedState: nil)
     
-    lazy var root: RootComponent = DefaultRootComponent(
-        componentContext: DefaultComponentContext(
-            lifecycle: ApplicationLifecycle(),
-            stateKeeper: stateKeeper,
-            instanceKeeper: nil,
-            backHandler: nil
-        ),
-        featureInstaller: DefaultFeatureInstaller.shared,
-        deepLinkUrl: nil
+    lazy var root: RootComponent = RootComponentFactoryKt.rootComponentFactory(
+        featureInstaller: DefaultFeatureInstaller.shared
+    ).create(
+        args: RootComponentArgs(
+            componentContext: DefaultComponentContext(
+                lifecycle: ApplicationLifecycle(),
+                stateKeeper: stateKeeper,
+                instanceKeeper: nil,
+                backHandler: nil
+            ),
+            deepLinkUrl: nil
+        )
     )
     
     func application(_ application: UIApplication, shouldSaveSecureApplicationState coder: NSCoder) -> Bool {

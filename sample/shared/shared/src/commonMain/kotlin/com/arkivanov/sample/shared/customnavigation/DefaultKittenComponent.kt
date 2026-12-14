@@ -8,23 +8,26 @@ import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.arkivanov.essenty.instancekeeper.retainedInstance
 import com.arkivanov.essenty.lifecycle.subscribe
-import com.arkivanov.sample.shared.ImageResourceId
+import com.arkivanov.sample.shared.customnavigation.KittenComponent.Args
 import com.arkivanov.sample.shared.customnavigation.KittenComponent.Model
 import com.badoo.reaktive.disposable.Disposable
 import com.badoo.reaktive.observable.observableInterval
 import com.badoo.reaktive.observable.subscribe
-import com.badoo.reaktive.scheduler.mainScheduler
+import com.badoo.reaktive.scheduler.Scheduler
 import kotlinx.serialization.Serializable
 import kotlin.time.Duration.Companion.milliseconds
 
 class DefaultKittenComponent(
-    componentContext: ComponentContext,
-    private val imageResourceId: ImageResourceId,
-) : KittenComponent, ComponentContext by componentContext {
+    private val args: Args,
+    mainScheduler: Scheduler,
+) : KittenComponent, ComponentContext by args.componentContext {
 
     private val handler =
         retainedInstance {
-            Handler(initialState = stateKeeper.consume(key = KEY_STATE, strategy = State.serializer()) ?: State())
+            Handler(
+                initialState = stateKeeper.consume(key = KEY_STATE, strategy = State.serializer()) ?: State(),
+                tickScheduler = mainScheduler,
+            )
         }
 
     override val model: Value<Model> = handler.state.map { it.toModel() }
@@ -40,7 +43,7 @@ class DefaultKittenComponent(
 
     private fun State.toModel(): Model =
         Model(
-            imageResourceId = imageResourceId,
+            imageResourceId = args.imageResourceId,
             text = count.toString().padStart(length = 3, padChar = '0'),
         )
 
@@ -53,7 +56,10 @@ class DefaultKittenComponent(
         val count: Int = 0,
     )
 
-    private class Handler(initialState: State) : InstanceKeeper.Instance {
+    private class Handler(
+        initialState: State,
+        private val tickScheduler: Scheduler,
+    ) : InstanceKeeper.Instance {
         val state: MutableValue<State> = MutableValue(initialState)
 
         private var disposable: Disposable? = null
@@ -62,7 +68,7 @@ class DefaultKittenComponent(
             disposable?.dispose()
 
             disposable =
-                observableInterval(period = 250.milliseconds, scheduler = mainScheduler).subscribe {
+                observableInterval(period = 250.milliseconds, scheduler = tickScheduler).subscribe {
                     state.update { it.copy(count = it.count + 1) }
                 }
         }
@@ -75,5 +81,12 @@ class DefaultKittenComponent(
         override fun onDestroy() {
             pause()
         }
+    }
+
+    class Factory(
+        private val mainScheduler: Scheduler,
+    ) : KittenComponent.Factory {
+        override fun invoke(args: Args): DefaultKittenComponent =
+            DefaultKittenComponent(args, mainScheduler)
     }
 }

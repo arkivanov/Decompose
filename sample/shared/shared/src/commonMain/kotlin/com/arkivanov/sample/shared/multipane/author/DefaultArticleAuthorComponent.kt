@@ -5,39 +5,35 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.reaktive.disposableScope
+import com.arkivanov.sample.shared.multipane.author.ArticleAuthorComponent.Args
 import com.arkivanov.sample.shared.multipane.author.ArticleAuthorComponent.Author
 import com.arkivanov.sample.shared.multipane.author.ArticleAuthorComponent.Model
 import com.arkivanov.sample.shared.multipane.database.ArticleDatabase
 import com.arkivanov.sample.shared.multipane.database.AuthorEntity
 import com.badoo.reaktive.disposable.scope.DisposableScope
-import com.badoo.reaktive.observable.Observable
 
 internal class DefaultArticleAuthorComponent(
-    componentContext: ComponentContext,
+    private val args: Args,
     database: ArticleDatabase,
-    articleId: Long,
-    isToolbarVisible: Observable<Boolean>,
-    isCloseButtonVisible: Observable<Boolean>,
-    private val onFinished: () -> Unit,
-) : ArticleAuthorComponent, ComponentContext by componentContext, DisposableScope by componentContext.disposableScope() {
+) : ArticleAuthorComponent, ComponentContext by args.componentContext, DisposableScope by args.componentContext.disposableScope() {
 
     private val _models =
         MutableValue(
             Model(
                 isToolbarVisible = false,
                 isCloseButtonVisible = false,
-                author = database.getArticle(id = articleId).author.toAuthor(),
+                author = database.getArticle(id = args.articleId).author.toAuthor(),
             )
         )
 
     override val models: Value<Model> = _models
 
     init {
-        isToolbarVisible.subscribeScoped { isVisible ->
+        args.isToolbarVisible.subscribeScoped { isVisible ->
             _models.update { it.copy(isToolbarVisible = isVisible) }
         }
 
-        isCloseButtonVisible.subscribeScoped { isVisible ->
+        args.isCloseButtonVisible.subscribeScoped { isVisible ->
             _models.update { it.copy(isCloseButtonVisible = isVisible) }
         }
     }
@@ -49,6 +45,13 @@ internal class DefaultArticleAuthorComponent(
         )
 
     override fun onCloseClicked() {
-        onFinished()
+        args.onFinished()
+    }
+
+    class Factory(
+        private val database: ArticleDatabase,
+    ) : ArticleAuthorComponent.Factory {
+        override fun invoke(args: Args): DefaultArticleAuthorComponent =
+            DefaultArticleAuthorComponent(args, database)
     }
 }

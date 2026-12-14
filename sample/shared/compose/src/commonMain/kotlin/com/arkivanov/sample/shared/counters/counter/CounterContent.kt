@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material.Button
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
-import androidx.compose.material.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -72,5 +71,5 @@ internal fun CounterContent(component: CounterComponent, modifier: Modifier = Mo
 @Preview
 @Composable
 internal fun CounterContentPreview() {
-    CounterContent(component = PreviewCounterComponent())
+    CounterContent(component = FakeCounterComponent())
 }

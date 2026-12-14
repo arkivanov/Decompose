@@ -8,13 +8,14 @@ import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.popTo
 import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
+import com.arkivanov.sample.shared.counters.CountersComponent.Args
 import com.arkivanov.sample.shared.counters.counter.CounterComponent
-import com.arkivanov.sample.shared.counters.counter.DefaultCounterComponent
 import kotlinx.serialization.Serializable
 
 internal class DefaultCountersComponent(
-    componentContext: ComponentContext,
-) : CountersComponent, ComponentContext by componentContext {
+    args: Args,
+    private val counterComponentFactory: CounterComponent.Factory,
+) : CountersComponent, ComponentContext by args.componentContext {
 
     private val navigation = StackNavigation<Config>()
 
@@ -32,12 +33,14 @@ internal class DefaultCountersComponent(
         config: Config,
         componentContext: ComponentContext,
     ): CounterComponent =
-        DefaultCounterComponent(
-            componentContext = componentContext,
-            title = "Counter ${config.index}",
-            isBackEnabled = config.isBackEnabled,
-            onNext = { navigation.pushNew(Config(index = config.index + 1, isBackEnabled = true)) },
-            onPrev = navigation::pop,
+        counterComponentFactory(
+            CounterComponent.Args(
+                componentContext = componentContext,
+                title = "Counter ${config.index}",
+                isBackEnabled = config.isBackEnabled,
+                onNext = { navigation.pushNew(Config(index = config.index + 1, isBackEnabled = true)) },
+                onPrev = navigation::pop,
+            ),
         )
 
     override fun onBackClicked() {
@@ -53,4 +56,11 @@ internal class DefaultCountersComponent(
         val index: Int,
         val isBackEnabled: Boolean,
     )
+
+    class Factory(
+        private val counterComponentFactory: CounterComponent.Factory,
+    ) : CountersComponent.Factory {
+        override fun invoke(args: Args): DefaultCountersComponent =
+            DefaultCountersComponent(args, counterComponentFactory)
+    }
 }

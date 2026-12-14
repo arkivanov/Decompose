@@ -5,7 +5,7 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.multipane.details.ArticleDetailsComponent.Article
 import com.arkivanov.sample.shared.multipane.details.ArticleDetailsComponent.Model
 
-class PreviewArticleDetailsComponent(
+class FakeArticleDetailsComponent(
     isToolbarVisible: Boolean = false,
 ) : ArticleDetailsComponent {
 

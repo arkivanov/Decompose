@@ -49,5 +49,5 @@ internal fun CountersContent(component: CountersComponent, modifier: Modifier = 
 @Preview
 @Composable
 internal fun CountersPreview() {
-    CountersContent(component = PreviewCountersComponent())
+    CountersContent(component = FakeCountersComponent())
 }

@@ -7,18 +7,15 @@ import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.reaktive.disposableScope
 import com.arkivanov.sample.shared.multipane.database.ArticleDatabase
 import com.arkivanov.sample.shared.multipane.database.ArticleEntity
+import com.arkivanov.sample.shared.multipane.list.ArticleListComponent.Args
 import com.arkivanov.sample.shared.multipane.list.ArticleListComponent.Article
 import com.arkivanov.sample.shared.multipane.list.ArticleListComponent.Model
 import com.badoo.reaktive.disposable.scope.DisposableScope
-import com.badoo.reaktive.observable.Observable
 
 internal class DefaultArticleListComponent(
-    componentContext: ComponentContext,
+    private val args: Args,
     database: ArticleDatabase,
-    isToolbarVisible: Observable<Boolean>,
-    selectedArticleId: Observable<Long?>,
-    private val onArticleSelected: (articleId: Long) -> Unit,
-) : ArticleListComponent, ComponentContext by componentContext, DisposableScope by componentContext.disposableScope() {
+) : ArticleListComponent, ComponentContext by args.componentContext, DisposableScope by args.componentContext.disposableScope() {
 
     private val _models =
         MutableValue(
@@ -32,11 +29,11 @@ internal class DefaultArticleListComponent(
     override val models: Value<Model> = _models
 
     init {
-        isToolbarVisible.subscribeScoped { isVisible ->
+        args.isToolbarVisible.subscribeScoped { isVisible ->
             _models.update { it.copy(isToolbarVisible = isVisible) }
         }
 
-        selectedArticleId.subscribeScoped { id ->
+        args.selectedArticleId.subscribeScoped { id ->
             _models.update { it.copy(selectedArticleId = id) }
         }
     }
@@ -48,6 +45,13 @@ internal class DefaultArticleListComponent(
         )
 
     override fun onArticleClicked(article: Article) {
-        onArticleSelected(article.id)
+        args.onArticleSelected(article.id)
+    }
+
+    class Factory(
+        private val database: ArticleDatabase,
+    ) : ArticleListComponent.Factory {
+        override fun invoke(args: Args): DefaultArticleListComponent =
+            DefaultArticleListComponent(args, database)
     }
 }

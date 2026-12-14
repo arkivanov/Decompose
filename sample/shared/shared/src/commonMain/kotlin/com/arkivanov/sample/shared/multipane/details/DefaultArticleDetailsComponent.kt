@@ -7,32 +7,28 @@ import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.reaktive.disposableScope
 import com.arkivanov.sample.shared.multipane.database.ArticleDatabase
 import com.arkivanov.sample.shared.multipane.database.ArticleEntity
+import com.arkivanov.sample.shared.multipane.details.ArticleDetailsComponent.Args
 import com.arkivanov.sample.shared.multipane.details.ArticleDetailsComponent.Article
 import com.arkivanov.sample.shared.multipane.details.ArticleDetailsComponent.Model
 import com.badoo.reaktive.disposable.scope.DisposableScope
-import com.badoo.reaktive.observable.Observable
 
 internal class DefaultArticleDetailsComponent(
-    componentContext: ComponentContext,
+    private val args: Args,
     database: ArticleDatabase,
-    articleId: Long,
-    isToolbarVisible: Observable<Boolean>,
-    private val onAuthorRequested: () -> Unit,
-    private val onFinished: () -> Unit,
-) : ArticleDetailsComponent, ComponentContext by componentContext, DisposableScope by componentContext.disposableScope() {
+) : ArticleDetailsComponent, ComponentContext by args.componentContext, DisposableScope by args.componentContext.disposableScope() {
 
     private val _models =
         MutableValue(
             Model(
                 isToolbarVisible = false,
-                article = database.getArticle(id = articleId).toArticle()
+                article = database.getArticle(id = args.articleId).toArticle()
             )
         )
 
     override val models: Value<Model> = _models
 
     init {
-        isToolbarVisible.subscribeScoped { isVisible ->
+        args.isToolbarVisible.subscribeScoped { isVisible ->
             _models.update { it.copy(isToolbarVisible = isVisible) }
         }
     }
@@ -46,10 +42,17 @@ internal class DefaultArticleDetailsComponent(
         )
 
     override fun onAuthorClicked() {
-        onAuthorRequested()
+        args.onAuthorRequested()
     }
 
     override fun onCloseClicked() {
-        onFinished()
+        args.onFinished()
+    }
+
+    class Factory(
+        private val database: ArticleDatabase,
+    ) : ArticleDetailsComponent.Factory {
+        override fun invoke(args: Args): DefaultArticleDetailsComponent =
+            DefaultArticleDetailsComponent(args, database)
     }
 }

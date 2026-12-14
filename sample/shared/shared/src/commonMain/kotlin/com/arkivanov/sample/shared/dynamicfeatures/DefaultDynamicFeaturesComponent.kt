@@ -7,22 +7,20 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
+import com.arkivanov.sample.shared.dynamicfeatures.DynamicFeaturesComponent.Args
 import com.arkivanov.sample.shared.dynamicfeatures.DynamicFeaturesComponent.Child
 import com.arkivanov.sample.shared.dynamicfeatures.DynamicFeaturesComponent.Child.Feature1Child
 import com.arkivanov.sample.shared.dynamicfeatures.DynamicFeaturesComponent.Child.Feature2Child
-import com.arkivanov.sample.shared.dynamicfeatures.dynamicfeature.DefaultDynamicFeatureComponent
 import com.arkivanov.sample.shared.dynamicfeatures.dynamicfeature.DynamicFeatureComponent
-import com.arkivanov.sample.shared.dynamicfeatures.dynamicfeature.FeatureInstaller
 import com.arkivanov.sample.shared.dynamicfeatures.feature1.Feature1
 import com.arkivanov.sample.shared.dynamicfeatures.feature2.Feature2
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
 internal class DefaultDynamicFeaturesComponent(
-    componentContext: ComponentContext,
-    private val featureInstaller: FeatureInstaller,
-    private val onFinished: () -> Unit,
-) : DynamicFeaturesComponent, ComponentContext by componentContext {
+    private val args: Args,
+    private val dynamicFeatureComponentFactory: DynamicFeatureComponent.Factory,
+) : DynamicFeaturesComponent, ComponentContext by args.componentContext {
 
     private val navigation = StackNavigation<Config>()
 
@@ -44,34 +42,36 @@ internal class DefaultDynamicFeaturesComponent(
         }
 
     private fun feature1(componentContext: ComponentContext): DynamicFeatureComponent<Feature1> =
-        DefaultDynamicFeatureComponent(
-            componentContext = componentContext,
-            name = "feature1Impl",
-            featureInstaller = featureInstaller,
-            factory = { featureComponentContext ->
-                Feature1(
-                    componentContext = featureComponentContext,
-                    onFeature2 = { navigation.pushNew(Config.Feature2(magicNumber = Random.nextInt())) },
-                )
-            }
+        dynamicFeatureComponentFactory(
+            DynamicFeatureComponent.Args(
+                componentContext = componentContext,
+                name = "feature1Impl",
+                factory = { featureComponentContext ->
+                    Feature1(
+                        componentContext = featureComponentContext,
+                        onFeature2 = { navigation.pushNew(Config.Feature2(magicNumber = Random.nextInt())) },
+                    )
+                },
+            ),
         )
 
     private fun feature2(config: Config.Feature2, componentContext: ComponentContext): DynamicFeatureComponent<Feature2> =
-        DefaultDynamicFeatureComponent(
-            componentContext = componentContext,
-            name = "feature2Impl",
-            featureInstaller = featureInstaller,
-            factory = { featureComponentContext ->
-                Feature2(
-                    componentContext = featureComponentContext,
-                    magicNumber = config.magicNumber,
-                    onFinished = navigation::pop,
-                )
-            }
+        dynamicFeatureComponentFactory(
+            DynamicFeatureComponent.Args(
+                componentContext = componentContext,
+                name = "feature2Impl",
+                factory = { featureComponentContext ->
+                    Feature2(
+                        componentContext = featureComponentContext,
+                        magicNumber = config.magicNumber,
+                        onFinished = navigation::pop,
+                    )
+                },
+            ),
         )
 
     override fun onCloseClicked() {
-        onFinished()
+        args.onFinished()
     }
 
     @Serializable
@@ -81,5 +81,12 @@ internal class DefaultDynamicFeaturesComponent(
 
         @Serializable
         data class Feature2(val magicNumber: Int) : Config
+    }
+
+    class Factory(
+        private val dynamicFeatureComponentFactory: DynamicFeatureComponent.Factory,
+    ) : DynamicFeaturesComponent.Factory {
+        override fun invoke(args: Args): DefaultDynamicFeaturesComponent =
+            DefaultDynamicFeaturesComponent(args, dynamicFeatureComponentFactory)
     }
 }

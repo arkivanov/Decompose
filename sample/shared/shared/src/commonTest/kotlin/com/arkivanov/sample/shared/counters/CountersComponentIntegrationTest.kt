@@ -4,6 +4,9 @@ import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.decompose.router.stack.active
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.resume
+import com.arkivanov.sample.shared.counters.counter.DefaultCounterComponent
+import com.arkivanov.sample.shared.dialog.DefaultDialogComponent
+import com.badoo.reaktive.test.scheduler.TestScheduler
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -15,7 +18,11 @@ class CountersComponentIntegrationTest {
 
     private val component =
         DefaultCountersComponent(
-            componentContext = DefaultComponentContext(lifecycle = lifecycle),
+            args = CountersComponent.Args(componentContext = DefaultComponentContext(lifecycle = lifecycle)),
+            counterComponentFactory = DefaultCounterComponent.Factory(
+                mainScheduler = TestScheduler(),
+                dialogComponentFactory = DefaultDialogComponent.Factory(),
+            ),
         )
 
     private val activeCounter get() = component.stack.active.instance

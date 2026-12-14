@@ -1,8 +1,13 @@
 package com.arkivanov.sample.shared.menu
 
-internal class DefaultMenuComponent(
-    override val onDynamicFeaturesItemSelected: () -> Unit,
-    override val onCustomNavigationItemSelected: () -> Unit,
-    override val onPagesItemSelected: () -> Unit,
-    override val onSharedTransitionsItemSelected: () -> Unit,
-) : MenuComponent
+import com.arkivanov.sample.shared.menu.MenuComponent.Args
+
+class DefaultMenuComponent(
+    override val args: Args,
+) : MenuComponent {
+
+    class Factory : MenuComponent.Factory {
+        override fun invoke(args: Args): DefaultMenuComponent =
+            DefaultMenuComponent(args)
+    }
+}

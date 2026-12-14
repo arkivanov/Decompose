@@ -10,33 +10,31 @@ import com.arkivanov.essenty.lifecycle.reaktive.disposableScope
 import com.arkivanov.essenty.lifecycle.subscribe
 import com.arkivanov.essenty.statekeeper.ExperimentalStateKeeperApi
 import com.arkivanov.essenty.statekeeper.saveable
+import com.arkivanov.sample.shared.cards.card.CardComponent.Args
 import com.arkivanov.sample.shared.cards.card.CardComponent.Model
 import com.badoo.reaktive.disposable.Disposable
 import com.badoo.reaktive.disposable.scope.DisposableScope
 import com.badoo.reaktive.observable.observableInterval
 import com.badoo.reaktive.observable.subscribe
 import com.badoo.reaktive.scheduler.Scheduler
-import com.badoo.reaktive.scheduler.mainScheduler
 import com.badoo.reaktive.subject.behavior.BehaviorObservable
 import com.badoo.reaktive.subject.behavior.BehaviorSubject
 import kotlinx.serialization.builtins.serializer
 import kotlin.time.Duration.Companion.milliseconds
 
 class DefaultCardComponent(
-    componentContext: ComponentContext,
-    color: Long,
-    number: Int,
-    tickScheduler: Scheduler = mainScheduler,
-) : CardComponent, ComponentContext by componentContext, DisposableScope by componentContext.disposableScope() {
+    args: Args,
+    mainScheduler: Scheduler,
+) : CardComponent, ComponentContext by args.componentContext, DisposableScope by args.componentContext.disposableScope() {
 
     @OptIn(ExperimentalStateKeeperApi::class)
     private val handler: Handler by saveable(serializer = Int.serializer(), state = { it.count.value }) { savedState ->
         retainedInstance {
-            Handler(savedState = savedState, tickScheduler = tickScheduler)
+            Handler(savedState = savedState, tickScheduler = mainScheduler)
         }
     }
 
-    private val _model = MutableValue(Model(color = color, title = number.toString()))
+    private val _model = MutableValue(Model(color = args.color, title = args.number.toString()))
     override val model: Value<Model> = _model
 
     init {
@@ -76,5 +74,12 @@ class DefaultCardComponent(
         override fun onDestroy() {
             stop()
         }
+    }
+
+    class Factory(
+        private val mainScheduler: Scheduler,
+    ) : CardComponent.Factory {
+        override fun invoke(args: Args): DefaultCardComponent =
+            DefaultCardComponent(args, mainScheduler)
     }
 }

@@ -1,5 +1,6 @@
 package com.arkivanov.sample.shared.cards.card
 
+import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.Value
 
 interface CardComponent {
@@ -12,4 +13,14 @@ interface CardComponent {
         val status: String = "",
         val text: String = "",
     )
+
+    data class Args(
+        val componentContext: ComponentContext,
+        val color: Long,
+        val number: Int,
+    )
+
+    fun interface Factory {
+        operator fun invoke(args: Args): CardComponent
+    }
 }

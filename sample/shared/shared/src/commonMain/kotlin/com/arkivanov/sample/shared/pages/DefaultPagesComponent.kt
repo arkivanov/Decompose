@@ -15,14 +15,13 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.ImageResourceId
 import com.arkivanov.sample.shared.Url
 import com.arkivanov.sample.shared.consumePathSegment
-import com.arkivanov.sample.shared.customnavigation.DefaultKittenComponent
 import com.arkivanov.sample.shared.customnavigation.KittenComponent
+import com.arkivanov.sample.shared.pages.PagesComponent.Args
 
 class DefaultPagesComponent(
-    componentContext: ComponentContext,
-    deepLinkUrl: Url?,
-    private val onFinished: () -> Unit,
-) : PagesComponent, ComponentContext by componentContext {
+    private val args: Args,
+    private val kittenComponentFactory: KittenComponent.Factory,
+) : PagesComponent, ComponentContext by args.componentContext {
 
     private val nav = PagesNavigation<ImageResourceId>()
 
@@ -30,8 +29,10 @@ class DefaultPagesComponent(
         childPages(
             source = nav,
             serializer = ImageResourceId.serializer(),
-            initialPages = { Pages(items = ImageResourceId.entries, selectedIndex = getInitialPageIndex(deepLinkUrl)) },
-            childFactory = { imageType, ctx -> DefaultKittenComponent(ctx, imageType) },
+            initialPages = { Pages(items = ImageResourceId.entries, selectedIndex = getInitialPageIndex(args.deepLinkUrl)) },
+            childFactory = { imageType, ctx ->
+                kittenComponentFactory(KittenComponent.Args(componentContext = ctx, imageResourceId = imageType))
+            },
         )
 
     override val pages: Value<ChildPages<*, KittenComponent>> = _pages
@@ -58,12 +59,19 @@ class DefaultPagesComponent(
     }
 
     override fun onCloseClicked() {
-        onFinished()
+        args.onFinished()
     }
 
     private fun getInitialPageIndex(deepLinkUrl: Url?): Int {
         val (path) = deepLinkUrl?.consumePathSegment() ?: return 0
 
         return ImageResourceId.entries.indexOfFirst { it.name == path }.takeIf { it >= 0 } ?: 0
+    }
+
+    class Factory(
+        private val kittenComponentFactory: KittenComponent.Factory,
+    ) : PagesComponent.Factory {
+        override fun invoke(args: Args): DefaultPagesComponent =
+            DefaultPagesComponent(args, kittenComponentFactory)
     }
 }

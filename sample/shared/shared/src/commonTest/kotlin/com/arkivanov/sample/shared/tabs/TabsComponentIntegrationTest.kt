@@ -3,7 +3,11 @@ package com.arkivanov.sample.shared.tabs
 import com.arkivanov.decompose.router.stack.active
 import com.arkivanov.sample.shared.activeInstance
 import com.arkivanov.sample.shared.assertActiveInstance
+import com.arkivanov.sample.shared.cards.FakeCardsComponent
+import com.arkivanov.sample.shared.counters.FakeCountersComponent
 import com.arkivanov.sample.shared.createComponent
+import com.arkivanov.sample.shared.menu.DefaultMenuComponent
+import com.arkivanov.sample.shared.multipane.FakeMultiPaneComponent
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.CardsChild
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.CountersChild
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.MenuChild
@@ -27,7 +31,7 @@ class TabsComponentIntegrationTest {
         var isCalled = false
         val component = createComponent(onDynamicFeaturesItemSelected = { isCalled = true })
 
-        component.stack.activeInstance<MenuChild>().component.onDynamicFeaturesItemSelected()
+        component.stack.activeInstance<MenuChild>().component.args.onDynamicFeaturesItemSelected()
 
         assertTrue(isCalled)
     }
@@ -37,7 +41,7 @@ class TabsComponentIntegrationTest {
         var isCalled = false
         val component = createComponent(onCustomNavigationItemSelected = { isCalled = true })
 
-        component.stack.activeInstance<MenuChild>().component.onCustomNavigationItemSelected()
+        component.stack.activeInstance<MenuChild>().component.args.onCustomNavigationItemSelected()
 
         assertTrue(isCalled)
     }
@@ -47,7 +51,7 @@ class TabsComponentIntegrationTest {
         var isCalled = false
         val component = createComponent(onPagesItemSelected = { isCalled = true })
 
-        component.stack.activeInstance<MenuChild>().component.onPagesItemSelected()
+        component.stack.activeInstance<MenuChild>().component.args.onPagesItemSelected()
 
         assertTrue(isCalled)
     }
@@ -57,7 +61,7 @@ class TabsComponentIntegrationTest {
         var isCalled = false
         val component = createComponent(onSharedTransitionsItemSelected = { isCalled = true })
 
-        component.stack.activeInstance<MenuChild>().component.onSharedTransitionsItemSelected()
+        component.stack.activeInstance<MenuChild>().component.args.onSharedTransitionsItemSelected()
 
         assertTrue(isCalled)
     }
@@ -108,12 +112,18 @@ class TabsComponentIntegrationTest {
     ): DefaultTabsComponent =
         createComponent { componentContext ->
             DefaultTabsComponent(
-                componentContext = componentContext,
-                deepLinkUrl = null,
-                onDynamicFeaturesItemSelected = onDynamicFeaturesItemSelected,
-                onCustomNavigationItemSelected = onCustomNavigationItemSelected,
-                onPagesItemSelected = onPagesItemSelected,
-                onSharedTransitionsItemSelected = onSharedTransitionsItemSelected,
+                args = TabsComponent.Args(
+                    componentContext = componentContext,
+                    deepLinkUrl = null,
+                    onDynamicFeaturesItemSelected = onDynamicFeaturesItemSelected,
+                    onCustomNavigationItemSelected = onCustomNavigationItemSelected,
+                    onPagesItemSelected = onPagesItemSelected,
+                    onSharedTransitionsItemSelected = onSharedTransitionsItemSelected,
+                ),
+                menuComponentFactory = ::DefaultMenuComponent,
+                countersComponentFactory = ::FakeCountersComponent,
+                cardsComponentFactory = ::FakeCardsComponent,
+                multiPaneComponentFactory = ::FakeMultiPaneComponent,
             )
         }
 }

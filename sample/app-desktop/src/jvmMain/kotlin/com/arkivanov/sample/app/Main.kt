@@ -27,7 +27,8 @@ import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.statekeeper.StateKeeperDispatcher
 import com.arkivanov.sample.shared.dynamicfeatures.dynamicfeature.DefaultFeatureInstaller
 import com.arkivanov.sample.shared.readSerializableContainer
-import com.arkivanov.sample.shared.root.DefaultRootComponent
+import com.arkivanov.sample.shared.root.RootComponent
+import com.arkivanov.sample.shared.root.rootComponentFactory
 import com.arkivanov.sample.shared.root.RootContent
 import com.arkivanov.sample.shared.writeToFile
 import com.badoo.reaktive.coroutinesinterop.asScheduler
@@ -44,15 +45,18 @@ fun main() {
 
     val lifecycle = LifecycleRegistry()
     val stateKeeper = StateKeeperDispatcher(File(SAVED_STATE_FILE_NAME).readSerializableContainer())
+    val rootFactory = rootComponentFactory(featureInstaller = DefaultFeatureInstaller)
 
     val root =
         runOnUiThread {
-            DefaultRootComponent(
-                componentContext = DefaultComponentContext(
-                    lifecycle = lifecycle,
-                    stateKeeper = stateKeeper,
+            rootFactory(
+                RootComponent.Args(
+                    componentContext = DefaultComponentContext(
+                        lifecycle = lifecycle,
+                        stateKeeper = stateKeeper,
+                    ),
+                    deepLinkUrl = null,
                 ),
-                featureInstaller = DefaultFeatureInstaller,
             )
         }
 

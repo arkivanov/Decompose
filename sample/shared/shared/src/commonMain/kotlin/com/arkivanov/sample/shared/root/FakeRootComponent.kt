@@ -9,10 +9,10 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.root.RootComponent.Child
 import com.arkivanov.sample.shared.root.RootComponent.Child.TabsChild
-import com.arkivanov.sample.shared.tabs.PreviewTabsComponent
+import com.arkivanov.sample.shared.tabs.FakeTabsComponent
 
 @OptIn(ExperimentalDecomposeApi::class)
-class PreviewRootComponent :
+class FakeRootComponent :
     RootComponent,
     ComponentContext by DefaultComponentContext(),
     WebNavigationOwner.NoOp {
@@ -21,7 +21,7 @@ class PreviewRootComponent :
         MutableValue(
             ChildStack(
                 configuration = Unit,
-                instance = TabsChild(component = PreviewTabsComponent()),
+                instance = TabsChild(component = FakeTabsComponent()),
             )
         )
 

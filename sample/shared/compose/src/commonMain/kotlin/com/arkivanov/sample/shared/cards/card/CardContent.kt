@@ -67,5 +67,5 @@ private fun Title(text: String) {
 @Preview
 @Composable
 internal fun CardContentPreview() {
-    CardContent(component = PreviewCardComponent())
+    CardContent(component = FakeCardComponent())
 }

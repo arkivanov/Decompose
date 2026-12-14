@@ -55,7 +55,7 @@ internal fun PhotoContentPreview() {
     SharedTransitionLayout {
         AnimatedVisibility(visible = true) {
             PhotoContent(
-                component = PreviewPhotoComponent(),
+                component = FakePhotoComponent(),
                 animatedVisibilityScope = this,
                 modifier = Modifier.fillMaxSize(),
             )

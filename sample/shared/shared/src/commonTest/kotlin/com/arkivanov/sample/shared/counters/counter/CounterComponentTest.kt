@@ -8,6 +8,7 @@ import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.resume
 import com.arkivanov.essenty.statekeeper.StateKeeper
 import com.arkivanov.essenty.statekeeper.StateKeeperDispatcher
+import com.arkivanov.sample.shared.dialog.DefaultDialogComponent
 import com.badoo.reaktive.test.scheduler.TestScheduler
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -159,16 +160,19 @@ class CounterComponentTest {
 
         component =
             DefaultCounterComponent(
-                componentContext = DefaultComponentContext(
-                    lifecycle = lifecycle,
-                    stateKeeper = stateKeeper,
-                    instanceKeeper = instanceKeeper,
+                args = CounterComponent.Args(
+                    componentContext = DefaultComponentContext(
+                        lifecycle = lifecycle,
+                        stateKeeper = stateKeeper,
+                        instanceKeeper = instanceKeeper,
+                    ),
+                    title = title,
+                    isBackEnabled = isBackEnabled,
+                    onNext = onNext,
+                    onPrev = onPrev,
                 ),
-                tickScheduler = tickScheduler,
-                title = title,
-                isBackEnabled = isBackEnabled,
-                onNext = onNext,
-                onPrev = onPrev,
+                mainScheduler = tickScheduler,
+                dialogComponentFactory = DefaultDialogComponent.Factory(),
             )
 
         lifecycle.resume()

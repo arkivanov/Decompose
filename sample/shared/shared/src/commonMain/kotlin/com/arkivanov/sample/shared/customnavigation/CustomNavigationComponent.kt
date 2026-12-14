@@ -1,6 +1,7 @@
 package com.arkivanov.sample.shared.customnavigation
 
 import com.arkivanov.decompose.Child
+import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.Value
 
 interface CustomNavigationComponent {
@@ -22,5 +23,14 @@ interface CustomNavigationComponent {
 
     enum class Mode {
         CAROUSEL, PAGER
+    }
+
+    data class Args(
+        val componentContext: ComponentContext,
+        val onFinished: () -> Unit,
+    )
+
+    fun interface Factory {
+        operator fun invoke(args: Args): CustomNavigationComponent
     }
 }

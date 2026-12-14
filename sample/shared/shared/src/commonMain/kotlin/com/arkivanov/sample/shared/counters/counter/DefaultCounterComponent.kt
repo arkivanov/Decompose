@@ -12,30 +12,26 @@ import com.arkivanov.decompose.value.operator.map
 import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.arkivanov.essenty.instancekeeper.retainedInstance
+import com.arkivanov.sample.shared.counters.counter.CounterComponent.Args
 import com.arkivanov.sample.shared.counters.counter.CounterComponent.Model
-import com.arkivanov.sample.shared.dialog.DefaultDialogComponent
 import com.arkivanov.sample.shared.dialog.DialogComponent
 import com.badoo.reaktive.disposable.scope.DisposableScope
 import com.badoo.reaktive.observable.observableInterval
 import com.badoo.reaktive.scheduler.Scheduler
-import com.badoo.reaktive.scheduler.mainScheduler
 import kotlinx.serialization.Serializable
 import kotlin.time.Duration.Companion.milliseconds
 
 internal class DefaultCounterComponent(
-    componentContext: ComponentContext,
-    private val title: String,
-    private val isBackEnabled: Boolean,
-    private val onNext: () -> Unit,
-    private val onPrev: () -> Unit,
-    tickScheduler: Scheduler = mainScheduler,
-) : CounterComponent, ComponentContext by componentContext {
+    private val args: Args,
+    mainScheduler: Scheduler,
+    private val dialogComponentFactory: DialogComponent.Factory,
+) : CounterComponent, ComponentContext by args.componentContext {
 
     private val handler =
         retainedInstance {
             Handler(
                 initialState = stateKeeper.consume(key = KEY_STATE, strategy = State.serializer()) ?: State(),
-                tickScheduler = tickScheduler,
+                tickScheduler = mainScheduler,
             )
         }
 
@@ -49,10 +45,12 @@ internal class DefaultCounterComponent(
             serializer = null,
             handleBackButton = true,
             childFactory = { config, _ ->
-                DefaultDialogComponent(
-                    title = "Counter",
-                    message = "Value: ${formatCount(config.count)}",
-                    onDismissed = dialogNavigation::dismiss,
+                dialogComponentFactory(
+                    DialogComponent.Args(
+                        title = "Counter",
+                        message = "Value: ${formatCount(config.count)}",
+                        onDismissed = dialogNavigation::dismiss,
+                    ),
                 )
             }
         )
@@ -69,20 +67,20 @@ internal class DefaultCounterComponent(
 
     private fun State.toModel(): Model =
         Model(
-            title = title,
+            title = args.title,
             text = formatCount(count),
-            isBackEnabled = isBackEnabled,
+            isBackEnabled = args.isBackEnabled,
         )
 
     private fun formatCount(count: Int): String =
         count.toString().padStart(length = 3, padChar = '0')
 
     override fun onNextClicked() {
-        onNext()
+        args.onNext()
     }
 
     override fun onPrevClicked() {
-        onPrev()
+        args.onPrev()
     }
 
     private companion object {
@@ -114,5 +112,13 @@ internal class DefaultCounterComponent(
         override fun onDestroy() {
             dispose()
         }
+    }
+
+    class Factory(
+        private val mainScheduler: Scheduler,
+        private val dialogComponentFactory: DialogComponent.Factory,
+    ) : CounterComponent.Factory {
+        override fun invoke(args: Args): DefaultCounterComponent =
+            DefaultCounterComponent(args, mainScheduler, dialogComponentFactory)
     }
 }

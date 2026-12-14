@@ -124,5 +124,5 @@ private fun BottomBar(component: TabsComponent, modifier: Modifier = Modifier) {
 @Preview
 @Composable
 internal fun TabsContentPreview() {
-    TabsContent(PreviewTabsComponent())
+    TabsContent(FakeTabsComponent())
 }

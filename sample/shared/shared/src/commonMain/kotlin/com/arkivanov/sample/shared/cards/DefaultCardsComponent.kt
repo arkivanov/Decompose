@@ -9,13 +9,14 @@ import com.arkivanov.decompose.router.stack.navigate
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
+import com.arkivanov.sample.shared.cards.CardsComponent.Args
 import com.arkivanov.sample.shared.cards.card.CardComponent
-import com.arkivanov.sample.shared.cards.card.DefaultCardComponent
 import kotlinx.serialization.Serializable
 
 class DefaultCardsComponent(
-    componentContext: ComponentContext,
-) : CardsComponent, ComponentContext by componentContext {
+    args: Args,
+    private val cardComponentFactory: CardComponent.Factory,
+) : CardsComponent, ComponentContext by args.componentContext {
 
     private val navigation = StackNavigation<Config>()
 
@@ -34,10 +35,12 @@ class DefaultCardsComponent(
     override val stack: Value<ChildStack<*, CardComponent>> = _stack
 
     private fun card(config: Config, componentContext: ComponentContext): CardComponent =
-        DefaultCardComponent(
-            componentContext = componentContext,
-            color = config.color,
-            number = config.number,
+        cardComponentFactory(
+            CardComponent.Args(
+                componentContext = componentContext,
+                color = config.color,
+                number = config.number,
+            ),
         )
 
     override fun onCardSwiped(index: Int) {
@@ -81,4 +84,11 @@ class DefaultCardsComponent(
         val color: Long,
         val number: Int,
     )
+
+    class Factory(
+        private val cardComponentFactory: CardComponent.Factory,
+    ) : CardsComponent.Factory {
+        override fun invoke(args: Args): DefaultCardsComponent =
+            DefaultCardsComponent(args, cardComponentFactory)
+    }
 }

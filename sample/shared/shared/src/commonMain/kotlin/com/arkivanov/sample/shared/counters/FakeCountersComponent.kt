@@ -6,15 +6,17 @@ import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.counters.counter.CounterComponent
-import com.arkivanov.sample.shared.counters.counter.PreviewCounterComponent
+import com.arkivanov.sample.shared.counters.counter.FakeCounterComponent
 
-class PreviewCountersComponent : CountersComponent, ComponentContext by DefaultComponentContext() {
+class FakeCountersComponent(
+    args: CountersComponent.Args = CountersComponent.Args(componentContext = DefaultComponentContext()),
+) : CountersComponent, ComponentContext by args.componentContext {
 
     override val stack: Value<ChildStack<*, CounterComponent>> =
         MutableValue(
             ChildStack(
                 configuration = Unit,
-                instance = PreviewCounterComponent(),
+                instance = FakeCounterComponent(),
             )
         )
 

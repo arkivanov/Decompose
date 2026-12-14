@@ -6,4 +6,14 @@ interface DialogComponent {
     val message: String
 
     fun onDismissClicked()
+
+    data class Args(
+        val title: String,
+        val message: String,
+        val onDismissed: () -> Unit,
+    )
+
+    fun interface Factory {
+        operator fun invoke(args: Args): DialogComponent
+    }
 }

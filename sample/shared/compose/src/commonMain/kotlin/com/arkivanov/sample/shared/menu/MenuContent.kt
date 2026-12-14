@@ -36,10 +36,10 @@ internal fun MenuContent(
                 .consumeWindowInsets(WindowInsets.statusBars),
             verticalArrangement = Arrangement.Center,
         ) {
-            TextButton(text = "Dynamic Features", onClick = component.onDynamicFeaturesItemSelected)
-            TextButton(text = "Custom Navigation", onClick = component.onCustomNavigationItemSelected)
-            TextButton(text = "Pages", onClick = component.onPagesItemSelected)
-            TextButton(text = "Shared Transitions", onClick = component.onSharedTransitionsItemSelected)
+            TextButton(text = "Dynamic Features", onClick = component.args.onDynamicFeaturesItemSelected)
+            TextButton(text = "Custom Navigation", onClick = component.args.onCustomNavigationItemSelected)
+            TextButton(text = "Pages", onClick = component.args.onPagesItemSelected)
+            TextButton(text = "Shared Transitions", onClick = component.args.onSharedTransitionsItemSelected)
         }
     }
 }
@@ -55,7 +55,14 @@ private fun TextButton(text: String, onClick: () -> Unit) {
 @Composable
 internal fun MenuContentPreview() {
     MenuContent(
-        component = PreviewMenuComponent(),
+        component = DefaultMenuComponent(
+            args = MenuComponent.Args(
+                onDynamicFeaturesItemSelected = {},
+                onCustomNavigationItemSelected = {},
+                onPagesItemSelected = {},
+                onSharedTransitionsItemSelected = {},
+            )
+        ),
         modifier = Modifier.fillMaxSize(),
     )
 }

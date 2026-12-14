@@ -16,7 +16,8 @@ import com.arkivanov.essenty.lifecycle.resume
 import com.arkivanov.essenty.lifecycle.stop
 import com.arkivanov.sample.shared.Url
 import com.arkivanov.sample.shared.dynamicfeatures.dynamicfeature.DefaultFeatureInstaller
-import com.arkivanov.sample.shared.root.DefaultRootComponent
+import com.arkivanov.sample.shared.root.RootComponent
+import com.arkivanov.sample.shared.root.rootComponentFactory
 import com.arkivanov.sample.shared.root.RootContent
 import org.jetbrains.skiko.wasm.onWasmReady
 import web.dom.DocumentVisibilityState
@@ -27,16 +28,18 @@ import web.events.EventType
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalDecomposeApi::class)
 fun main() {
     var lifecycle: LifecycleRegistry? = null
+    val rootFactory = rootComponentFactory(featureInstaller = DefaultFeatureInstaller)
 
     val rootValue =
         withWebHistory(schemaVersion = "1") { stateKeeper, deepLink ->
             lifecycle?.destroy()
             lifecycle = LifecycleRegistry()
 
-            DefaultRootComponent(
-                componentContext = DefaultComponentContext(lifecycle = lifecycle, stateKeeper = stateKeeper),
-                featureInstaller = DefaultFeatureInstaller,
-                deepLinkUrl = deepLink?.let(::Url),
+            rootFactory(
+                RootComponent.Args(
+                    componentContext = DefaultComponentContext(lifecycle = lifecycle, stateKeeper = stateKeeper),
+                    deepLinkUrl = deepLink?.let(::Url),
+                ),
             ).also {
                 lifecycle.attachToDocument()
             }

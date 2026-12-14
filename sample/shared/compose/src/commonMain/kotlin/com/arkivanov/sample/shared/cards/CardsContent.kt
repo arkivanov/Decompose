@@ -279,5 +279,5 @@ private data class Item<out T : Any>(
 @Preview
 @Composable
 internal fun CardsContentPreview() {
-    CardsContent(PreviewCardsComponent())
+    CardsContent(FakeCardsComponent())
 }

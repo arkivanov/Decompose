@@ -60,7 +60,7 @@ internal fun KittenContent(
 @Composable
 internal fun KittenContentPreview() {
     KittenContent(
-        component = PreviewKittenComponent(),
+        component = FakeKittenComponent(),
         textStyle = TextStyle.Default,
     )
 }

@@ -9,14 +9,15 @@ import com.arkivanov.decompose.router.children.SimpleNavigation
 import com.arkivanov.decompose.router.children.children
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.ImageResourceId
+import com.arkivanov.sample.shared.customnavigation.CustomNavigationComponent.Args
 import com.arkivanov.sample.shared.customnavigation.CustomNavigationComponent.Children
 import com.arkivanov.sample.shared.customnavigation.CustomNavigationComponent.Mode
 import kotlinx.serialization.Serializable
 
 class DefaultCustomNavigationComponent(
-    componentContext: ComponentContext,
-    private val onFinished: () -> Unit,
-) : CustomNavigationComponent, ComponentContext by componentContext {
+    private val args: Args,
+    private val kittenComponentFactory: KittenComponent.Factory,
+) : CustomNavigationComponent, ComponentContext by args.componentContext {
 
     private val navigation = SimpleNavigation<(NavigationState) -> NavigationState>()
 
@@ -46,9 +47,11 @@ class DefaultCustomNavigationComponent(
                 }
             },
             childFactory = { config, componentContext ->
-                DefaultKittenComponent(
-                    componentContext = componentContext,
-                    imageResourceId = config.imageResourceId,
+                kittenComponentFactory(
+                    KittenComponent.Args(
+                        componentContext = componentContext,
+                        imageResourceId = config.imageResourceId,
+                    ),
                 )
             },
         )
@@ -87,7 +90,7 @@ class DefaultCustomNavigationComponent(
     }
 
     override fun onCloseClicked() {
-        onFinished()
+        args.onFinished()
     }
 
     @Serializable
@@ -108,5 +111,12 @@ class DefaultCustomNavigationComponent(
                 )
             }
         }
+    }
+
+    class Factory(
+        private val kittenComponentFactory: KittenComponent.Factory,
+    ) : CustomNavigationComponent.Factory {
+        override fun invoke(args: Args): DefaultCustomNavigationComponent =
+            DefaultCustomNavigationComponent(args, kittenComponentFactory)
     }
 }

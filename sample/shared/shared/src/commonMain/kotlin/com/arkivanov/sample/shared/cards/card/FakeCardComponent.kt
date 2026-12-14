@@ -4,7 +4,7 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.cards.card.CardComponent.Model
 
-class PreviewCardComponent(
+class FakeCardComponent(
     color: Long = 0xFFFF0000,
 ) : CardComponent {
 

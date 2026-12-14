@@ -6,7 +6,7 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.counters.counter.CounterComponent.Model
 import com.arkivanov.sample.shared.dialog.DialogComponent
 
-class PreviewCounterComponent : CounterComponent {
+class FakeCounterComponent : CounterComponent {
 
     override val model: Value<Model> =
         MutableValue(

@@ -61,5 +61,5 @@ private fun Children(component: RootComponent, modifier: Modifier = Modifier) {
 @Preview
 @Composable
 internal fun RootContentPreview() {
-    RootContent(PreviewRootComponent())
+    RootContent(FakeRootComponent())
 }

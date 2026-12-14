@@ -18,13 +18,10 @@ import com.arkivanov.decompose.router.webhistory.WebNavigation
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.lifecycle.reaktive.disposableScope
 import com.arkivanov.sample.shared.Url
+import com.arkivanov.sample.shared.multipane.MultiPaneComponent.Args
 import com.arkivanov.sample.shared.multipane.author.ArticleAuthorComponent
-import com.arkivanov.sample.shared.multipane.author.DefaultArticleAuthorComponent
-import com.arkivanov.sample.shared.multipane.database.DefaultArticleDatabase
 import com.arkivanov.sample.shared.multipane.details.ArticleDetailsComponent
-import com.arkivanov.sample.shared.multipane.details.DefaultArticleDetailsComponent
 import com.arkivanov.sample.shared.multipane.list.ArticleListComponent
-import com.arkivanov.sample.shared.multipane.list.DefaultArticleListComponent
 import com.badoo.reaktive.disposable.scope.DisposableScope
 import com.badoo.reaktive.observable.map
 import com.badoo.reaktive.observable.notNull
@@ -34,11 +31,12 @@ import kotlinx.serialization.builtins.serializer
 
 @OptIn(ExperimentalDecomposeApi::class)
 internal class DefaultMultiPaneComponent(
-    componentContext: ComponentContext,
-    deepLinkUrl: Url?,
-) : MultiPaneComponent, ComponentContext by componentContext, DisposableScope by componentContext.disposableScope() {
+    args: Args,
+    private val articleListComponentFactory: ArticleListComponent.Factory,
+    private val articleDetailsComponentFactory: ArticleDetailsComponent.Factory,
+    private val articleAuthorComponentFactory: ArticleAuthorComponent.Factory,
+) : MultiPaneComponent, ComponentContext by args.componentContext, DisposableScope by args.componentContext.disposableScope() {
 
-    private val database = DefaultArticleDatabase()
     private val navigation = PanelsNavigation<Unit, Details, Extra>()
     private val _navState = BehaviorSubject<Panels<Unit, Details, Extra>?>(null)
     private val navState = _navState.notNull()
@@ -46,7 +44,7 @@ internal class DefaultMultiPaneComponent(
     private val _panels =
         childPanels(
             source = navigation,
-            initialPanels = { getInitialPanels(deepLinkUrl) },
+            initialPanels = { getInitialPanels(args.deepLinkUrl) },
             serializers = SERIALIZERS,
             onStateChanged = { newState, _ -> _navState.onNext(newState) },
             handleBackButton = true,
@@ -70,39 +68,42 @@ internal class DefaultMultiPaneComponent(
         )
 
     private fun listComponent(componentContext: ComponentContext): ArticleListComponent =
-        DefaultArticleListComponent(
-            componentContext = componentContext,
-            database = database,
-            isToolbarVisible = navState.map { it.mode.isSingle },
-            selectedArticleId = navState.map { it.takeUnless { it.mode.isSingle }?.details?.articleId },
-            onArticleSelected = { articleId ->
-                navigation.navigate { state ->
-                    state.copy(
-                        details = Details(articleId = articleId),
-                        extra = if (state.mode == TRIPLE) Extra(articleId = articleId) else null,
-                    )
-                }
-            },
+        articleListComponentFactory(
+            ArticleListComponent.Args(
+                componentContext = componentContext,
+                isToolbarVisible = navState.map { it.mode.isSingle },
+                selectedArticleId = navState.map { it.takeUnless { it.mode.isSingle }?.details?.articleId },
+                onArticleSelected = { articleId ->
+                    navigation.navigate { state ->
+                        state.copy(
+                            details = Details(articleId = articleId),
+                            extra = if (state.mode == TRIPLE) Extra(articleId = articleId) else null,
+                        )
+                    }
+                },
+            ),
         )
 
     private fun detailsComponent(config: Details, componentContext: ComponentContext): ArticleDetailsComponent =
-        DefaultArticleDetailsComponent(
-            componentContext = componentContext,
-            database = database,
-            articleId = config.articleId,
-            isToolbarVisible = navState.map { it.mode.isSingle },
-            onAuthorRequested = { navigation.activateExtra(extra = Extra(articleId = config.articleId)) },
-            onFinished = navigation::pop,
+        articleDetailsComponentFactory(
+            ArticleDetailsComponent.Args(
+                componentContext = componentContext,
+                articleId = config.articleId,
+                isToolbarVisible = navState.map { it.mode.isSingle },
+                onAuthorRequested = { navigation.activateExtra(extra = Extra(articleId = config.articleId)) },
+                onFinished = navigation::pop,
+            ),
         )
 
     private fun authorComponent(config: Extra, componentContext: ComponentContext): ArticleAuthorComponent =
-        DefaultArticleAuthorComponent(
-            componentContext = componentContext,
-            database = database,
-            articleId = config.articleId,
-            isToolbarVisible = navState.map { it.mode.isSingle },
-            isCloseButtonVisible = navState.map { it.mode.isDual },
-            onFinished = navigation::pop,
+        articleAuthorComponentFactory(
+            ArticleAuthorComponent.Args(
+                componentContext = componentContext,
+                articleId = config.articleId,
+                isToolbarVisible = navState.map { it.mode.isSingle },
+                isCloseButtonVisible = navState.map { it.mode.isDual },
+                onFinished = navigation::pop,
+            ),
         )
 
     override fun setMode(mode: ChildPanelsMode) {
@@ -137,4 +138,13 @@ internal class DefaultMultiPaneComponent(
 
     @Serializable
     private data class Extra(val articleId: Long)
+
+    class Factory(
+        private val articleListComponentFactory: ArticleListComponent.Factory,
+        private val articleDetailsComponentFactory: ArticleDetailsComponent.Factory,
+        private val articleAuthorComponentFactory: ArticleAuthorComponent.Factory,
+    ) : MultiPaneComponent.Factory {
+        override fun invoke(args: Args): DefaultMultiPaneComponent =
+            DefaultMultiPaneComponent(args, articleListComponentFactory, articleDetailsComponentFactory, articleAuthorComponentFactory)
+    }
 }

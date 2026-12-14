@@ -10,13 +10,14 @@ import com.arkivanov.decompose.router.stack.childStackWebNavigation
 import com.arkivanov.decompose.router.webhistory.WebNavigation
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.sample.shared.Url
-import com.arkivanov.sample.shared.cards.DefaultCardsComponent
+import com.arkivanov.sample.shared.cards.CardsComponent
 import com.arkivanov.sample.shared.consumePathSegment
-import com.arkivanov.sample.shared.counters.DefaultCountersComponent
-import com.arkivanov.sample.shared.menu.DefaultMenuComponent
-import com.arkivanov.sample.shared.multipane.DefaultMultiPaneComponent
+import com.arkivanov.sample.shared.counters.CountersComponent
+import com.arkivanov.sample.shared.menu.MenuComponent
+import com.arkivanov.sample.shared.multipane.MultiPaneComponent
 import com.arkivanov.sample.shared.path
 import com.arkivanov.sample.shared.pathSegmentOf
+import com.arkivanov.sample.shared.tabs.TabsComponent.Args
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.CardsChild
 import com.arkivanov.sample.shared.tabs.TabsComponent.Child.CountersChild
@@ -25,13 +26,12 @@ import com.arkivanov.sample.shared.tabs.TabsComponent.Child.MultiPaneChild
 import kotlinx.serialization.Serializable
 
 internal class DefaultTabsComponent(
-    componentContext: ComponentContext,
-    deepLinkUrl: Url?,
-    private val onDynamicFeaturesItemSelected: () -> Unit,
-    private val onCustomNavigationItemSelected: () -> Unit,
-    private val onPagesItemSelected: () -> Unit,
-    private val onSharedTransitionsItemSelected: () -> Unit,
-) : TabsComponent, ComponentContext by componentContext {
+    private val args: Args,
+    private val menuComponentFactory: MenuComponent.Factory,
+    private val countersComponentFactory: CountersComponent.Factory,
+    private val cardsComponentFactory: CardsComponent.Factory,
+    private val multiPaneComponentFactory: MultiPaneComponent.Factory,
+) : TabsComponent, ComponentContext by args.componentContext {
 
     private val nav = StackNavigation<Config>()
 
@@ -39,7 +39,7 @@ internal class DefaultTabsComponent(
         childStack(
             source = nav,
             serializer = Config.serializer(),
-            initialConfiguration = getInitialConfig(deepLinkUrl),
+            initialConfiguration = getInitialConfig(args.deepLinkUrl),
             childFactory = ::child,
         )
 
@@ -67,17 +67,26 @@ internal class DefaultTabsComponent(
         when (config) {
             is Config.Menu ->
                 MenuChild(
-                    DefaultMenuComponent(
-                        onDynamicFeaturesItemSelected = onDynamicFeaturesItemSelected,
-                        onCustomNavigationItemSelected = onCustomNavigationItemSelected,
-                        onPagesItemSelected = onPagesItemSelected,
-                        onSharedTransitionsItemSelected = onSharedTransitionsItemSelected,
+                    menuComponentFactory(
+                        MenuComponent.Args(
+                            onDynamicFeaturesItemSelected = args.onDynamicFeaturesItemSelected,
+                            onCustomNavigationItemSelected = args.onCustomNavigationItemSelected,
+                            onPagesItemSelected = args.onPagesItemSelected,
+                            onSharedTransitionsItemSelected = args.onSharedTransitionsItemSelected,
+                        ),
                     )
                 )
 
-            is Config.Counters -> CountersChild(DefaultCountersComponent(componentContext))
-            is Config.MultiPane -> MultiPaneChild(DefaultMultiPaneComponent(componentContext, config.deepLinkUrl))
-            is Config.Cards -> CardsChild(DefaultCardsComponent(componentContext))
+            is Config.Counters -> CountersChild(countersComponentFactory(CountersComponent.Args(componentContext = componentContext)))
+
+            is Config.MultiPane ->
+                MultiPaneChild(
+                    multiPaneComponentFactory(
+                        MultiPaneComponent.Args(componentContext = componentContext, deepLinkUrl = config.deepLinkUrl),
+                    )
+                )
+
+            is Config.Cards -> CardsChild(cardsComponentFactory(CardsComponent.Args(componentContext = componentContext)))
         }
 
     override fun onMenuTabClicked() {
@@ -121,5 +130,15 @@ internal class DefaultTabsComponent(
 
         @Serializable
         data class MultiPane(val deepLinkUrl: Url? = null) : Config
+    }
+
+    class Factory(
+        private val menuComponentFactory: MenuComponent.Factory,
+        private val countersComponentFactory: CountersComponent.Factory,
+        private val cardsComponentFactory: CardsComponent.Factory,
+        private val multiPaneComponentFactory: MultiPaneComponent.Factory,
+    ) : TabsComponent.Factory {
+        override fun invoke(args: Args): DefaultTabsComponent =
+            DefaultTabsComponent(args, menuComponentFactory, countersComponentFactory, cardsComponentFactory, multiPaneComponentFactory)
     }
 }

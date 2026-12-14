@@ -7,6 +7,7 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.replaceCurrent
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.lifecycle.subscribe
+import com.arkivanov.sample.shared.dynamicfeatures.dynamicfeature.DynamicFeatureComponent.Args
 import com.arkivanov.sample.shared.dynamicfeatures.dynamicfeature.DynamicFeatureComponent.Child
 import com.arkivanov.sample.shared.dynamicfeatures.dynamicfeature.DynamicFeatureComponent.Child.ErrorChild
 import com.arkivanov.sample.shared.dynamicfeatures.dynamicfeature.DynamicFeatureComponent.Child.FeatureChild
@@ -16,11 +17,9 @@ import com.badoo.reaktive.disposable.scope.disposableScope
 import kotlinx.serialization.Serializable
 
 internal class DefaultDynamicFeatureComponent<out T : Any>(
-    componentContext: ComponentContext,
-    private val name: String,
+    private val args: Args<T>,
     private val featureInstaller: FeatureInstaller,
-    private val factory: (ComponentContext) -> T
-) : DynamicFeatureComponent<T>, ComponentContext by componentContext {
+) : DynamicFeatureComponent<T>, ComponentContext by args.componentContext {
 
     private val navigation = StackNavigation<Config>()
 
@@ -37,8 +36,8 @@ internal class DefaultDynamicFeatureComponent<out T : Any>(
     private fun child(config: Config, componentContext: ComponentContext): Child<T> =
         when (config) {
             is Config.Loading -> loading(componentContext)
-            is Config.Feature -> FeatureChild(factory(componentContext))
-            is Config.Error -> ErrorChild(name = name)
+            is Config.Feature -> FeatureChild(args.factory(componentContext))
+            is Config.Error -> ErrorChild(name = args.name)
         }
 
     private fun loading(componentContext: ComponentContext): LoadingChild {
@@ -49,11 +48,11 @@ internal class DefaultDynamicFeatureComponent<out T : Any>(
             )
         }
 
-        return LoadingChild(name = name)
+        return LoadingChild(name = args.name)
     }
 
     private fun DisposableScope.loadFeature() {
-        featureInstaller.install(name = name).subscribeScoped {
+        featureInstaller.install(name = args.name).subscribeScoped {
             when (it) {
                 is FeatureInstaller.Result.Installed -> navigation.replaceCurrent(Config.Feature)
                 is FeatureInstaller.Result.Cancelled,
@@ -72,5 +71,12 @@ internal class DefaultDynamicFeatureComponent<out T : Any>(
 
         @Serializable
         data object Error : Config
+    }
+
+    class Factory(
+        private val featureInstaller: FeatureInstaller,
+    ) : DynamicFeatureComponent.Factory {
+        override fun <T : Any> invoke(args: Args<T>): DefaultDynamicFeatureComponent<T> =
+            DefaultDynamicFeatureComponent(args, featureInstaller)
     }
 }
