@@ -10,6 +10,7 @@ import com.arkivanov.gradle.watchosCompat
 
 buildscript {
     repositories {
+        mavenLocal()
         mavenCentral()
         gradlePluginPortal()
         google()
@@ -93,6 +94,7 @@ subprojects {
 
 allprojects {
     repositories {
+        mavenLocal()
         mavenCentral()
         google()
     }

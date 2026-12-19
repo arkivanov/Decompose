@@ -8,6 +8,7 @@ dependencyResolutionManagement {
 
 pluginManagement {
     repositories {
+        mavenLocal()
         gradlePluginPortal()
         maven("https://jitpack.io")
     }
@@ -15,13 +16,13 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.toString() == "com.arkivanov.gradle.setup") {
-                useModule("com.github.arkivanov:gradle-setup-plugin:89deb23fef")
+//                useModule("com.github.arkivanov:gradle-setup-plugin:89deb23fef")
             }
         }
     }
 
     plugins {
-        id("com.arkivanov.gradle.setup")
+        id("com.arkivanov.gradle.setup") version "0.0.1"
     }
 }
 

@@ -1,8 +1,8 @@
 [versions]
 
 decompose = "3.7.0"
-kotlin = "2.3.21"
-essenty = "3.0.0-dev01"
+kotlin = "2.5.0"
+essenty = "3.0.0-dev02-local"
 reaktive = "2.4.0"
 junit = "4.13.2"
 jetbrainsCompose = "1.12.2"
