@@ -229,6 +229,19 @@ public final class com/arkivanov/decompose/router/items/ChildItems {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/arkivanov/decompose/router/items/ChildItems$ActiveItem {
+	public fun <init> (Ljava/lang/Object;Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;
+	public final fun copy (Ljava/lang/Object;Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;)Lcom/arkivanov/decompose/router/items/ChildItems$ActiveItem;
+	public static synthetic fun copy$default (Lcom/arkivanov/decompose/router/items/ChildItems$ActiveItem;Ljava/lang/Object;Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;ILjava/lang/Object;)Lcom/arkivanov/decompose/router/items/ChildItems$ActiveItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInstance ()Ljava/lang/Object;
+	public final fun getLifecycleState ()Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/arkivanov/decompose/router/items/ChildItemsFactoryKt {
 	public static final fun childItems (Lcom/arkivanov/decompose/GenericComponentContext;Lcom/arkivanov/decompose/router/children/NavigationSource;Lcom/arkivanov/decompose/router/children/NavStateSaver;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lcom/arkivanov/decompose/router/items/LazyChildItems;
 	public static final fun childItems (Lcom/arkivanov/decompose/GenericComponentContext;Lcom/arkivanov/decompose/router/children/NavigationSource;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lcom/arkivanov/decompose/router/items/LazyChildItems;
