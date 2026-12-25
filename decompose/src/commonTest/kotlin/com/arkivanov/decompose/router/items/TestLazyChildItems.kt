@@ -26,7 +26,7 @@ class TestLazyChildItems<C : Any>(
     val removedComponents: Map<C, Component<C>>,
 ) : LazyChildItems<C, Component<C>>(), ItemsNavigator<C> by delegate {
 
-    val components: Map<C, Component<C>> get() = value.activeItems.mapValues { it.value.first }
+    val components: Map<C, Component<C>> get() = value.activeItems.mapValues { it.value.instance }
 
     override val value: ChildItems<C, Component<C>> by delegate::value
 
@@ -38,7 +38,7 @@ class TestLazyChildItems<C : Any>(
 }
 
 fun <C : Any> Value<ChildItems<C, Component<C>>>.require(cfg: C): Component<C> =
-    value.activeItems.getValue(cfg).first
+    value.activeItems.getValue(cfg).instance
 
 inline fun <reified C : Any> ComponentContext.childLazyItems(
     source: NavigationSource<ItemsNavigation.Event<C>> = ItemsNavigation(),
@@ -107,8 +107,8 @@ fun <C : Any> TestLazyChildItems<C>.assertItems(
             .toMap()
 
     assertEquals(expectedItems, value.items)
-    assertEquals(expectedActiveItems, value.activeItems.mapValues { it.value.second })
-    assertEquals(expectedActiveItems.keys.toList(), value.activeItems.values.map { it.first.config })
+    assertEquals(expectedActiveItems, value.activeItems.mapValues { it.value.lifecycleState })
+    assertEquals(expectedActiveItems.keys.toList(), value.activeItems.values.map { it.instance.config })
 
     val destroyedComponentCount = items.count { (_, state) -> state == DESTROYED }
     assertEquals(destroyedComponentCount, destroyedComponents.size)

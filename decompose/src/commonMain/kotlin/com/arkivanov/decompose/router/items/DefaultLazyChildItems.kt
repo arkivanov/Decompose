@@ -24,6 +24,6 @@ internal class DefaultLazyChildItems<C : Any, T : Any>(
                 "Also make sure you are not removing/destroying the component during its instantiation."
         }
 
-        return item.first
+        return item.instance
     }
 }
