@@ -163,7 +163,7 @@ private class PanelsWebNavigation<MC : Any, out MT : Any, DC : Any, out DT : Any
 
     override fun navigate(history: List<HistoryItemKey<MC, DC, EC>>) {
         val data = history.single()
-        navigator.navigate(main = data.main, details = data.details, extra = data.extra)
+        navigator.set(main = data.main, details = data.details, extra = data.extra)
     }
 
     @Serializable

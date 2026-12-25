@@ -10,7 +10,7 @@ class ChildPanelsNavigationExtTest {
     fun WHEN_navigate_with_main_and_details_and_extra_THEN_panels_changed() {
         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
 
-        nav.navigate(main = 11, details = 22, extra = 33)
+        nav.set(main = 11, details = 22, extra = 33)
 
         nav.assertPanels(Panels(main = 11, details = 22, extra = 33))
     }
@@ -20,7 +20,7 @@ class ChildPanelsNavigationExtTest {
         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
         var complete: Any? = null
 
-        nav.navigate(main = 11, details = 22, extra = 33) { newState, oldState -> complete = newState to oldState }
+        nav.set(main = 11, details = 22, extra = 33) { newState, oldState -> complete = newState to oldState }
 
         assertEquals(
             Pair(
@@ -35,7 +35,7 @@ class ChildPanelsNavigationExtTest {
     fun WHEN_navigate_with_details_and_extra_THEN_panels_changed() {
         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
 
-        nav.navigate(details = 22, extra = 33)
+        nav.set(details = 22, extra = 33)
 
         nav.assertPanels(Panels(main = 1, details = 22, extra = 33))
     }
@@ -45,7 +45,7 @@ class ChildPanelsNavigationExtTest {
         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
         var complete: Any? = null
 
-        nav.navigate(details = 22, extra = 33) { newState, oldState -> complete = newState to oldState }
+        nav.set(details = 22, extra = 33) { newState, oldState -> complete = newState to oldState }
 
         assertEquals(
             Pair(
@@ -60,7 +60,7 @@ class ChildPanelsNavigationExtTest {
     fun WHEN_navigate_with_extra_THEN_panels_changed() {
         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
 
-        nav.navigate(extra = 33)
+        nav.set(extra = 33)
 
         nav.assertPanels(Panels(main = 1, details = 2, extra = 33))
     }
@@ -70,7 +70,7 @@ class ChildPanelsNavigationExtTest {
         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
         var complete: Any? = null
 
-        nav.navigate(extra = 33) { newState, oldState -> complete = newState to oldState }
+        nav.set(extra = 33) { newState, oldState -> complete = newState to oldState }
 
         assertEquals(
             Pair(

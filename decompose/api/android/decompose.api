@@ -521,15 +521,15 @@ public final class com/arkivanov/decompose/router/panels/PanelsNavigatorExtKt {
 	public static synthetic fun dismissDetails$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
 	public static final fun dismissExtra (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;)V
 	public static synthetic fun dismissExtra$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
-	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
-	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
-	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
 	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function1;)V
-	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
-	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
-	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
 	public static final fun pop (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;)V
 	public static synthetic fun pop$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
 	public static final fun setMode (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lcom/arkivanov/decompose/router/panels/ChildPanelsMode;Lkotlin/jvm/functions/Function2;)V
 	public static synthetic fun setMode$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lcom/arkivanov/decompose/router/panels/ChildPanelsMode;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
 }
