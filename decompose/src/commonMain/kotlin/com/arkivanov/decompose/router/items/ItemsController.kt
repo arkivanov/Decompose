@@ -6,6 +6,7 @@ import com.arkivanov.decompose.findFirstDuplicate
 import com.arkivanov.decompose.router.children.ChildController
 import com.arkivanov.decompose.router.children.NavStateSaver
 import com.arkivanov.decompose.router.children.NavigationSource
+import com.arkivanov.decompose.router.items.ChildItems.ActiveItem
 import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
 import com.arkivanov.decompose.router.items.ItemsNavigation.Event
 import com.arkivanov.decompose.value.MutableValue
@@ -81,7 +82,7 @@ internal class ItemsController<C : Any, out T : Any>(
     private fun onInit(event: NavEvent.Init<C>) {
         val initialNavState = event.initialState
         val savedChildState = event.savedChildState
-        val activeItems = HashMap<C, Pair<T, ActiveLifecycleState>>()
+        val activeItems = HashMap<C, ActiveItem<T>>()
 
         controller.init(dropState = savedChildState == null) {
             initialNavState.items.forEachIndexed { index, cfg ->
@@ -89,7 +90,7 @@ internal class ItemsController<C : Any, out T : Any>(
                 val lifecycleState = initialNavState.activeItems[cfg]
                 if (lifecycleState != null) {
                     val instance = activateChild(cfg, lifecycleState, childSavedState)
-                    activeItems[cfg] = instance to lifecycleState
+                    activeItems[cfg] = ActiveItem(instance, lifecycleState)
                 } else {
                     controller.destroy(cfg, childSavedState)
                 }
@@ -99,7 +100,7 @@ internal class ItemsController<C : Any, out T : Any>(
         setState(navState = initialNavState, activeItems = activeItems)
     }
 
-    private fun setState(navState: Items<C>, activeItems: Map<C, Pair<T, ActiveLifecycleState>>) {
+    private fun setState(navState: Items<C>, activeItems: Map<C, ActiveItem<T>>) {
         this.navState.value = navState
         _state.value = ChildItems(items = navState.items, activeItems = activeItems)
     }
@@ -126,7 +127,7 @@ internal class ItemsController<C : Any, out T : Any>(
         val newActiveItems =
             newNavState.activeItems.mapValues { (cfg, lifecycleState) ->
                 val instance = activateChild(cfg, lifecycleState)
-                instance to lifecycleState
+                ActiveItem(instance, lifecycleState)
             }
 
         oldNavState.activeItems.forEach { (cfg) ->
