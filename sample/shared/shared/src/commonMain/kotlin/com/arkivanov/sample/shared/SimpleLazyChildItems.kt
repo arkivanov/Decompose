@@ -3,6 +3,7 @@ package com.arkivanov.sample.shared
 import com.arkivanov.decompose.Cancellation
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.router.items.ChildItems
+import com.arkivanov.decompose.router.items.ChildItems.ActiveItem
 import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
 import com.arkivanov.decompose.router.items.ItemsNavigation
 import com.arkivanov.decompose.router.items.ItemsNavigator
@@ -18,7 +19,7 @@ class SimpleLazyChildItems<C : Any, T : Any>(
         MutableValue(
             ChildItems(
                 items = items.keys.toList(),
-                activeItems = items.mapValues { (_, instance) -> instance to ActiveLifecycleState.CREATED },
+                activeItems = items.mapValues { (_, instance) -> ActiveItem(instance, ActiveLifecycleState.CREATED) },
             )
         )
 

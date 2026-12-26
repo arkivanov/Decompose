@@ -13,5 +13,10 @@ import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
 @ExperimentalDecomposeApi
 data class ChildItems<C : Any, out T : Any>(
     val items: List<C> = emptyList(),
-    val activeItems: Map<C, Pair<T, ActiveLifecycleState>> = emptyMap(),
-)
+    val activeItems: Map<C, ActiveItem<T>> = emptyMap(),
+) {
+    data class ActiveItem<out T : Any>(
+        val instance: T,
+        val lifecycleState: ActiveLifecycleState,
+    )
+}

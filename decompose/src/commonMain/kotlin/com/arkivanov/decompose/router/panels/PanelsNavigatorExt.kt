@@ -1,6 +1,8 @@
 package com.arkivanov.decompose.router.panels
 
 import com.arkivanov.decompose.ExperimentalDecomposeApi
+import kotlin.experimental.ExperimentalObjCRefinement
+import kotlin.native.HiddenFromObjC
 
 /**
  * A convenience method for [PanelsNavigator.navigate].
@@ -16,7 +18,7 @@ fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
  * Sets the provided [main], [details] and [extra] configurations.
  */
 @ExperimentalDecomposeApi
-fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
+fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.set(
     main: MC,
     details: DC?,
     extra: EC?,
@@ -32,7 +34,9 @@ fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
  * Sets the provided [details] and [extra] configurations.
  */
 @ExperimentalDecomposeApi
-fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
+@OptIn(ExperimentalObjCRefinement::class)
+@HiddenFromObjC // Swift Export throws "Overload resolution ambiguity"
+fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.set(
     details: DC?,
     extra: EC?,
     onComplete: (newState: Panels<MC, DC, EC>, oldState: Panels<MC, DC, EC>) -> Unit = { _, _ -> },
@@ -47,7 +51,9 @@ fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
  * Sets the provided [extra] configuration.
  */
 @ExperimentalDecomposeApi
-fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
+@OptIn(ExperimentalObjCRefinement::class)
+@HiddenFromObjC // Swift Export throws "Overload resolution ambiguity"
+fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.set(
     extra: EC?,
     onComplete: (newState: Panels<MC, DC, EC>, oldState: Panels<MC, DC, EC>) -> Unit = { _, _ -> },
 ) {
