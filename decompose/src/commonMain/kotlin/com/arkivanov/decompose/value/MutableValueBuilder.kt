@@ -61,7 +61,7 @@ private class MutableValueImpl<T : Any>(initialValue: T) : MutableValue<T>() {
             }
 
             observersCopy.forEach { (observer, registration) ->
-                if (registration.isEnabled) {
+                if (registration.isEnabled && lock.synchronized { observers[observer] === registration }) {
                     observer(value)
                 }
             }

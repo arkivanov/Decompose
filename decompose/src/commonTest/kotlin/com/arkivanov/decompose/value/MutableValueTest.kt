@@ -1,5 +1,6 @@
 package com.arkivanov.decompose.value
 
+import com.arkivanov.decompose.Cancellation
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -31,6 +32,25 @@ class MutableValueTest {
         value.subscribe { values += it }
 
         assertContentEquals(listOf("0"), values)
+    }
+
+    @Test
+    fun WHEN_observer_replaced_during_delivery_THEN_value_emitted_only_once() {
+        val values = ArrayList<String>()
+        val observer: (String) -> Unit = { values += it }
+        lateinit var cancellation: Cancellation
+        value.subscribe {
+            if (it == "1") {
+                cancellation.cancel()
+                value.subscribe(observer)
+            }
+        }
+        cancellation = value.subscribe(observer)
+
+        value.value = "1"
+        value.value = "2"
+
+        assertContentEquals(listOf("0", "1", "2"), values)
     }
 
     @Test
