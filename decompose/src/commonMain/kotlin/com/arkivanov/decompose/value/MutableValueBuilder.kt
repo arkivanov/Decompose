@@ -93,7 +93,12 @@ private class MutableValueImpl<T : Any>(initialValue: T) : MutableValue<T>() {
         while (true) {
             val value = lock.synchronized { _value }
 
-            observer(value)
+            try {
+                observer(value)
+            } catch (e: Throwable) {
+                unsubscribeObserver(observer)
+                throw e
+            }
 
             lock.synchronized {
                 if (observer !in observers) {

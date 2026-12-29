@@ -34,6 +34,22 @@ class MutableValueTest {
     }
 
     @Test
+    fun GIVEN_observer_threw_on_subscribe_WHEN_subscribed_again_THEN_values_emitted() {
+        val values = ArrayList<String>()
+        val observer: (String) -> Unit = {
+            check(it != "0")
+            values += it
+        }
+        assertFailsWith<IllegalStateException> { value.subscribe(observer) }
+        value.value = "1"
+
+        value.subscribe(observer)
+        value.value = "2"
+
+        assertContentEquals(listOf("1", "2"), values)
+    }
+
+    @Test
     fun GIVEN_multiple_observers_subscribed_WHEN_value_changed_THEN_new_value_emitted() {
         val values = List(10) { ArrayList<String>() }
 
