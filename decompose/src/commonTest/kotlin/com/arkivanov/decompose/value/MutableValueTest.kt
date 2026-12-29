@@ -50,6 +50,43 @@ class MutableValueTest {
     }
 
     @Test
+    fun GIVEN_observer_resubscribed_WHEN_first_subscription_throws_THEN_new_subscription_kept() {
+        val values = ArrayList<String>()
+        lateinit var observer: (String) -> Unit
+        observer = {
+            if (it == "0") {
+                value.subscribe(observer).cancel()
+                value.value = "1"
+                value.subscribe(observer)
+                error("Initial delivery failed")
+            }
+
+            values += it
+        }
+
+        assertFailsWith<IllegalStateException> { value.subscribe(observer) }
+        value.value = "2"
+
+        assertContentEquals(listOf("1", "2"), values)
+    }
+
+    @Test
+    fun GIVEN_observer_resubscribed_WHEN_old_subscription_cancelled_THEN_new_subscription_kept() {
+        val values = ArrayList<String>()
+        val observer: (String) -> Unit = { values += it }
+        val old = value.subscribe(observer)
+        value.subscribe(observer).cancel()
+        val current = value.subscribe(observer)
+
+        old.cancel()
+        value.value = "1"
+        current.cancel()
+        value.value = "2"
+
+        assertContentEquals(listOf("0", "0", "1"), values)
+    }
+
+    @Test
     fun GIVEN_multiple_observers_subscribed_WHEN_value_changed_THEN_new_value_emitted() {
         val values = List(10) { ArrayList<String>() }
 

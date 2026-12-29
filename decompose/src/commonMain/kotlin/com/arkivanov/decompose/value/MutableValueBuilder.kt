@@ -14,7 +14,7 @@ private class MutableValueImpl<T : Any>(initialValue: T) : MutableValue<T>() {
     private val lock = Lock()
     private var _value: T = initialValue
     private var isEmitting = false
-    private var observers: Map<(T) -> Unit, Boolean> = emptyMap()
+    private var observers: Map<(T) -> Unit, Registration> = emptyMap()
 
     override var value: T
         get() = lock.synchronized { _value }
@@ -53,15 +53,15 @@ private class MutableValueImpl<T : Any>(initialValue: T) : MutableValue<T>() {
     private fun emit() {
         while (true) {
             val value: T
-            val observersCopy: Map<(T) -> Unit, Boolean>
+            val observersCopy: Map<(T) -> Unit, Registration>
 
             lock.synchronized {
                 value = _value
                 observersCopy = observers
             }
 
-            observersCopy.forEach { (observer, isEnabled) ->
-                if (isEnabled) {
+            observersCopy.forEach { (observer, registration) ->
+                if (registration.isEnabled) {
                     observer(value)
                 }
             }
@@ -76,18 +76,18 @@ private class MutableValueImpl<T : Any>(initialValue: T) : MutableValue<T>() {
     }
 
     override fun subscribe(observer: (T) -> Unit): Cancellation {
-        subscribeObserver(observer)
+        val token = subscribeObserver(observer)
 
-        return Cancellation { unsubscribeObserver(observer) }
+        return Cancellation { unsubscribeObserver(observer, token) }
     }
 
-    private fun subscribeObserver(observer: (T) -> Unit) {
-        lock.synchronized {
-            if (observer in observers) {
-                return
-            }
+    private fun subscribeObserver(observer: (T) -> Unit): Any {
+        val token = Any()
 
-            observers += observer to false
+        lock.synchronized {
+            observers[observer]?.let { return it.token }
+
+            observers += observer to Registration(token, isEnabled = false)
         }
 
         while (true) {
@@ -96,24 +96,30 @@ private class MutableValueImpl<T : Any>(initialValue: T) : MutableValue<T>() {
             try {
                 observer(value)
             } catch (e: Throwable) {
-                unsubscribeObserver(observer)
+                unsubscribeObserver(observer, token)
                 throw e
             }
 
             lock.synchronized {
-                if (observer !in observers) {
-                    return
+                if (observers[observer]?.token !== token) {
+                    return token
                 }
 
                 if (value === _value) {
-                    observers += observer to true
-                    return
+                    observers += observer to Registration(token, isEnabled = true)
+                    return token
                 }
             }
         }
     }
 
-    private fun unsubscribeObserver(observer: (T) -> Unit) {
-        lock.synchronized { observers -= observer }
+    private fun unsubscribeObserver(observer: (T) -> Unit, token: Any) {
+        lock.synchronized {
+            if (observers[observer]?.token === token) {
+                observers -= observer
+            }
+        }
     }
+
+    private class Registration(val token: Any, val isEnabled: Boolean)
 }
