@@ -40,7 +40,12 @@ private class MutableValueImpl<T : Any>(initialValue: T) : MutableValue<T>() {
             isEmitting = true
         }
 
-        emit()
+        try {
+            emit()
+        } catch (e: Throwable) {
+            lock.synchronized { isEmitting = false }
+            throw e
+        }
 
         return true
     }

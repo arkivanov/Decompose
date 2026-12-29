@@ -3,6 +3,7 @@ package com.arkivanov.decompose.value
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -45,6 +46,19 @@ class MutableValueTest {
         value.value = "3"
 
         assertContentEquals(List(10) { listOf("0", "1", "2", "3") }, values)
+    }
+
+    @Test
+    fun GIVEN_observer_threw_on_update_WHEN_value_changed_again_THEN_new_value_emitted() {
+        val cancellation = value.subscribe { check(it != "1") }
+        assertFailsWith<IllegalStateException> { value.value = "1" }
+        cancellation.cancel()
+        val values = ArrayList<String>()
+        value.subscribe { values += it }
+
+        value.value = "2"
+
+        assertContentEquals(listOf("1", "2"), values)
     }
 
     @Test
