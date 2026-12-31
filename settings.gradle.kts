@@ -15,7 +15,7 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.toString() == "com.arkivanov.gradle.setup") {
-                useModule("com.github.arkivanov:gradle-setup-plugin:89deb23fef")
+                useModule("com.github.arkivanov:gradle-setup-plugin:755d619f42")
             }
         }
     }
